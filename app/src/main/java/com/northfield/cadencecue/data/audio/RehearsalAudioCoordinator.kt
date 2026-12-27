@@ -34,13 +34,30 @@ class RehearsalAudioCoordinator(
     @SuppressLint("MissingPermission")
     fun startLiveCapture(): Boolean {
         if (activeRecording) return true
+        val recorder = buildInitializedRecorder() ?: return false
+        val started = runCatching {
+            recorder.startRecording()
+            true
+        }.getOrElse {
+            recorder.release()
+            false
+        }
+        if (started) {
+            activeRecording = true
+            startSpeechRecognizerLoop()
+            launchAudioReadLoop(recorder)
+        }
+        return started
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun buildInitializedRecorder(): AudioRecord? {
         val minBuf = AudioRecord.getMinBufferSize(
             MermelsteinCadenceEngine.SAMPLE_RATE_HZ,
             AudioFormat.CHANNEL_IN_MONO,
             AudioFormat.ENCODING_PCM_16BIT,
         )
-        if (minBuf <= 0) return false
-
+        if (minBuf <= 0) return null
         val recorder = runCatching {
             AudioRecord(
                 MediaRecorder.AudioSource.VOICE_RECOGNITION,
@@ -49,21 +66,16 @@ class RehearsalAudioCoordinator(
                 AudioFormat.ENCODING_PCM_16BIT,
                 maxOf(minBuf, MermelsteinCadenceEngine.FRAME_SAMPLES * 4),
             )
-        }.getOrNull() ?: return false
-
-        if (recorder.state != AudioRecord.STATE_INITIALIZED) {
+        }.getOrNull() ?: return null
+        return if (recorder.state == AudioRecord.STATE_INITIALIZED) {
+            recorder
+        } else {
             recorder.release()
-            return false
+            null
         }
+    }
 
-        activeRecording = true
-        runCatching { recorder.startRecording() }.onFailure {
-            activeRecording = false
-            recorder.release()
-            return false
-        }
-
-        startSpeechRecognizerLoop()
+    private fun launchAudioReadLoop(recorder: AudioRecord) {
         audioJob = scope.launch(Dispatchers.IO) {
             val frame = ShortArray(MermelsteinCadenceEngine.FRAME_SAMPLES)
             try {
@@ -80,7 +92,6 @@ class RehearsalAudioCoordinator(
                 recorder.release()
             }
         }
-        return true
     }
 
     fun stopCapture() {

@@ -25,7 +25,11 @@ spotless {
     }
     kotlinGradle {
         target("*.kts", "app/*.kts")
-        ktlint("1.4.1")
+        ktlint("1.4.1").editorConfigOverride(
+            mapOf(
+                "max_line_length" to "120",
+            ),
+        )
         trimTrailingWhitespace()
         endWithNewline()
     }

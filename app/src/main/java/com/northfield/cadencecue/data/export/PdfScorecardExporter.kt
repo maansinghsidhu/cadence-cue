@@ -129,19 +129,17 @@ object PdfScorecardExporter {
                 "${it.phrase} @ ${ExportSanitizer.formatTimestampMs(it.timestampMs)}"
             }
         }
-        cursorY = drawWrappedText(canvas, fillerLine, 36f, cursorY, 520f, bodyPaint)
+        cursorY = drawWrappedText(canvas, fillerLine, TextLayoutSpec(36f, cursorY, 520f), bodyPaint)
         take.aiCritique?.let { critique ->
             cursorY += 16f
             canvas.drawText("AI PACING CRITIQUE (${critique.pacingScore}/100)", 36f, cursorY, labelPaint)
             cursorY += 18f
-            cursorY = drawWrappedText(canvas, critique.overallVerdict, 36f, cursorY, 520f, bodyPaint)
+            cursorY = drawWrappedText(canvas, critique.overallVerdict, TextLayoutSpec(36f, cursorY, 520f), bodyPaint)
             cursorY += 10f
             cursorY = drawWrappedText(
                 canvas,
                 "Breath-Cued Script:\n${critique.annotatedScriptWithBreathCues}",
-                36f,
-                cursorY,
-                520f,
+                TextLayoutSpec(36f, cursorY, 520f),
                 bodyPaint,
             )
         }
@@ -151,42 +149,55 @@ object PdfScorecardExporter {
         drawWrappedText(
             canvas,
             take.transcript.ifBlank { "(Acoustic-only rehearsal)" },
-            36f,
-            cursorY,
-            520f,
+            TextLayoutSpec(36f, cursorY, 520f, maxY = 800f),
             bodyPaint,
-            maxY = 800f,
         )
     }
+
+    private data class TextLayoutSpec(
+        val startX: Float,
+        val startY: Float,
+        val maxWidth: Float,
+        val maxY: Float = 780f,
+    )
 
     private fun drawWrappedText(
         canvas: android.graphics.Canvas,
         text: String,
-        startX: Float,
-        startY: Float,
-        maxWidth: Float,
+        spec: TextLayoutSpec,
         paint: Paint,
-        maxY: Float = 780f,
     ): Float {
-        var y = startY
+        var y = spec.startY
         for (paragraph in text.split('\n')) {
-            val words = paragraph.split(Regex("\\s+")).filter { it.isNotBlank() }
-            var line = StringBuilder()
-            for (word in words) {
-                val candidate = if (line.isEmpty()) word else "$line $word"
-                if (paint.measureText(candidate) > maxWidth && line.isNotEmpty()) {
-                    if (y > maxY) return y
-                    canvas.drawText(line.toString(), startX, y, paint)
-                    y += 16f
-                    line = StringBuilder(word)
-                } else {
-                    line = StringBuilder(candidate)
-                }
-            }
-            if (line.isNotEmpty() && y <= maxY) {
-                canvas.drawText(line.toString(), startX, y, paint)
+            y = drawParagraph(canvas, paragraph, spec.copy(startY = y), paint)
+            if (y > spec.maxY) break
+        }
+        return y
+    }
+
+    private fun drawParagraph(
+        canvas: android.graphics.Canvas,
+        paragraph: String,
+        spec: TextLayoutSpec,
+        paint: Paint,
+    ): Float {
+        var y = spec.startY
+        val words = paragraph.split(Regex("\\s+")).filter { it.isNotBlank() }
+        var line = StringBuilder()
+        for (word in words) {
+            val candidate = if (line.isEmpty()) word else "$line $word"
+            if (paint.measureText(candidate) > spec.maxWidth && line.isNotEmpty()) {
+                if (y > spec.maxY) return y
+                canvas.drawText(line.toString(), spec.startX, y, paint)
                 y += 16f
+                line = StringBuilder(word)
+            } else {
+                line = StringBuilder(candidate)
             }
+        }
+        if (line.isNotEmpty() && y <= spec.maxY) {
+            canvas.drawText(line.toString(), spec.startX, y, paint)
+            y += 16f
         }
         return y
     }

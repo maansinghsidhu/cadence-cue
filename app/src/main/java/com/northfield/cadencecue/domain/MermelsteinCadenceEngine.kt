@@ -346,7 +346,7 @@ private object AcousticMath {
             val s = samples[i].toInt()
             val preEmphasized = s - (0.95 * prevSample)
             sumSq += preEmphasized * preEmphasized
-            if ((s >= 0 && prevSample < 0) || (s < 0 && prevSample >= 0)) {
+            if ((s xor prevSample) < 0) {
                 zeroCrossings++
             }
             prevSample = s

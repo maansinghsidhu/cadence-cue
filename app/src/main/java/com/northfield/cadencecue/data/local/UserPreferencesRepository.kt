@@ -53,7 +53,7 @@ private object UserPreferencesRepositoryKeys {
 
 class UserPreferencesRepository(context: Context) {
     private val dataStore = context.applicationContext.cadenceDataStore
-    private val Keys = UserPreferencesRepositoryKeys
+    private val keys = UserPreferencesRepositoryKeys
 
     val preferencesFlow: Flow<UserPreferences> = dataStore.data.map { prefs ->
         mapPreferences(prefs)
@@ -67,26 +67,26 @@ class UserPreferencesRepository(context: Context) {
         val clampedMin = minWpm.coerceIn(70, 210)
         val clampedMax = maxWpm.coerceIn(clampedMin + 10, 260)
         dataStore.edit { prefs ->
-            prefs[Keys.targetMinWpm] = clampedMin
-            prefs[Keys.targetMaxWpm] = clampedMax
+            prefs[keys.targetMinWpm] = clampedMin
+            prefs[keys.targetMaxWpm] = clampedMax
         }
     }
 
     suspend fun setTeleprompterFontScale(scale: Float) = withContext(Dispatchers.IO) {
         dataStore.edit { prefs ->
-            prefs[Keys.teleprompterFontScale] = scale.coerceIn(0.8f, 1.8f)
+            prefs[keys.teleprompterFontScale] = scale.coerceIn(0.8f, 1.8f)
         }
     }
 
     suspend fun setUseDynamicColor(enabled: Boolean) = withContext(Dispatchers.IO) {
         dataStore.edit { prefs ->
-            prefs[Keys.useDynamicColor] = enabled
+            prefs[keys.useDynamicColor] = enabled
         }
     }
 
     suspend fun setThemeMode(mode: ThemeMode) = withContext(Dispatchers.IO) {
         dataStore.edit { prefs ->
-            prefs[Keys.themeMode] = mode.name
+            prefs[keys.themeMode] = mode.name
         }
     }
 
@@ -96,34 +96,34 @@ class UserPreferencesRepository(context: Context) {
             .distinct()
             .take(25)
         dataStore.edit { prefs ->
-            prefs[Keys.customFillerWatchlist] = sanitized.joinToString("|")
+            prefs[keys.customFillerWatchlist] = sanitized.joinToString("|")
         }
     }
 
     suspend fun setDebugProPreview(enabled: Boolean) = withContext(Dispatchers.IO) {
         dataStore.edit { prefs ->
-            prefs[Keys.debugProPreview] = enabled
+            prefs[keys.debugProPreview] = enabled
         }
     }
 
     suspend fun setActiveSpeechId(speechId: String) = withContext(Dispatchers.IO) {
         dataStore.edit { prefs ->
-            prefs[Keys.activeSpeechId] = speechId
+            prefs[keys.activeSpeechId] = speechId
         }
     }
 
     suspend fun setUpcomingTalk(title: String, epochMs: Long) = withContext(Dispatchers.IO) {
         dataStore.edit { prefs ->
-            prefs[Keys.upcomingTalkTitle] = title
-            prefs[Keys.upcomingTalkEpochMs] = epochMs
+            prefs[keys.upcomingTalkTitle] = title
+            prefs[keys.upcomingTalkEpochMs] = epochMs
         }
     }
 
     suspend fun setSyncAndSeedFlags(seeded: Boolean? = null, syncedEpochMs: Long? = null) =
         withContext(Dispatchers.IO) {
             dataStore.edit { prefs ->
-                if (seeded != null) prefs[Keys.seededDefaults] = seeded
-                if (syncedEpochMs != null) prefs[Keys.lastSyncedEpochMs] = syncedEpochMs
+                if (seeded != null) prefs[keys.seededDefaults] = seeded
+                if (syncedEpochMs != null) prefs[keys.lastSyncedEpochMs] = syncedEpochMs
             }
         }
 }

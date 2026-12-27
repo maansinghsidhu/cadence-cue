@@ -112,7 +112,7 @@ class CadenceBillingRepository(context: Context) : PurchasesUpdatedListener {
     }
 
     fun launchPurchase(activity: Activity, productId: String): Boolean {
-        val client = billingClient
+        val readyClient = billingClient?.takeIf { it.isReady }
         val offer = _state.value.offers.firstOrNull { it.productId == productId }
         val details = offer?.productDetails
         val offerToken = if (offer?.isSubscription == true) {
@@ -120,7 +120,7 @@ class CadenceBillingRepository(context: Context) : PurchasesUpdatedListener {
         } else {
             ""
         }
-        if (client == null || !client.isReady || details == null || offerToken == null) {
+        if (readyClient == null || details == null || offerToken == null) {
             _state.update { it.copy(statusMessage = "Play Billing unavailable offline.") }
             return false
         }
@@ -132,7 +132,7 @@ class CadenceBillingRepository(context: Context) : PurchasesUpdatedListener {
         val flowParams = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(paramsBuilder.build()))
             .build()
-        return client.launchBillingFlow(activity, flowParams).responseCode ==
+        return readyClient.launchBillingFlow(activity, flowParams).responseCode ==
             BillingClient.BillingResponseCode.OK
     }
 
