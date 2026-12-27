@@ -1,0 +1,7 @@
+CadenceCue transforma seu Android em um estúdio offline de treinamento de ritmo de fala e teleprompter, sem anúncios ou cadastros obrigatórios.
+
+RECURSOS:
+- Tacômetro WPM em tempo real com motor acústico Mermelstein.
+- Contagem de pausas e vícios de linguagem.
+- Teleprompter com rolagem automática.
+- Linha do tempo interativa e relatórios exportáveis.

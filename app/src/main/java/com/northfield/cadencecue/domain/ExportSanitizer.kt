@@ -68,8 +68,14 @@ object ExportSanitizer {
 
     fun buildPlainTextSummary(take: TakeSummary): String = buildString {
         appendLine("CadenceCue Rehearsal Summary — ${take.speechTitle}")
-        appendLine("Duration: ${take.durationMs / 1000L}s | Avg Pace: ${take.averageWpm} WPM (Peak ${take.peakWpm} WPM)")
-        appendLine("Target Zone: ${take.targetMinWpm}-${take.targetMaxWpm} WPM | Pause Ratio: ${take.pauseRatioPercent}%")
+        appendLine(
+            "Duration: ${take.durationMs / 1000L}s | " +
+                "Avg Pace: ${take.averageWpm} WPM (Peak ${take.peakWpm} WPM)",
+        )
+        appendLine(
+            "Target Zone: ${take.targetMinWpm}-${take.targetMaxWpm} WPM | " +
+                "Pause Ratio: ${take.pauseRatioPercent}%",
+        )
         appendLine(
             "Pauses: ${take.rhetoricalPauseCount} rhetorical, ${take.microPauseCount} micro | " +
                 "Rushed Bursts: ${take.rushedBurstCount} | Fillers: ${take.fillerCount}",

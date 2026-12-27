@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">广播演播室演讲语速教练</string>
+    <string name="deck_stage">演播舞台</string>
+    <string name="deck_scrubber">回放控制板</string>
+
+    <string name="stage_default_title">产品发布会主题演讲</string>
+    <string name="stage_empty_script">点击编辑以添加排练脚本或直接开始说话。</string>
+    <string name="stage_start_mic">启动麦克风</string>
+    <string name="stage_stop_take">停止并保存</string>
+    <string name="stage_practice_run">演练排练</string>
+    <string name="stage_review_latest">打开回放控制板</string>
+
+    <string name="hud_collapse_toggle">切换遥测HUD</string>
+    <string name="hud_target_corridor">目标 %1$d–%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f 音节/秒</string>
+    <string name="hud_pause_ratio">停顿比例</string>
+    <string name="hud_fillers">语病语气词</string>
+    <string name="hud_rhetorical_pauses">修辞性停顿</string>
+    <string name="hud_rushed_bursts">语速过快突发段</string>
+
+    <string name="preset_keynote">主题演讲</string>
+    <string name="preset_star">STAR结构面试</string>
+    <string name="preset_pitch">路演提案</string>
+    <string name="preset_podcast">播客</string>
+
+    <string name="scrubber_empty_title">暂无排练记录</string>
+    <string name="scrubber_empty_body">进行现场麦克风会话或演练排练，以检查您的WPM时间轴和语气词标记。</string>
+    <string name="scrubber_empty_cta">返回演播舞台</string>
+    <string name="scrubber_avg_peak">平均 %1$d · 峰值 %2$d WPM</string>
+    <string name="scrubber_legend_teal">适宜区间与停顿</string>
+    <string name="scrubber_legend_rushed">语速过快突发段</string>
+    <string name="scrubber_legend_filler">语气词标记</string>
+    <string name="scrubber_filler_pins_header">跳转至语气词标记 (%d)</string>
+    <string name="scrubber_zero_fillers">表达流畅 — 未检测到语气词。</string>
+    <string name="scrubber_pitch_variance">语调变化率</string>
+    <string name="scrubber_progression_header">多轮排练语速进展</string>
+    <string name="scrubber_transcript_header">同步文本转录</string>
+    <string name="scrubber_transcript_empty">已捕获声学语速节奏，无语音转录文本。</string>
+
+    <string name="export_text_btn">分享摘要</string>
+    <string name="export_csv_btn">导出 CSV</string>
+    <string name="export_pdf_btn">PDF 评分卡</string>
+    <string name="ai_critique_btn">AI 评析</string>
+    <string name="ai_critique_pro_btn">AI 评析 (Pro)</string>
+    <string name="ai_critique_title">AI 语速评析 (%d/100)</string>
+    <string name="ai_breath_script_header">带呼吸提示脚本</string>
+    <string name="ai_star_rewrite_header">优化 STAR 重写</string>
+    <string name="ai_offline_note">使用离线确定性语速分析生成。</string>
+
+    <string name="scripts_library_title">脚本库</string>
+    <string name="scripts_new_cta">新建脚本</string>
+    <string name="scripts_edit_title">编辑脚本</string>
+    <string name="scripts_field_title">演讲标题</string>
+    <string name="scripts_field_body">提词器脚本</string>
+    <string name="scripts_export_json">导出 JSON</string>
+    <string name="scripts_import_json">导入 JSON</string>
+
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="action_upgrade_pro">升级 Pro</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">解锁 AI 呼吸提示重写、品牌化 PDF 评分卡及多设备同步。</string>
+    <string name="pro_active_status">Pro 已激活</string>
+    <string name="pro_free_status">免费演播室层级</string>
+    <string name="pro_feature_ai">Gemini AI 语速评析、呼吸提示及 STAR 重写</string>
+    <string name="pro_feature_sync">加密多设备脚本与排练历史同步</string>
+    <string name="pro_feature_pdf">导出带品牌标识的 PDF 排练评分卡</string>
+    <string name="pro_feature_trends">自定义语气词监控列表与多轮演练趋势图</string>
+    <string name="pro_plan_yearly_badge">年付 · 超值推荐</string>
+    <string name="pro_plan_monthly">月度方案</string>
+    <string name="pro_plan_lifetime">永久买断</string>
+    <string name="pro_restore_purchases">恢复购买</string>
+    <string name="pro_billing_pending">购买正等待 Google Play 确认。</string>
+    <string name="pro_billing_unavailable">离线状态下不可使用 Google Play 计费。</string>
+
+    <string name="settings_title">演播室设置</string>
+    <string name="settings_pacing_header">语速与提词器</string>
+    <string name="settings_target_zone">目标 WPM 区间</string>
+    <string name="settings_font_scale">提词器字号比例</string>
+    <string name="settings_appearance_header">外观与监控</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_desc">使用壁纸调色板替代广电石板蓝与琥珀色</string>
+    <string name="settings_test_pro_preview">测试 Pro 预览</string>
+    <string name="settings_test_pro_preview_desc">在本地模拟 Pro 权益进行验证</string>
+    <string name="settings_watchlist_label">自定义语气词监控列表（逗号分隔）</string>
+    <string name="settings_cloud_header">可选云端同步</string>
+    <string name="settings_sync_offline_note">默认 100% 离线。仅在需要多设备备份时登录。</string>
+    <string name="settings_sign_in_google">使用 Google 账号登录</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_sync_now">立即同步</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">实时音频需要麦克风权限，或点击演播排练静默练习。</string>
+    <string name="msg_import_success">已导入 %d 个脚本</string>
+    <string name="msg_import_error">无法导入脚本 JSON 文件。</string>
+    <string name="msg_sync_complete">已同步 %d 条记录至云端</string>
+    <string name="msg_sync_requires_signin">请先使用 Google 登录以同步历史记录。</string>
+    <string name="msg_export_ready">导出已就绪可供分享</string>
+
+    <string name="tile_instant_rehearsal">排练</string>
+    <string name="shortcut_rehearse_short">排练</string>
+    <string name="shortcut_rehearse_long">即时演播排练</string>
+    <string name="shortcut_review_short">上一段排练</string>
+    <string name="shortcut_review_long">检查上一段排练时间轴</string>
+    <string name="widget_talk_countdown_name">演讲倒计时 &amp; WPM</string>
+    <string name="widget_talk_countdown_desc">显示即将到来的演讲倒计时、最近 WPM 及一键启动。</string>
+    <string name="widget_days_left">剩余 %d 天</string>
+    <string name="widget_today_label">今天就绪</string>
+    <string name="widget_rehearse_cta">点击开始排练</string>
+</resources>

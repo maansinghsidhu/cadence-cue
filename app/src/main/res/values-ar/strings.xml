@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">مدرب إيقاع الكلام لاستوديو البث</string>
+    <string name="deck_stage">مسرح الاستوديو</string>
+    <string name="deck_scrubber">منصة التشغيل</string>
+
+    <string name="stage_default_title">الكلمة الرئيسية لإطلاق المنتج</string>
+    <string name="stage_empty_script">انقر فوق تعديل لإضافة نص تمريني أو ابدأ التحدث مباشرة.</string>
+    <string name="stage_start_mic">بدء الميكروفون</string>
+    <string name="stage_stop_take">إيقاف الحفظ</string>
+    <string name="stage_practice_run">تجربة الاستوديو</string>
+    <string name="stage_review_latest">فتح منصة التشغيل</string>
+
+    <string name="hud_collapse_toggle">تبديل واجهة القياس عن بُعد</string>
+    <string name="hud_target_corridor">الهدف %1$d–%2$d كلمة/دقيقة</string>
+    <string name="hud_wpm_unit">كلمة/دقيقة · %.1f مقطع/ث</string>
+    <string name="hud_pause_ratio">نسبة التوقف</string>
+    <string name="hud_fillers">كلمات الحشو</string>
+    <string name="hud_rhetorical_pauses">وقفات بلاغية</string>
+    <string name="hud_rushed_bursts">دفقات سريعة</string>
+
+    <string name="preset_keynote">كلمة رئيسية</string>
+    <string name="preset_star">مقابلة STAR</string>
+    <string name="preset_pitch">عرض تقديمي</string>
+    <string name="preset_podcast">بودكاست</string>
+
+    <string name="scrubber_empty_title">لا توجد تسجيلات تمرينية بعد</string>
+    <string name="scrubber_empty_body">قم بتشغيل جلسة ميكروفون مباشر أو تجربة استوديو لفحص الخط الزمني ومؤشرات كلمات الحشو.</string>
+    <string name="scrubber_empty_cta">العودة إلى مسرح الاستوديو</string>
+    <string name="scrubber_avg_peak">المتوسط %1$d · الذروة %2$d كلمة/دقيقة</string>
+    <string name="scrubber_legend_teal">المنطقة المثالية والوقفات</string>
+    <string name="scrubber_legend_rushed">دفقة سريعة</string>
+    <string name="scrubber_legend_filler">مؤشر حشو</string>
+    <string name="scrubber_filler_pins_header">مؤشرات الحشو للتخطي (%d)</string>
+    <string name="scrubber_zero_fillers">إلقاء نظيف — لم يتم اكتشاف كلمات حشو.</string>
+    <string name="scrubber_pitch_variance">تباين النبرة</string>
+    <string name="scrubber_progression_header">تقدم الإيقاع عبر التسجيلات</string>
+    <string name="scrubber_transcript_header">النص المتزامن</string>
+    <string name="scrubber_transcript_empty">تم التقاط الإيقاع الصوتي بدون نص صوتي.</string>
+
+    <string name="export_text_btn">مشاركة الملخص</string>
+    <string name="export_csv_btn">تصدير CSV</string>
+    <string name="export_pdf_btn">تقرير PDF</string>
+    <string name="ai_critique_btn">نقد الذكاء الاصطناعي</string>
+    <string name="ai_critique_pro_btn">نقد الذكاء الاصطناعي (Pro)</string>
+    <string name="ai_critique_title">نقد الإيقاع بالذكاء الاصطناعي (%d/100)</string>
+    <string name="ai_breath_script_header">نص مدعوم بإشارات التنفس</string>
+    <string name="ai_star_rewrite_header">إعادة كتابة STAR محسنة</string>
+    <string name="ai_offline_note">تم الإنشاء باستخدام تحليل إيقاع محلي بدون اتصال.</string>
+
+    <string name="scripts_library_title">مكتبة النصوص</string>
+    <string name="scripts_new_cta">نص جديد</string>
+    <string name="scripts_edit_title">تعديل النص</string>
+    <string name="scripts_field_title">عنوان المحادثة</string>
+    <string name="scripts_field_body">نص التلقين</string>
+    <string name="scripts_export_json">تصدير JSON</string>
+    <string name="scripts_import_json">استيراد JSON</string>
+
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_upgrade_pro">الترقية إلى Pro</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">احصل على إعادة كتابة إشارات التنفس بالذكاء الاصطناعي، وتقارير PDF مخصصة، والمزامنة السحابية.</string>
+    <string name="pro_active_status">Pro مُفعل</string>
+    <string name="pro_free_status">فئة الاستوديو المجانية</string>
+    <string name="pro_feature_ai">نقد الإيقاع من Gemini AI وإشارات التنفس وإعادة كتابة STAR</string>
+    <string name="pro_feature_sync">مزامنة مشفرة للنصوص والتسجيلات عبر الأجهزة</string>
+    <string name="pro_feature_pdf">تصدير تقارير التمرين بصيغة PDF</string>
+    <string name="pro_feature_trends">قائمة مراقبة كلمات الحشو المخصصة ورسوم بيانية للاتجاهات</string>
+    <string name="pro_plan_yearly_badge">سنوي · القيمة الأفضل</string>
+    <string name="pro_plan_monthly">الباقة الشهرية</string>
+    <string name="pro_plan_lifetime">فتح دائم</string>
+    <string name="pro_restore_purchases">استعادة المشتريات</string>
+    <string name="pro_billing_pending">عملية الشراء في انتظار تأكيد Google Play.</string>
+    <string name="pro_billing_unavailable">فوترة Google Play غير متوفرة بدون اتصال.</string>
+
+    <string name="settings_title">إعدادات الاستوديو</string>
+    <string name="settings_pacing_header">الإيقاع والتلقين</string>
+    <string name="settings_target_zone">منطقة الكلمات المستهدفة</string>
+    <string name="settings_font_scale">حجم خط التلقين</string>
+    <string name="settings_appearance_header">المظهر وقائمة المراقبة</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_desc">استخدام لوحة خلفية الشاشة بدلاً من ألوان البث</string>
+    <string name="settings_test_pro_preview">اختبار معاينة Pro</string>
+    <string name="settings_test_pro_preview_desc">محاكاة اشتراك Pro محلياً للتحقق</string>
+    <string name="settings_watchlist_label">قائمة مراقبة كلمات الحشو (مفصولة بفواصل)</string>
+    <string name="settings_cloud_header">المزامنة السحابية الاختيارية</string>
+    <string name="settings_sync_offline_note">يعمل بدون اتصال بنسبة 100% افتراضياً. سجل الدخول فقط للنسخ الاحتياطي.</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة الآن</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">إذن الميكروفون مطلوب للصوت المباشر، أو انقر على تجربة الاستوديو للتمرين صامتاً.</string>
+    <string name="msg_import_success">تم استيراد %d نص/نصوص</string>
+    <string name="msg_import_error">تعذر استيراد ملف JSON للنصوص.</string>
+    <string name="msg_sync_complete">تمت مزامنة %d سجل/سجلات سحابياً</string>
+    <string name="msg_sync_requires_signin">سجل الدخول باستخدام Google أولاً لمزامنة السجل.</string>
+    <string name="msg_export_ready">التصدير جاهز للمشاركة</string>
+
+    <string name="tile_instant_rehearsal">تمرن</string>
+    <string name="shortcut_rehearse_short">تمرن</string>
+    <string name="shortcut_rehearse_long">تجربة استوديو فوري</string>
+    <string name="shortcut_review_short">التسجيل الأخير</string>
+    <string name="shortcut_review_long">مراجعة خط زمني التسجيل الأخير</string>
+    <string name="widget_talk_countdown_name">عد تنازلي &amp; الكلمات/دقيقة</string>
+    <string name="widget_talk_countdown_desc">يعرض العد التنازلي للعرض القادم، آخر سرعة، وتشغيل سريع.</string>
+    <string name="widget_days_left">متبقي %d يوم</string>
+    <string name="widget_today_label">جاهز اليوم</string>
+    <string name="widget_rehearse_cta">انقر للتمرين</string>
+</resources>

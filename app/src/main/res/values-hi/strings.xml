@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">ब्रॉडकास्ट स्टूडियो भाषण गति कोच</string>
+    <string name="deck_stage">स्टूडियो मंच</string>
+    <string name="deck_scrubber">स्क्रubber डेक</string>
+
+    <string name="stage_default_title">उत्पाद लॉन्च कीनोट</string>
+    <string name="stage_empty_script">रिहर्सल स्क्रिप्ट जोड़ने या सीधे बोलना शुरू करने के लिए संपादित करें पर टैप करें।</string>
+    <string name="stage_start_mic">माइक शुरू करें</string>
+    <string name="stage_stop_take">रोकें और सहेजें</string>
+    <string name="stage_practice_run">स्टूडियो अभ्यास</string>
+    <string name="stage_review_latest">स्क्रubber डेक खोलें</string>
+
+    <string name="hud_collapse_toggle">टेलीमेट्री HUD टॉगल करें</string>
+    <string name="hud_target_corridor">लक्ष्य %1$d–%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f शब्दांश/सेकंड</string>
+    <string name="hud_pause_ratio">विराम अनुपात</string>
+    <string name="hud_fillers">अनावश्यक शब्द</string>
+    <string name="hud_rhetorical_pauses">बयानबाजी विराम</string>
+    <string name="hud_rushed_bursts">त्वरित गति खंड</string>
+
+    <string name="preset_keynote">कीनोट</string>
+    <string name="preset_star">STAR इंटरव्यू</string>
+    <string name="preset_pitch">पिच डेक</string>
+    <string name="preset_podcast">पॉडकास्ट</string>
+
+    <string name="scrubber_empty_title">अभी तक कोई रिहर्सल टेक नहीं</string>
+    <string name="scrubber_empty_body">अपनी WPM टाइमलाइन और अनावश्यक शब्द पिन का निरीक्षण करने के लिए लाइव माइक सत्र या स्टूडियो अभ्यास चलाएं।</string>
+    <string name="scrubber_empty_cta">स्टूडियो मंच पर वापस जाएं</string>
+    <string name="scrubber_avg_peak">औसत %1$d · शिखर %2$d WPM</string>
+    <string name="scrubber_legend_teal">स्वीट स्पॉट और विराम</string>
+    <string name="scrubber_legend_rushed">त्वरित गति खंड</string>
+    <string name="scrubber_legend_filler">अनावश्यक शब्द पिन</string>
+    <string name="scrubber_filler_pins_header">छलांग लगाने के लिए अनावश्यक शब्द पिन (%d)</string>
+    <string name="scrubber_zero_fillers">स्वच्छ प्रस्तुति — शून्य अनावश्यक शब्द पाए गए।</string>
+    <string name="scrubber_pitch_variance">स्वर भिन्नता</string>
+    <string name="scrubber_progression_header">बहु-टेक गति प्रगति</string>
+    <string name="scrubber_transcript_header">सिंक्रनाइज़ ट्रांसक्रिप्ट</string>
+    <string name="scrubber_transcript_empty">ध्वनि ट्रांसक्रिप्ट के बिना ध्वustic गति कैप्चर की गई।</string>
+
+    <string name="export_text_btn">सारांश साझा करें</string>
+    <string name="export_csv_btn">CSV निर्यात करें</string>
+    <string name="export_pdf_btn">PDF स्कोरकार्ड</string>
+    <string name="ai_critique_btn">AI समीक्षा</string>
+    <string name="ai_critique_pro_btn">AI समीक्षा (Pro)</string>
+    <string name="ai_critique_title">AI गति समीक्षा (%d/100)</string>
+    <string name="ai_breath_script_header">सांस संकेत युक्त स्क्रिप्ट</string>
+    <string name="ai_star_rewrite_header">सुधारे गए STAR पुन: लेखन</string>
+    <string name="ai_offline_note">ऑफ़लाइन नियतात्मक गति विश्लेषण का उपयोग करके उत्पन्न।</string>
+
+    <string name="scripts_library_title">स्क्रिप्ट लाइब्रेरी</string>
+    <string name="scripts_new_cta">नई स्क्रिप्ट</string>
+    <string name="scripts_edit_title">स्क्रिप्ट संपादित करें</string>
+    <string name="scripts_field_title">भाषण शीर्षक</string>
+    <string name="scripts_field_body">टेलिप्रॉम्प्टर स्क्रिप्ट</string>
+    <string name="scripts_export_json">JSON निर्यात करें</string>
+    <string name="scripts_import_json">JSON आयात करें</string>
+
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_upgrade_pro">Pro में अपग्रेड करें</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">AI सांस संकेत पुन: लेखन, ब्रांडेड PDF स्कोरकार्ड और बहु-डिवाइस सिंक अनलॉक करें।</string>
+    <string name="pro_active_status">Pro सक्रिय</string>
+    <string name="pro_free_status">निःशुल्क स्टूडियो टियर</string>
+    <string name="pro_feature_ai">Gemini AI गति समीक्षा, सांस संकेत और STAR पुन: लेखन</string>
+    <string name="pro_feature_sync">एक्रिप्टेड बहु-डिवाइस स्क्रिप्ट और टेक इतिहास सिंक</string>
+    <string name="pro_feature_pdf">ब्रांडेड PDF रिहर्सल स्कोरकार्ड निर्यात</string>
+    <string name="pro_feature_trends">कस्टम अनावश्यक शब्द वॉッチलिस्ट और बहु-टेक प्रवृत्ति चार्ट</string>
+    <string name="pro_plan_yearly_badge">वार्षिक · सर्वोत्तम मूल्य</string>
+    <string name="pro_plan_monthly">मासिक योजना</string>
+    <string name="pro_plan_lifetime">आजीवन अनलॉक</string>
+    <string name="pro_restore_purchases">खरीद पुनर्स्थापित करें</string>
+    <string name="pro_billing_pending">Google Play पुष्टिकरण की प्रतीक्षा में खरीद।</string>
+    <string name="pro_billing_unavailable">ऑफ़लाइन होने पर Google Play बिलिंग अनुपलब्ध है।</string>
+
+    <string name="settings_title">स्टूडियो सेटिंग्स</string>
+    <string name="settings_pacing_header">गति और टेलिप्रॉम्प्टर</string>
+    <string name="settings_target_zone">लक्ष्य WPM ज़ोन</string>
+    <string name="settings_font_scale">प्रॉम्प्टर फ़ॉन्ट पैमाना</string>
+    <string name="settings_appearance_header">स्वरूप और वॉचलिस्ट</string>
+    <string name="settings_dynamic_color">Material You डायनेमिक रंग</string>
+    <string name="settings_dynamic_color_desc">ब्रॉडकास्ट स्लेट और एम्बर के बजाय वॉलपेपर पैलेट का उपयोग करें</string>
+    <string name="settings_test_pro_preview">Pro पूर्वावलोकन परीक्षण</string>
+    <string name="settings_test_pro_preview_desc">सत्यापन के लिए स्थानीय रूप से Pro हकदारी का अनुकरण करें</string>
+    <string name="settings_watchlist_label">कस्टम अनावश्यक शब्द वॉचलिस्ट (अल्पविराम से अलग)</string>
+    <string name="settings_cloud_header">वैकल्पिक क्लाउड सिंक</string>
+    <string name="settings_sync_offline_note">डिफ़ॉल्ट रूप से 100% ऑफ़लाइन। बहु-डिवाइस बैकअप के लिए ही साइन इन करें।</string>
+    <string name="settings_sign_in_google">Google के साथ साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_sync_now">अभी सिंक करें</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">लाइव ऑडियो के लिए माइक्रोफ़ोन अनुमति आवश्यक है, या चुपचाप रिहर्सल करने के लिए स्टूडियो अभ्यास टैप करें।</string>
+    <string name="msg_import_success">%d स्क्रिप्ट आयात की गईं</string>
+    <string name="msg_import_error">स्क्रिप्ट JSON फ़ाइल आयात करने में असमर्थ।</string>
+    <string name="msg_sync_complete">%d रिकॉर्ड क्लाउड पर सिंक किए गए</string>
+    <string name="msg_sync_requires_signin">इतिहास सिंक करने के लिए पहले Google से साइन इन करें।</string>
+    <string name="msg_export_ready">साझा करने के लिए निर्यात तैयार</string>
+
+    <string name="tile_instant_rehearsal">रिहर्सल</string>
+    <string name="shortcut_rehearse_short">रिहर्सल</string>
+    <string name="shortcut_rehearse_long">तत्काल स्टूडियो रिहर्सल</string>
+    <string name="shortcut_review_short">अंतिम टेक</string>
+    <string name="shortcut_review_long">अंतिम टेक टाइमलाइन की समीक्षा करें</string>
+    <string name="widget_talk_countdown_name">भाषण उलटी गिनती &amp; WPM</string>
+    <string name="widget_talk_countdown_desc">आगामी प्रस्तुति उलटी गिनती, अंतिम WPM और 1-टैप लॉन्च दिखाता है।</string>
+    <string name="widget_days_left">%d दिन शेष</string>
+    <string name="widget_today_label">आज तैयार</string>
+    <string name="widget_rehearse_cta">रिहर्सल करने के लिए टैप करें</string>
+</resources>

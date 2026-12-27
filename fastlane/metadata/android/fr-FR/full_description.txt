@@ -1,0 +1,7 @@
+CadenceCue transforme votre téléphone en studio de diffusion hors ligne et téléprompteur pour maîtriser votre rythme de parole.
+
+FONCTIONNALITÉS :
+- Tachymètre WPM en direct avec moteur acoustique Mermelstein.
+- Ratio de pause et compteur de tics de langage.
+- Téléprompteur à défilement automatique.
+- Chronologie interactive et export de rapports.

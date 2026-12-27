@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Yayın Stüdyosu Konuşma Hızı Koçu</string>
+    <string name="deck_stage">Stüdyo Sahnesi</string>
+    <string name="deck_scrubber">Oynatma Destesi</string>
+
+    <string name="stage_default_title">Ürün Lansmanı Açılış Konuşması</string>
+    <string name="stage_empty_script">Prova metni eklemek veya doğrudan konuşmaya başlamak için Düzenle\'ye dokunun.</string>
+    <string name="stage_start_mic">Mikrofonu Başlat</string>
+    <string name="stage_stop_take">Durdur ve Kaydet</string>
+    <string name="stage_practice_run">Stüdyo Provası</string>
+    <string name="stage_review_latest">Oynatma Destesini Aç</string>
+
+    <string name="hud_collapse_toggle">Telemetri HUD\'sini Değiştir</string>
+    <string name="hud_target_corridor">Hedef %1$d–%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f hece/sn</string>
+    <string name="hud_pause_ratio">Duraklama Oranı</string>
+    <string name="hud_fillers">Dolgu Kelimeler</string>
+    <string name="hud_rhetorical_pauses">Retorik Duraklamalar</string>
+    <string name="hud_rushed_bursts">Hızlı Sıçramalar</string>
+
+    <string name="preset_keynote">Açılış Konuşması</string>
+    <string name="preset_star">STAR Mülakatı</string>
+    <string name="preset_pitch">Sunum Dosyası</string>
+    <string name="preset_podcast">Podcast</string>
+
+    <string name="scrubber_empty_title">Henüz Prova Kaydı Yok</string>
+    <string name="scrubber_empty_body">WPM zaman çizelgenizi ve dolgu kelime iğnelerinizi incelemek için canlı mikrofon oturumu veya stüdyo provası başlatın.</string>
+    <string name="scrubber_empty_cta">Stüdyo Sahnesine Dön</string>
+    <string name="scrubber_avg_peak">Ort %1$d · Zirve %2$d WPM</string>
+    <string name="scrubber_legend_teal">İdeal Bölge ve Duraklamalar</string>
+    <string name="scrubber_legend_rushed">Hızlı Sıçrama</string>
+    <string name="scrubber_legend_filler">Dolgu Kelime İğnesi</string>
+    <string name="scrubber_filler_pins_header">Atlanacak Dolgu Kelime İğneleri (%d)</string>
+    <string name="scrubber_zero_fillers">Temiz sunum — sıfır dolgu kelime tespit edildi.</string>
+    <string name="scrubber_pitch_variance">Ton Varyansı</string>
+    <string name="scrubber_progression_header">Çoklu Kayıt Hız İlerlemesi</string>
+    <string name="scrubber_transcript_header">Senkronize Transkript</string>
+    <string name="scrubber_transcript_empty">Ses transkripti olmadan akustik kadans yakalandı.</string>
+
+    <string name="export_text_btn">Özeti Paylaş</string>
+    <string name="export_csv_btn">CSV Dışa Aktar</string>
+    <string name="export_pdf_btn">PDF Puan Kartı</string>
+    <string name="ai_critique_btn">Yapay Zeka Eleştirisi</string>
+    <string name="ai_critique_pro_btn">Yapay Zeka Eleştirisi (Pro)</string>
+    <string name="ai_critique_title">Yapay Zeka Hız Eleştirisi (%d/100)</string>
+    <string name="ai_breath_script_header">Nefes İşaretli Metin</string>
+    <string name="ai_star_rewrite_header">İyileştirilmiş STAR Yeniden Yazımı</string>
+    <string name="ai_offline_note">Çevrimdışı deterministik hız analizi kullanılarak oluşturuldu.</string>
+
+    <string name="scripts_library_title">Metin Kütüphanesi</string>
+    <string name="scripts_new_cta">Yeni Metin</string>
+    <string name="scripts_edit_title">Metni Düzenle</string>
+    <string name="scripts_field_title">Konuşma Başlığı</string>
+    <string name="scripts_field_body">Teleprompter Metni</string>
+    <string name="scripts_export_json">JSON Dışa Aktar</string>
+    <string name="scripts_import_json">JSON İçe Aktar</string>
+
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_upgrade_pro">Pro\'ya Yükselt</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">Yapay zeka nefes işareti yeniden yazımlarını, markalı PDF puan kartlarını ve çoklu cihaz eşitlemesini açın.</string>
+    <string name="pro_active_status">Pro Etkin</string>
+    <string name="pro_free_status">Ücretsiz Stüdyo Katmanı</string>
+    <string name="pro_feature_ai">Gemini AI hız eleştirisi, nefes işaretleri ve STAR yeniden yazımı</string>
+    <string name="pro_feature_sync">Şifrelenmiş çoklu cihaz metin ve kayıt geçmişi eşitlemesi</string>
+    <string name="pro_feature_pdf">Markalı PDF prova puan kartı dışa aktarımı</string>
+    <string name="pro_feature_trends">Özel dolgu kelime takip listesi ve çoklu kayıt trend grafikleri</string>
+    <string name="pro_plan_yearly_badge">Yıllık · En İyi Değer</string>
+    <string name="pro_plan_monthly">Aylık Plan</string>
+    <string name="pro_plan_lifetime">Ömür Boyu Erişim</string>
+    <string name="pro_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="pro_billing_pending">Satın alma Google Play onayını bekliyor.</string>
+    <string name="pro_billing_unavailable">Çevrimdışıyken Google Play Faturalandırma kullanılamaz.</string>
+
+    <string name="settings_title">Stüdyo Ayarları</string>
+    <string name="settings_pacing_header">Hız ve Teleprompter</string>
+    <string name="settings_target_zone">Hedef WPM Bölgesi</string>
+    <string name="settings_font_scale">Prompter Yazı Tipi Ölçeği</string>
+    <string name="settings_appearance_header">Görünüm ve Takip Listesi</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_desc">Broadcast Arduvaz ve Kehribar yerine duvar kağıdı paletini kullan</string>
+    <string name="settings_test_pro_preview">Pro Önizlemesini Test Et</string>
+    <string name="settings_test_pro_preview_desc">Doğrulama için Pro yetkisini yerel olarak simüle et</string>
+    <string name="settings_watchlist_label">Özel dolgu kelime takip listesi (virgülle ayrılmış)</string>
+    <string name="settings_cloud_header">İsteğe Bağlı Bulut Eşitleme</string>
+    <string name="settings_sync_offline_note">Varsayılan olarak %100 çevrimdışı. Yalnızca çoklu cihaz yedeklemesi istiyorsanız oturum açın.</string>
+    <string name="settings_sign_in_google">Google ile Oturum Aç</string>
+    <string name="settings_sign_out">Oturumu Kapat</string>
+    <string name="settings_sync_now">Şimdi Eşitle</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">Canlı ses için mikrofon izni gereklidir veya sessizce prova yapmak için Stüdyo Provası\'na dokunun.</string>
+    <string name="msg_import_success">%d metin içe aktarıldı</string>
+    <string name="msg_import_error">Metin JSON dosyası içe aktarılamadı.</string>
+    <string name="msg_sync_complete">%d kayıt buluta eşitlendi</string>
+    <string name="msg_sync_requires_signin">Geçmişi eşitlemek için önce Google ile oturum açın.</string>
+    <string name="msg_export_ready">Dışa aktarım paylaşılmaya hazır</string>
+
+    <string name="tile_instant_rehearsal">Prova</string>
+    <string name="shortcut_rehearse_short">Prova</string>
+    <string name="shortcut_rehearse_long">Anında Stüdyo Provası</string>
+    <string name="shortcut_review_short">Son Kayıt</string>
+    <string name="shortcut_review_long">Son Kayıt Zaman Çizelgesini İncele</string>
+    <string name="widget_talk_countdown_name">Konuşma Geri Sayımı &amp; WPM</string>
+    <string name="widget_talk_countdown_desc">Yaklaşan sunum geri sayımını, son WPM\'i ve 1 dokunuşla başlatmayı gösterir.</string>
+    <string name="widget_days_left">%d gün kaldı</string>
+    <string name="widget_today_label">Bugün hazır</string>
+    <string name="widget_rehearse_cta">Prova Yapmak için Dokun</string>
+</resources>

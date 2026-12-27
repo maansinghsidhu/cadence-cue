@@ -1,0 +1,7 @@
+CadenceCue verwandelt Ihr Android-Telefon in ein Offline-Broadcast-Studio für Sprechtempo und Teleprompter.
+
+FUNKTIONEN:
+- Live-WPM-Tachometer mit Mermelstein-Akustikmotor.
+- Pausenverhältnis und Füllwort-Zähler.
+- Automatischer Teleprompter.
+- Interaktive Zeitleiste und exportierbare Berichte.

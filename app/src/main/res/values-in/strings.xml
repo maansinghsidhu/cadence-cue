@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Pelatih Kecepatan Bicara Studio Siaran</string>
+    <string name="deck_stage">Panggung Studio</string>
+    <string name="deck_scrubber">Dek Pemutar</string>
+
+    <string name="stage_default_title">Keynote Peluncuran Produk</string>
+    <string name="stage_empty_script">Ketuk Edit untuk menambahkan skrip latihan atau mulai berbicara secara langsung.</string>
+    <string name="stage_start_mic">Mulai Mik</string>
+    <string name="stage_stop_take">Berhenti &amp; Simpan</string>
+    <string name="stage_practice_run">Latihan Studio</string>
+    <string name="stage_review_latest">Buka Dek Pemutar</string>
+
+    <string name="hud_collapse_toggle">Alihkan HUD Telemetri</string>
+    <string name="hud_target_corridor">Target %1$d–%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f sil/s</string>
+    <string name="hud_pause_ratio">Rasio Jeda</string>
+    <string name="hud_fillers">Kata Pengisi</string>
+    <string name="hud_rhetorical_pauses">Jeda Retoris</string>
+    <string name="hud_rushed_bursts">Semburan Cepat</string>
+
+    <string name="preset_keynote">Keynote</string>
+    <string name="preset_star">Wawancara STAR</string>
+    <string name="preset_pitch">Pitch Deck</string>
+    <string name="preset_podcast">Podcast</string>
+
+    <string name="scrubber_empty_title">Belum Ada Rekaman Latihan</string>
+    <string name="scrubber_empty_body">Jalankan sesi mik langsung atau latihan studio untuk memeriksa linimasa WPM dan pin kata pengisi Anda.</string>
+    <string name="scrubber_empty_cta">Kembali ke Panggung Studio</string>
+    <string name="scrubber_avg_peak">Rata-rata %1$d · Puncak %2$d WPM</string>
+    <string name="scrubber_legend_teal">Zona Ideal &amp; Jeda</string>
+    <string name="scrubber_legend_rushed">Semburan Cepat</string>
+    <string name="scrubber_legend_filler">Pin Kata Pengisi</string>
+    <string name="scrubber_filler_pins_header">Pin Kata Pengisi untuk Dilewati (%d)</string>
+    <string name="scrubber_zero_fillers">Penyampaian bersih — nol kata pengisi terdeteksi.</string>
+    <string name="scrubber_pitch_variance">Variasi Nada</string>
+    <string name="scrubber_progression_header">Progresi Kecepatan Multi-Rekaman</string>
+    <string name="scrubber_transcript_header">Transkrip Disinkronkan</string>
+    <string name="scrubber_transcript_empty">Kadensi akustik ditangkap tanpa transkrip suara.</string>
+
+    <string name="export_text_btn">Bagikan Ringkasan</string>
+    <string name="export_csv_btn">Ekspor CSV</string>
+    <string name="export_pdf_btn">Lembar Nilai PDF</string>
+    <string name="ai_critique_btn">Kritik AI</string>
+    <string name="ai_critique_pro_btn">Kritik AI (Pro)</string>
+    <string name="ai_critique_title">Kritik Kecepatan AI (%d/100)</string>
+    <string name="ai_breath_script_header">Skrip Isyarat Napas</string>
+    <string name="ai_star_rewrite_header">Penulisan Ulang STAR yang Diperketat</string>
+    <string name="ai_offline_note">Dihasilkan menggunakan analisis kecepatan deterministik offline.</string>
+
+    <string name="scripts_library_title">Skrip Referensi</string>
+    <string name="scripts_new_cta">Skrip Baru</string>
+    <string name="scripts_edit_title">Edit Skrip</string>
+    <string name="scripts_field_title">Judul Pembicaraan</string>
+    <string name="scripts_field_body">Skrip Teleprompter</string>
+    <string name="scripts_export_json">Ekspor JSON</string>
+    <string name="scripts_import_json">Impor JSON</string>
+
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_upgrade_pro">Tingkatkan ke Pro</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">Buka penulisan ulang isyarat napas AI, lembar nilai PDF bermerek, dan sinkronisasi lintas perangkat.</string>
+    <string name="pro_active_status">Pro Aktif</string>
+    <string name="pro_free_status">Tingkat Studio Gratis</string>
+    <string name="pro_feature_ai">Kritik kecepatan Gemini AI, isyarat napas &amp; penulisan ulang STAR</string>
+    <string name="pro_feature_sync">Sinkronisasi terenkripsi lintas perangkat untuk skrip &amp; riwayat</string>
+    <string name="pro_feature_pdf">Ekspor lembar nilai latihan PDF bermerek</string>
+    <string name="pro_feature_trends">Daftar pantau kata pengisi kustom &amp; grafik tren multi-rekaman</string>
+    <string name="pro_plan_yearly_badge">Tahunan · Nilai Terbaik</string>
+    <string name="pro_plan_monthly">Paket Bulanan</string>
+    <string name="pro_plan_lifetime">Buka Kunci Selamanya</string>
+    <string name="pro_restore_purchases">Pulihkan Pembelian</string>
+    <string name="pro_billing_pending">Pembelian menunggu konfirmasi Google Play.</string>
+    <string name="pro_billing_unavailable">Penagihan Google Play tidak tersedia secara offline.</string>
+
+    <string name="settings_title">Pengaturan Studio</string>
+    <string name="settings_pacing_header">Kecepatan &amp; Teleprompter</string>
+    <string name="settings_target_zone">Zona WPM Target</string>
+    <string name="settings_font_scale">Skala Font Prompter</string>
+    <string name="settings_appearance_header">Tampilan &amp; Daftar Pantau</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_desc">Gunakan palet wallpaper alih-alih Broadcast Slate &amp; Amber</string>
+    <string name="settings_test_pro_preview">Uji Pratinjau Pro</string>
+    <string name="settings_test_pro_preview_desc">Simulasikan hak istimewa Pro secara lokal untuk verifikasi</string>
+    <string name="settings_watchlist_label">Daftar pantau kata pengisi kustom (dipisahkan koma)</string>
+    <string name="settings_cloud_header">Sinkronisasi Cloud Opsional</string>
+    <string name="settings_sync_offline_note">100% offline secara default. Masuk hanya jika Anda ingin cadangan lintas perangkat.</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">Izin mikrofon diperlukan untuk audio langsung, atau ketuk Latihan Studio untuk berlatih tanpa suara.</string>
+    <string name="msg_import_success">%d skrip berhasil diimpor</string>
+    <string name="msg_import_error">Tidak dapat mengimpor file JSON skrip.</string>
+    <string name="msg_sync_complete">Berhasil menyinkronkan %d catatan ke cloud</string>
+    <string name="msg_sync_requires_signin">Masuk dengan Google terlebih dahulu untuk menyinkronkan riwayat.</string>
+    <string name="msg_export_ready">Ekspor siap dibagikan</string>
+
+    <string name="tile_instant_rehearsal">Latihan</string>
+    <string name="shortcut_rehearse_short">Latihan</string>
+    <string name="shortcut_rehearse_long">Latihan Studio Instan</string>
+    <string name="shortcut_review_short">Rekaman Terakhir</string>
+    <string name="shortcut_review_long">Tinjau Linimasa Rekaman Terakhir</string>
+    <string name="widget_talk_countdown_name">Hitung Mundur Talk &amp; WPM</string>
+    <string name="widget_talk_countdown_desc">Menampilkan hitung mundur presentasi mendatang, WPM terakhir, dan peluncuran 1 ketukan.</string>
+    <string name="widget_days_left">%d hari lagi</string>
+    <string name="widget_today_label">Siap hari ini</string>
+    <string name="widget_rehearse_cta">Ketuk untuk Berlatih</string>
+</resources>

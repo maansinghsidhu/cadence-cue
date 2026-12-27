@@ -1,0 +1,6 @@
+Initial commercial release:
+- Offline Mermelstein syllable-nucleus WPM & pause-ratio engine
+- Live teleprompter overlay with Studio Run & mic capture
+- Interactive post-take cadence scrubber with tap-to-jump filler pins
+- Quick Settings rehearsal tile & Glance countdown widget
+- Optional AI pacing critique, PDF scorecards & multi-device sync

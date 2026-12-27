@@ -1,0 +1,1 @@
+Rilascio iniziale con motore acustico offline e teleprompter.

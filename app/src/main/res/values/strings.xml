@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CadenceCue</string>
+    <string name="app_tagline">Broadcast Studio Speech Pace Coach</string>
+    <string name="deck_stage">Studio Stage</string>
+    <string name="deck_scrubber">Scrubber Deck</string>
+
+    <string name="stage_default_title">Product Launch Keynote</string>
+    <string name="stage_empty_script">Tap Edit to add a rehearsal script or start speaking directly.</string>
+    <string name="stage_start_mic">Start Mic</string>
+    <string name="stage_stop_take">Stop &amp; Save</string>
+    <string name="stage_practice_run">Studio Run</string>
+    <string name="stage_review_latest">Open Scrubber Deck</string>
+
+    <string name="hud_collapse_toggle">Toggle Telemetry HUD</string>
+    <string name="hud_target_corridor">Target %1$d–%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f syl/s</string>
+    <string name="hud_pause_ratio">Pause Ratio</string>
+    <string name="hud_fillers">Fillers</string>
+    <string name="hud_rhetorical_pauses">Rhetorical Pauses</string>
+    <string name="hud_rushed_bursts">Rushed Bursts</string>
+
+    <string name="preset_keynote">Keynote</string>
+    <string name="preset_star">STAR Interview</string>
+    <string name="preset_pitch">Pitch Deck</string>
+    <string name="preset_podcast">Podcast</string>
+
+    <string name="scrubber_empty_title">No Rehearsal Takes Yet</string>
+    <string name="scrubber_empty_body">Run a live microphone session or Studio Run to inspect your WPM timeline and filler pins.</string>
+    <string name="scrubber_empty_cta">Back to Studio Stage</string>
+    <string name="scrubber_avg_peak">Avg %1$d · Peak %2$d WPM</string>
+    <string name="scrubber_legend_teal">Sweet Spot &amp; Pauses</string>
+    <string name="scrubber_legend_rushed">Rushed Burst</string>
+    <string name="scrubber_legend_filler">Filler Pin</string>
+    <string name="scrubber_filler_pins_header">Tap-to-Jump Filler Pins (%d)</string>
+    <string name="scrubber_zero_fillers">Clean delivery — zero filler words detected.</string>
+    <string name="scrubber_pitch_variance">Pitch Variance</string>
+    <string name="scrubber_progression_header">Multi-Take Pace Progression</string>
+    <string name="scrubber_transcript_header">Synchronized Transcript</string>
+    <string name="scrubber_transcript_empty">Acoustic cadence captured without speech transcript.</string>
+
+    <string name="export_text_btn">Share Summary</string>
+    <string name="export_csv_btn">Export CSV</string>
+    <string name="export_pdf_btn">PDF Scorecard</string>
+    <string name="ai_critique_btn">AI Critique</string>
+    <string name="ai_critique_pro_btn">AI Critique (Pro)</string>
+    <string name="ai_critique_title">AI Pacing Critique (%d/100)</string>
+    <string name="ai_breath_script_header">Breath-Cued Script</string>
+    <string name="ai_star_rewrite_header">Tightened STAR Rewrite</string>
+    <string name="ai_offline_note">Generated using offline deterministic pacing analysis.</string>
+
+    <string name="scripts_library_title">Cue Scripts</string>
+    <string name="scripts_new_cta">New Script</string>
+    <string name="scripts_edit_title">Edit Script</string>
+    <string name="scripts_field_title">Talk Title</string>
+    <string name="scripts_field_body">Teleprompter Script</string>
+    <string name="scripts_export_json">Export JSON</string>
+    <string name="scripts_import_json">Import JSON</string>
+
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_upgrade_pro">Upgrade Pro</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">Unlock AI breath-cue rewrites, branded PDF scorecards, and multi-device sync.</string>
+    <string name="pro_active_status">Pro Active</string>
+    <string name="pro_free_status">Free Studio Tier</string>
+    <string name="pro_feature_ai">Gemini AI pacing critique, breath cues &amp; STAR rewrite</string>
+    <string name="pro_feature_sync">Encrypted multi-device script &amp; take history sync</string>
+    <string name="pro_feature_pdf">Branded PDF rehearsal scorecard export</string>
+    <string name="pro_feature_trends">Custom filler watchlists &amp; multi-take trend charts</string>
+    <string name="pro_plan_yearly_badge">Annual · Best Value</string>
+    <string name="pro_plan_monthly">Monthly Plan</string>
+    <string name="pro_plan_lifetime">Lifetime Unlock</string>
+    <string name="pro_restore_purchases">Restore Purchases</string>
+    <string name="pro_billing_pending">Purchase pending Google Play confirmation.</string>
+    <string name="pro_billing_unavailable">Google Play Billing is unavailable offline.</string>
+
+    <string name="settings_title">Studio Settings</string>
+    <string name="settings_pacing_header">Pacing &amp; Teleprompter</string>
+    <string name="settings_target_zone">Target WPM Zone</string>
+    <string name="settings_font_scale">Prompt Font Scale</string>
+    <string name="settings_appearance_header">Appearance &amp; Watchlist</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Use wallpaper palette instead of Broadcast Slate &amp; Amber</string>
+    <string name="settings_test_pro_preview">Test Pro Preview</string>
+    <string name="settings_test_pro_preview_desc">Simulate Pro entitlement locally for verification</string>
+    <string name="settings_watchlist_label">Custom Filler Watchlist (comma-separated)</string>
+    <string name="settings_cloud_header">Optional Cloud Sync</string>
+    <string name="settings_sync_offline_note">100% offline by default. Sign in only if you want multi-device backup.</string>
+    <string name="settings_sign_in_google">Sign in with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Now</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">Microphone permission needed for live audio, or tap Studio Run to rehearse silently.</string>
+    <string name="msg_import_success">Imported %d script(s)</string>
+    <string name="msg_import_error">Unable to import scripts JSON file.</string>
+    <string name="msg_sync_complete">Synced %d record(s) to cloud</string>
+    <string name="msg_sync_requires_signin">Sign in with Google first to sync history.</string>
+    <string name="msg_export_ready">Export ready to share</string>
+
+    <string name="tile_instant_rehearsal">Rehearse</string>
+    <string name="shortcut_rehearse_short">Rehearse</string>
+    <string name="shortcut_rehearse_long">Instant Studio Rehearsal</string>
+    <string name="shortcut_review_short">Last Take</string>
+    <string name="shortcut_review_long">Review Last Take Timeline</string>
+    <string name="widget_talk_countdown_name">Talk Countdown &amp; WPM</string>
+    <string name="widget_talk_countdown_desc">Shows upcoming presentation countdown, last WPM, and 1-tap launch.</string>
+    <string name="widget_days_left">%d days left</string>
+    <string name="widget_today_label">Ready today</string>
+    <string name="widget_rehearse_cta">Tap to Rehearse</string>
+</resources>

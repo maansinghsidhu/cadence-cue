@@ -1,0 +1,7 @@
+CadenceCue mengubah Android Anda menjadi studio siaran offline dan teleprompter untuk melatih kecepatan bicara Anda.
+
+FITUR:
+- Takometer WPM langsung dengan mesin akustik Mermelstein.
+- Rasio jeda dan penghitung kata pengisi.
+- Teleprompter gulir otomatis.
+- Linimasa interaktif dan ekspor laporan.

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Coach de Rythme de Parole pour Studio de Diffusion</string>
+    <string name="deck_stage">Scène de Studio</string>
+    <string name="deck_scrubber">Table de Mixage</string>
+
+    <string name="stage_default_title">Keynote de Lancement de Produit</string>
+    <string name="stage_empty_script">Appuyez sur Modifier pour ajouter un script de répétition ou commencez à parler directement.</string>
+    <string name="stage_start_mic">Démarrer le Micro</string>
+    <string name="stage_stop_take">Arrêter et Enregistrer</string>
+    <string name="stage_practice_run">Répétition Studio</string>
+    <string name="stage_review_latest">Ouvrir la Table de Lecture</string>
+
+    <string name="hud_collapse_toggle">Basculer le HUD de Télémétrie</string>
+    <string name="hud_target_corridor">Cible %1$d–%2$d Mots/min</string>
+    <string name="hud_wpm_unit">Mots/min · %.1f syl/s</string>
+    <string name="hud_pause_ratio">Ratio de Pause</string>
+    <string name="hud_fillers">Tics de Langage</string>
+    <string name="hud_rhetorical_pauses">Pauses Rhétoriques</string>
+    <string name="hud_rushed_bursts">Accélérations</string>
+
+    <string name="preset_keynote">Conférence</string>
+    <string name="preset_star">Entretien STAR</string>
+    <string name="preset_pitch">Pitch Deck</string>
+    <string name="preset_podcast">Podcast</string>
+
+    <string name="scrubber_empty_title">Aucune Prise Enregistrée</string>
+    <string name="scrubber_empty_body">Lancez une session micro en direct ou une répétition pour inspecter votre chronologie WPM et vos tics de langage.</string>
+    <string name="scrubber_empty_cta">Retour à la Scène de Studio</string>
+    <string name="scrubber_avg_peak">Moy %1$d · Pic %2$d Mots/min</string>
+    <string name="scrubber_legend_teal">Zone Idéale et Pauses</string>
+    <string name="scrubber_legend_rushed">Accélération</string>
+    <string name="scrubber_legend_filler">Épinglette de Tic</string>
+    <string name="scrubber_filler_pins_header">Épinglettes de Tics (%d)</string>
+    <string name="scrubber_zero_fillers">Discours fluide — zéro mot de remplissage détecté.</string>
+    <string name="scrubber_pitch_variance">Variance de Ton</string>
+    <string name="scrubber_progression_header">Progression du Rythme Multi-Prise</string>
+    <string name="scrubber_transcript_header">Transcription Synchronisée</string>
+    <string name="scrubber_transcript_empty">Cadence acoustique capturée sans transcription vocale.</string>
+
+    <string name="export_text_btn">Partager le Résumé</string>
+    <string name="export_csv_btn">Exporter en CSV</string>
+    <string name="export_pdf_btn">Fiche PDF</string>
+    <string name="ai_critique_btn">Critique IA</string>
+    <string name="ai_critique_pro_btn">Critique IA (Pro)</string>
+    <string name="ai_critique_title">Critique de Rythme par IA (%d/100)</string>
+    <string name="ai_breath_script_header">Script avec Indications de Respiration</string>
+    <string name="ai_star_rewrite_header">Réécriture STAR Optimisée</string>
+    <string name="ai_offline_note">Généré via une analyse de rythme déterministe hors ligne.</string>
+
+    <string name="scripts_library_title">Scripts de Répétition</string>
+    <string name="scripts_new_cta">Nouveau Script</string>
+    <string name="scripts_edit_title">Modifier le Script</string>
+    <string name="scripts_field_title">Titre de l\'Exposé</string>
+    <string name="scripts_field_body">Script du Téléprompteur</string>
+    <string name="scripts_export_json">Exporter en JSON</string>
+    <string name="scripts_import_json">Importer du JSON</string>
+
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_upgrade_pro">Passer à Pro</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">Débloquez les réécritures de respiration par IA, les fiches PDF personnalisées et la synchronisation.</string>
+    <string name="pro_active_status">Pro Actif</string>
+    <string name="pro_free_status">Niveau Studio Gratuit</string>
+    <string name="pro_feature_ai">Critique de rythme Gemini AI, indices de respiration et réécriture STAR</string>
+    <string name="pro_feature_sync">Synchronisation chiffrée multi-appareils des scripts et de l\'historique</string>
+    <string name="pro_feature_pdf">Exportation de fiches de répétition PDF personnalisées</string>
+    <string name="pro_feature_trends">Suivi personnalisé des tics et graphiques de progression</string>
+    <string name="pro_plan_yearly_badge">Annuel · Meilleure Offre</string>
+    <string name="pro_plan_monthly">Forfait Mensuel</string>
+    <string name="pro_plan_lifetime">Accès à vie</string>
+    <string name="pro_restore_purchases">Restaurer les Achats</string>
+    <string name="pro_billing_pending">Achat en attente de confirmation Google Play.</string>
+    <string name="pro_billing_unavailable">La facturation Google Play est indisponible hors ligne.</string>
+
+    <string name="settings_title">Paramètres du Studio</string>
+    <string name="settings_pacing_header">Rythme et Téléprompteur</string>
+    <string name="settings_target_zone">Zone Cible Mots/min</string>
+    <string name="settings_font_scale">Taille de Police du Prompteur</string>
+    <string name="settings_appearance_header">Apparence et Surveillance</string>
+    <string name="settings_dynamic_color">Couleur Dynamique Material You</string>
+    <string name="settings_dynamic_color_desc">Utiliser la palette du fond d\'écran au lieu d\'Ardoise et Ambre</string>
+    <string name="settings_test_pro_preview">Tester l\'Aperçu Pro</string>
+    <string name="settings_test_pro_preview_desc">Simuler l\'abonnement Pro localement pour vérification</string>
+    <string name="settings_watchlist_label">Liste de surveillance des tics (séparés par des virgules)</string>
+    <string name="settings_cloud_header">Synchronisation Cloud Optionnelle</string>
+    <string name="settings_sync_offline_note">100% hors ligne par défaut. Connectez-vous uniquement pour la sauvegarde multi-appareils.</string>
+    <string name="settings_sign_in_google">Se connecter avec Google</string>
+    <string name="settings_sign_out">Se Déconnecter</string>
+    <string name="settings_sync_now">Synchroniser Maintenant</string>
+    <string name="settings_privacy_policy">Politique de Confidentialité</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">Autorisation de microphone requise pour l\'audio en direct, ou appuyez sur Répétition Studio.</string>
+    <string name="msg_import_success">%d script(s) importé(s)</string>
+    <string name="msg_import_error">Impossible d\'importer le fichier JSON de scripts.</string>
+    <string name="msg_sync_complete">%d enregistrement(s) synchronisé(s) vers le cloud</string>
+    <string name="msg_sync_requires_signin">Connectez-vous avec Google d\'abord pour synchroniser l\'historique.</string>
+    <string name="msg_export_ready">Exportation prête à être partagée</string>
+
+    <string name="tile_instant_rehearsal">Répéter</string>
+    <string name="shortcut_rehearse_short">Répéter</string>
+    <string name="shortcut_rehearse_long">Répétition Studio Instantanée</string>
+    <string name="shortcut_review_short">Dernière Prise</string>
+    <string name="shortcut_review_long">Examiner la Chronologie de la Dernière Prise</string>
+    <string name="widget_talk_countdown_name">Compte à Rebours &amp; Mots/min</string>
+    <string name="widget_talk_countdown_desc">Affiche le compte à rebours, le dernier WPM et un lancement rapide.</string>
+    <string name="widget_days_left">%d jours restants</string>
+    <string name="widget_today_label">Prêt aujourd\'hui</string>
+    <string name="widget_rehearse_cta">Appuyer pour Répéter</string>
+</resources>

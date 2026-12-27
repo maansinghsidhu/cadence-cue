@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">브로드캐스트 스튜디오 스피치 페이스 코치</string>
+    <string name="deck_stage">스튜디오 스테이지</string>
+    <string name="deck_scrubber">재생 데크</string>
+
+    <string name="stage_default_title">제품 출시 키노트</string>
+    <string name="stage_empty_script">편집을 눌러 리허설 대본을 추가하거나 바로 말하기를 시작하세요.</string>
+    <string name="stage_start_mic">마이크 시작</string>
+    <string name="stage_stop_take">중지 및 저장</string>
+    <string name="stage_practice_run">스튜디오 연습</string>
+    <string name="stage_review_latest">재생 데크 열기</string>
+
+    <string name="hud_collapse_toggle">원격 측정 HUD 전환</string>
+    <string name="hud_target_corridor">목표 %1$d–%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f 음절/초</string>
+    <string name="hud_pause_ratio">일시정지 비율</string>
+    <string name="hud_fillers">군소리</string>
+    <string name="hud_rhetorical_pauses">수사적 일시정지</string>
+    <string name="hud_rushed_bursts">급한 구간</string>
+
+    <string name="preset_keynote">키노트</string>
+    <string name="preset_star">STAR 면접</string>
+    <string name="preset_pitch">피치 덱</string>
+    <string name="preset_podcast">팟캐스트</string>
+
+    <string name="scrubber_empty_title">녹음된 리허설이 없습니다</string>
+    <string name="scrubber_empty_body">라이브 마이크 세션이나 스튜디오 연습을 실행하여 WPM 타임라인과 군소리 핀을 확인하세요.</string>
+    <string name="scrubber_empty_cta">스튜디오 스테이지로 돌아가기</string>
+    <string name="scrubber_avg_peak">평균 %1$d · 최고 %2$d WPM</string>
+    <string name="scrubber_legend_teal">적정 구간 및 일시정지</string>
+    <string name="scrubber_legend_rushed">급한 구간</string>
+    <string name="scrubber_legend_filler">군소리 핀</string>
+    <string name="scrubber_filler_pins_header">건너뛸 군소리 핀 (%d)</string>
+    <string name="scrubber_zero_fillers">깔끔한 스피치 — 감지된 군소리가 없습니다.</string>
+    <string name="scrubber_pitch_variance">음고 변동</string>
+    <string name="scrubber_progression_header">다중 테이크 페이스 진행</string>
+    <string name="scrubber_transcript_header">동기화된 자막</string>
+    <string name="scrubber_transcript_empty">음성 자막 없이 음향 억양이 캡처되었습니다.</string>
+
+    <string name="export_text_btn">요약 공유</string>
+    <string name="export_csv_btn">CSV 내보내기</string>
+    <string name="export_pdf_btn">PDF 성과표</string>
+    <string name="ai_critique_btn">AI 평가</string>
+    <string name="ai_critique_pro_btn">AI 평가 (Pro)</string>
+    <string name="ai_critique_title">AI 페이스 평가 (%d/100)</string>
+    <string name="ai_breath_script_header">호흡이 표시된 스크립트</string>
+    <string name="ai_star_rewrite_header">최적화된 STAR 재작성</string>
+    <string name="ai_offline_note">오프라인 결정론적 페이스 분석을 사용하여 생성되었습니다.</string>
+
+    <string name="scripts_library_title">대본 라이브러리</string>
+    <string name="scripts_new_cta">새 대본</string>
+    <string name="scripts_edit_title">대본 편집</string>
+    <string name="scripts_field_title">발표 제목</string>
+    <string name="scripts_field_body">프롬프터 대본</string>
+    <string name="scripts_export_json">JSON 내보내기</string>
+    <string name="scripts_import_json">JSON 가져오기</string>
+
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_upgrade_pro">Pro로 업그레이드</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">AI 호흡 큐 재작성, 브랜드 PDF 성과표 및 멀티 디바이스 동기화를 잠금 해제하세요.</string>
+    <string name="pro_active_status">Pro 활성화됨</string>
+    <string name="pro_free_status">무료 스튜디오 등급</string>
+    <string name="pro_feature_ai">Gemini AI 페이스 평가, 호흡 큐 및 STAR 재작성</string>
+    <string name="pro_feature_sync">암호화된 멀티 디바이스 대본 및 테이크 기록 동기화</string>
+    <string name="pro_feature_pdf">브랜드가 포함된 PDF 리허설 성과표 내보내기</string>
+    <string name="pro_feature_trends">사용자 지정 군소리 감시 목록 및 멀티 테이크 추세 차트</string>
+    <string name="pro_plan_yearly_badge">연간 · 최고 가성비</string>
+    <string name="pro_plan_monthly">월간 플랜</string>
+    <string name="pro_plan_lifetime">평생 소장</string>
+    <string name="pro_restore_purchases">구매 복원</string>
+    <string name="pro_billing_pending">Google Play 확인 대기 중입니다.</string>
+    <string name="pro_billing_unavailable">오프라인에서는 Google Play 결제를 사용할 수 없습니다.</string>
+
+    <string name="settings_title">스튜디오 설정</string>
+    <string name="settings_pacing_header">페이스 및 텔레프롬프터</string>
+    <string name="settings_target_zone">목표 WPM 영역</string>
+    <string name="settings_font_scale">프롬프터 글꼴 배율</string>
+    <string name="settings_appearance_header">외관 및 감시 목록</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_dynamic_color_desc">브로드캐스트 슬레이트 &amp; 앰버 대신 배경화면 팔레트 사용</string>
+    <string name="settings_test_pro_preview">Pro 미리보기 테스트</string>
+    <string name="settings_test_pro_preview_desc">확인을 위해 로컬에서 Pro 권한 시뮬레이션</string>
+    <string name="settings_watchlist_label">사용자 지정 군소리 감시 목록 (쉼표로 구분)</string>
+    <string name="settings_cloud_header">선택적 클라우드 동기화</string>
+    <string name="settings_sync_offline_note">기본적으로 100% 오프라인. 다기기 백업이 필요한 경우에만 로그인하세요.</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">지금 동기화</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">라이브 오디오에 마이크 권한이 필요합니다. 조용히 연습하려면 스튜디오 연습을 누르세요.</string>
+    <string name="msg_import_success">%d개의 대본을 가져왔습니다</string>
+    <string name="msg_import_error">대본 JSON 파일을 가져올 수 없습니다.</string>
+    <string name="msg_sync_complete">%d개의 레코드를 클라우드에 동기화했습니다</string>
+    <string name="msg_sync_requires_signin">기록을 동기화하려면 먼저 Google로 로그인하세요.</string>
+    <string name="msg_export_ready">공유할 내보내기 준비 완료</string>
+
+    <string name="tile_instant_rehearsal">리허설</string>
+    <string name="shortcut_rehearse_short">리허설</string>
+    <string name="shortcut_rehearse_long">즉석 스튜디오 리허설</string>
+    <string name="shortcut_review_short">마지막 테イク</string>
+    <string name="shortcut_review_long">마지막 테이크 타임라인 검토</string>
+    <string name="widget_talk_countdown_name">발표 카운트다운 &amp; WPM</string>
+    <string name="widget_talk_countdown_desc">다가오는 발표 카운트다운, 마지막 WPM 및 원터치 실행을 표시합니다.</string>
+    <string name="widget_days_left">%d일 남음</string>
+    <string name="widget_today_label">오늘 준비됨</string>
+    <string name="widget_rehearse_cta">리허설하려면 누르세요</string>
+</resources>

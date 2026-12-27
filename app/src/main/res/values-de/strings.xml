@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Broadcast-Studio Sprechtempo-Coach</string>
+    <string name="deck_stage">Studio-Bühne</string>
+    <string name="deck_scrubber">Wiedergabe-Deck</string>
+
+    <string name="stage_default_title">Produkt-Launch Keynote</string>
+    <string name="stage_empty_script">Tippe auf Bearbeiten, um ein Skript hinzuzufügen oder direkt zu sprechen.</string>
+    <string name="stage_start_mic">Mikrofon starten</string>
+    <string name="stage_stop_take">Stoppen &amp; Speichern</string>
+    <string name="stage_practice_run">Studio-Durchlauf</string>
+    <string name="stage_review_latest">Wiedergabe-Deck öffnen</string>
+
+    <string name="hud_collapse_toggle">Telemetrie-HUD umschalten</string>
+    <string name="hud_target_corridor">Ziel %1$d–%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f Syl/s</string>
+    <string name="hud_pause_ratio">Pausenverhältnis</string>
+    <string name="hud_fillers">Füllwörter</string>
+    <string name="hud_rhetorical_pauses">Rhetorische Pausen</string>
+    <string name="hud_rushed_bursts">Gehetzte Passagen</string>
+
+    <string name="preset_keynote">Keynote</string>
+    <string name="preset_star">STAR-Interview</string>
+    <string name="preset_pitch">Pitch Deck</string>
+    <string name="preset_podcast">Podcast</string>
+
+    <string name="scrubber_empty_title">Noch Keine Aufnahmen</string>
+    <string name="scrubber_empty_body">Starte eine Live-Mikrofonsitzung oder einen Studio-Durchlauf, um deine WPM-Timeline und Füllwörter zu prüfen.</string>
+    <string name="scrubber_empty_cta">Zurück zur Studio-Bühne</string>
+    <string name="scrubber_avg_peak">Durchs. %1$d · Spitze %2$d WPM</string>
+    <string name="scrubber_legend_teal">Zielzone &amp; Pausen</string>
+    <string name="scrubber_legend_rushed">Gehetzte Passage</string>
+    <string name="scrubber_legend_filler">Füllwort-Markierung</string>
+    <string name="scrubber_filler_pins_header">Füllwort-Markierungen (%d)</string>
+    <string name="scrubber_zero_fillers">Sauberer Vortrag — keine Füllwörter erkannt.</string>
+    <string name="scrubber_pitch_variance">Tonhöhenabweichung</string>
+    <string name="scrubber_progression_header">Tempo-Verlauf über mehrere Takes</string>
+    <string name="scrubber_transcript_header">Synchronisiertes Transkript</string>
+    <string name="scrubber_transcript_empty">Akustische Kadenz ohne Sprachtranskript erfasst.</string>
+
+    <string name="export_text_btn">Zusammenfassung teilen</string>
+    <string name="export_csv_btn">CSV exportieren</string>
+    <string name="export_pdf_btn">PDF-Scorecard</string>
+    <string name="ai_critique_btn">KI-Kritik</string>
+    <string name="ai_critique_pro_btn">KI-Kritik (Pro)</string>
+    <string name="ai_critique_title">KI-Tempokritik (%d/100)</string>
+    <string name="ai_breath_script_header">Skript mit Atempausen</string>
+    <string name="ai_star_rewrite_header">Optimierte STAR-Fassung</string>
+    <string name="ai_offline_note">Erstellt durch deterministische Offline-Tempoanalyse.</string>
+
+    <string name="scripts_library_title">Skripte</string>
+    <string name="scripts_new_cta">Neues Skript</string>
+    <string name="scripts_edit_title">Skript bearbeiten</string>
+    <string name="scripts_field_title">Vortragstitel</string>
+    <string name="scripts_field_body">Teleprompter-Skript</string>
+    <string name="scripts_export_json">JSON exportieren</string>
+    <string name="scripts_import_json">JSON importieren</string>
+
+    <string name="action_save">Speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_upgrade_pro">Pro freischalten</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">Schalte KI-Atempausen, gebrandete PDF-Scorecards und Multi-Device-Sync frei.</string>
+    <string name="pro_active_status">Pro Aktiv</string>
+    <string name="pro_free_status">Kostenlose Studio-Stufe</string>
+    <string name="pro_feature_ai">Gemini KI-Tempokritik, Atempausen &amp; STAR-Rewrite</string>
+    <string name="pro_feature_sync">Verschlüsselte Cloud-Synchronisierung für Skripte und Verlauf</string>
+    <string name="pro_feature_pdf">Export gebrandeter PDF-Probenauswertungen</string>
+    <string name="pro_feature_trends">Benutzerdefinierte Füllwort-Watchlist &amp; Verlaufsgrafiken</string>
+    <string name="pro_plan_yearly_badge">Jährlich · Bestes Angebot</string>
+    <string name="pro_plan_monthly">Monatsabo</string>
+    <string name="pro_plan_lifetime">Unbegrenzter Zugriff</string>
+    <string name="pro_restore_purchases">Käufe wiederherstellen</string>
+    <string name="pro_billing_pending">Kauf wartet auf Google Play Bestätigung.</string>
+    <string name="pro_billing_unavailable">Google Play Billing ist offline nicht verfügbar.</string>
+
+    <string name="settings_title">Studio-Einstellungen</string>
+    <string name="settings_pacing_header">Tempo &amp; Teleprompter</string>
+    <string name="settings_target_zone">Ziel-WPM-Bereich</string>
+    <string name="settings_font_scale">Prompter-Schriftgröße</string>
+    <string name="settings_appearance_header">Darstellung &amp; Überwachung</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farben</string>
+    <string name="settings_dynamic_color_desc">Hintergrundbild-Palette statt Broadcast Slate &amp; Amber verwenden</string>
+    <string name="settings_test_pro_preview">Pro-Vorschau testen</string>
+    <string name="settings_test_pro_preview_desc">Pro-Berechtigung lokal zu Testzwecken simulieren</string>
+    <string name="settings_watchlist_label">Benutzerdefinierte Füllwörter (kommagetrennt)</string>
+    <string name="settings_cloud_header">Optionale Cloud-Synchronisierung</string>
+    <string name="settings_sync_offline_note">Standardmäßig 100% offline. Nur für Gerätesynchronisierung anmelden.</string>
+    <string name="settings_sign_in_google">Mit Google anmelden</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sync_now">Jetzt synchronisieren</string>
+    <string name="settings_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">Mikrofonberechtigung für Live-Audio erforderlich oder tippe auf Studio-Durchlauf.</string>
+    <string name="msg_import_success">%d Skript(e) importiert</string>
+    <string name="msg_import_error">Skript-JSON-Datei konnte nicht importiert werden.</string>
+    <string name="msg_sync_complete">%d Datensatz(-sätze) in die Cloud synchronisiert</string>
+    <string name="msg_sync_requires_signin">Bitte zuerst mit Google anmelden, um den Verlauf zu synchronisieren.</string>
+    <string name="msg_export_ready">Export bereit zum Teilen</string>
+
+    <string name="tile_instant_rehearsal">Probe</string>
+    <string name="shortcut_rehearse_short">Probe</string>
+    <string name="shortcut_rehearse_long">Sofortige Studio-Probe</string>
+    <string name="shortcut_review_short">Letzter Take</string>
+    <string name="shortcut_review_long">Timeline des letzten Takes prüfen</string>
+    <string name="widget_talk_countdown_name">Vortrags-Countdown &amp; WPM</string>
+    <string name="widget_talk_countdown_desc">Zeigt Präsentations-Countdown, letzte WPM und Schnellstart.</string>
+    <string name="widget_days_left">%d Tage verbleibend</string>
+    <string name="widget_today_label">Heute bereit</string>
+    <string name="widget_rehearse_cta">Zum Proben tippen</string>
+</resources>

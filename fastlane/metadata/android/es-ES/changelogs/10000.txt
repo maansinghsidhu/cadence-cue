@@ -1,0 +1,1 @@
+Lanzamiento inicial con motor acústico offline y teleprónter.

@@ -15,7 +15,9 @@ import androidx.room.RoomDatabase
     exportSchema = true,
 )
 abstract class CadenceDatabase : RoomDatabase() {
-    abstract fun cadenceDao(): CadenceDao
+    abstract fun speechDao(): SpeechDao
+
+    abstract fun takeDao(): TakeDao
 
     companion object {
         @Volatile

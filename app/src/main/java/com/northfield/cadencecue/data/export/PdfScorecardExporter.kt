@@ -24,107 +24,10 @@ object PdfScorecardExporter {
             val page = doc.startPage(pageInfo)
             val canvas = page.canvas
 
-            val headerBg = Paint().apply { color = Color.rgb(15, 18, 24) }
-            canvas.drawRect(0f, 0f, 595f, 118f, headerBg)
-
-            val accentPaint = Paint().apply { color = Color.rgb(224, 122, 34) }
-            canvas.drawRect(0f, 112f, 595f, 118f, accentPaint)
-
-            val titlePaint = Paint().apply {
-                color = Color.WHITE
-                textSize = 22f
-                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-                isAntiAlias = true
-            }
-            val subPaint = Paint().apply {
-                color = Color.rgb(184, 192, 204)
-                textSize = 12f
-                isAntiAlias = true
-            }
-            canvas.drawText("CadenceCue — Rehearsal Scorecard", 36f, 52f, titlePaint)
-            canvas.drawText(take.speechTitle.take(64), 36f, 78f, subPaint)
-            canvas.drawText(
-                "Target Zone: ${take.targetMinWpm}–${take.targetMaxWpm} WPM  |  Duration: ${take.durationMs / 1000L}s",
-                36f,
-                98f,
-                subPaint,
-            )
-
-            val labelPaint = Paint().apply {
-                color = Color.rgb(66, 74, 87)
-                textSize = 11f
-                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-                isAntiAlias = true
-            }
-            val valuePaint = Paint().apply {
-                color = Color.rgb(18, 22, 31)
-                textSize = 16f
-                typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-                isAntiAlias = true
-            }
-            val bodyPaint = Paint().apply {
-                color = Color.rgb(18, 22, 31)
-                textSize = 11f
-                isAntiAlias = true
-            }
-
-            val metrics = listOf(
-                "AVG WPM" to "${take.averageWpm}",
-                "PEAK WPM" to "${take.peakWpm}",
-                "PAUSE RATIO" to "${take.pauseRatioPercent}%",
-                "FILLERS" to "${take.fillerCount}",
-                "RHETORICAL PAUSES" to "${take.rhetoricalPauseCount}",
-                "RUSHED BURSTS" to "${take.rushedBurstCount}",
-            )
-            metrics.forEachIndexed { idx, (label, value) ->
-                val col = idx % 3
-                val row = idx / 3
-                val x = 36f + col * 180f
-                val y = 160f + row * 64f
-                canvas.drawText(label, x, y, labelPaint)
-                canvas.drawText(value, x, y + 22f, valuePaint)
-            }
-
-            var cursorY = 300f
-            canvas.drawText("FILLER & PAUSE MARKERS", 36f, cursorY, labelPaint)
-            cursorY += 18f
-            val fillerLine = if (take.fillers.isEmpty()) {
-                "Zero filler words detected."
-            } else {
-                take.fillers.take(12).joinToString("  |  ") {
-                    "${it.phrase} @ ${ExportSanitizer.formatTimestampMs(it.timestampMs)}"
-                }
-            }
-            cursorY = drawWrappedText(canvas, fillerLine, 36f, cursorY, 520f, bodyPaint)
-
-            take.aiCritique?.let { critique ->
-                cursorY += 16f
-                canvas.drawText("AI PACING CRITIQUE (${critique.pacingScore}/100)", 36f, cursorY, labelPaint)
-                cursorY += 18f
-                cursorY = drawWrappedText(canvas, critique.overallVerdict, 36f, cursorY, 520f, bodyPaint)
-                cursorY += 10f
-                cursorY = drawWrappedText(
-                    canvas,
-                    "Breath-Cued Script:\n${critique.annotatedScriptWithBreathCues}",
-                    36f,
-                    cursorY,
-                    520f,
-                    bodyPaint,
-                )
-            }
-
-            cursorY += 18f
-            canvas.drawText("TRANSCRIPT", 36f, cursorY, labelPaint)
-            cursorY += 18f
-            drawWrappedText(
-                canvas,
-                take.transcript.ifBlank { "(Acoustic-only rehearsal)" },
-                36f,
-                cursorY,
-                520f,
-                bodyPaint,
-                maxY = 800f,
-            )
+            drawHeader(canvas, take)
+            val paints = createBodyPaints()
+            drawMetricsGrid(canvas, take, paints.label, paints.value)
+            drawBodySections(canvas, take, paints.label, paints.body)
 
             doc.finishPage(page)
             FileOutputStream(outFile).use { stream ->
@@ -133,6 +36,128 @@ object PdfScorecardExporter {
             doc.close()
             outFile
         }
+
+    private data class ScorecardPaints(
+        val label: Paint,
+        val value: Paint,
+        val body: Paint,
+    )
+
+    private fun createBodyPaints(): ScorecardPaints = ScorecardPaints(
+        label = Paint().apply {
+            color = Color.rgb(66, 74, 87)
+            textSize = 11f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            isAntiAlias = true
+        },
+        value = Paint().apply {
+            color = Color.rgb(18, 22, 31)
+            textSize = 16f
+            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
+            isAntiAlias = true
+        },
+        body = Paint().apply {
+            color = Color.rgb(18, 22, 31)
+            textSize = 11f
+            isAntiAlias = true
+        },
+    )
+
+    private fun drawHeader(canvas: android.graphics.Canvas, take: TakeSummary) {
+        val headerBg = Paint().apply { color = Color.rgb(15, 18, 24) }
+        canvas.drawRect(0f, 0f, 595f, 118f, headerBg)
+        val accentPaint = Paint().apply { color = Color.rgb(224, 122, 34) }
+        canvas.drawRect(0f, 112f, 595f, 118f, accentPaint)
+        val titlePaint = Paint().apply {
+            color = Color.WHITE
+            textSize = 22f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            isAntiAlias = true
+        }
+        val subPaint = Paint().apply {
+            color = Color.rgb(184, 192, 204)
+            textSize = 12f
+            isAntiAlias = true
+        }
+        canvas.drawText("CadenceCue — Rehearsal Scorecard", 36f, 52f, titlePaint)
+        canvas.drawText(take.speechTitle.take(64), 36f, 78f, subPaint)
+        canvas.drawText(
+            "Target Zone: ${take.targetMinWpm}–${take.targetMaxWpm} WPM  |  Duration: ${take.durationMs / 1000L}s",
+            36f,
+            98f,
+            subPaint,
+        )
+    }
+
+    private fun drawMetricsGrid(
+        canvas: android.graphics.Canvas,
+        take: TakeSummary,
+        labelPaint: Paint,
+        valuePaint: Paint,
+    ) {
+        val metrics = listOf(
+            "AVG WPM" to "${take.averageWpm}",
+            "PEAK WPM" to "${take.peakWpm}",
+            "PAUSE RATIO" to "${take.pauseRatioPercent}%",
+            "FILLERS" to "${take.fillerCount}",
+            "RHETORICAL PAUSES" to "${take.rhetoricalPauseCount}",
+            "RUSHED BURSTS" to "${take.rushedBurstCount}",
+        )
+        metrics.forEachIndexed { idx, (label, value) ->
+            val col = idx % 3
+            val row = idx / 3
+            val x = 36f + col * 180f
+            val y = 160f + row * 64f
+            canvas.drawText(label, x, y, labelPaint)
+            canvas.drawText(value, x, y + 22f, valuePaint)
+        }
+    }
+
+    private fun drawBodySections(
+        canvas: android.graphics.Canvas,
+        take: TakeSummary,
+        labelPaint: Paint,
+        bodyPaint: Paint,
+    ) {
+        var cursorY = 300f
+        canvas.drawText("FILLER & PAUSE MARKERS", 36f, cursorY, labelPaint)
+        cursorY += 18f
+        val fillerLine = if (take.fillers.isEmpty()) {
+            "Zero filler words detected."
+        } else {
+            take.fillers.take(12).joinToString("  |  ") {
+                "${it.phrase} @ ${ExportSanitizer.formatTimestampMs(it.timestampMs)}"
+            }
+        }
+        cursorY = drawWrappedText(canvas, fillerLine, 36f, cursorY, 520f, bodyPaint)
+        take.aiCritique?.let { critique ->
+            cursorY += 16f
+            canvas.drawText("AI PACING CRITIQUE (${critique.pacingScore}/100)", 36f, cursorY, labelPaint)
+            cursorY += 18f
+            cursorY = drawWrappedText(canvas, critique.overallVerdict, 36f, cursorY, 520f, bodyPaint)
+            cursorY += 10f
+            cursorY = drawWrappedText(
+                canvas,
+                "Breath-Cued Script:\n${critique.annotatedScriptWithBreathCues}",
+                36f,
+                cursorY,
+                520f,
+                bodyPaint,
+            )
+        }
+        cursorY += 18f
+        canvas.drawText("TRANSCRIPT", 36f, cursorY, labelPaint)
+        cursorY += 18f
+        drawWrappedText(
+            canvas,
+            take.transcript.ifBlank { "(Acoustic-only rehearsal)" },
+            36f,
+            cursorY,
+            520f,
+            bodyPaint,
+            maxY = 800f,
+        )
+    }
 
     private fun drawWrappedText(
         canvas: android.graphics.Canvas,

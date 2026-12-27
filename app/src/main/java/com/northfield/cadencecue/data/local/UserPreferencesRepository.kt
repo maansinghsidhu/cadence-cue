@@ -36,23 +36,24 @@ data class UserPreferences(
     val lastSyncedEpochMs: Long = 0L,
 )
 
+private object UserPreferencesRepositoryKeys {
+    val targetMinWpm = intPreferencesKey("target_min_wpm")
+    val targetMaxWpm = intPreferencesKey("target_max_wpm")
+    val teleprompterFontScale = floatPreferencesKey("teleprompter_font_scale")
+    val useDynamicColor = booleanPreferencesKey("use_dynamic_color")
+    val themeMode = stringPreferencesKey("theme_mode")
+    val customFillerWatchlist = stringPreferencesKey("custom_filler_watchlist")
+    val debugProPreview = booleanPreferencesKey("debug_pro_preview")
+    val activeSpeechId = stringPreferencesKey("active_speech_id")
+    val upcomingTalkTitle = stringPreferencesKey("upcoming_talk_title")
+    val upcomingTalkEpochMs = longPreferencesKey("upcoming_talk_epoch_ms")
+    val seededDefaults = booleanPreferencesKey("seeded_defaults")
+    val lastSyncedEpochMs = longPreferencesKey("last_synced_epoch_ms")
+}
+
 class UserPreferencesRepository(context: Context) {
     private val dataStore = context.applicationContext.cadenceDataStore
-
-    private object Keys {
-        val targetMinWpm = intPreferencesKey("target_min_wpm")
-        val targetMaxWpm = intPreferencesKey("target_max_wpm")
-        val teleprompterFontScale = floatPreferencesKey("teleprompter_font_scale")
-        val useDynamicColor = booleanPreferencesKey("use_dynamic_color")
-        val themeMode = stringPreferencesKey("theme_mode")
-        val customFillerWatchlist = stringPreferencesKey("custom_filler_watchlist")
-        val debugProPreview = booleanPreferencesKey("debug_pro_preview")
-        val activeSpeechId = stringPreferencesKey("active_speech_id")
-        val upcomingTalkTitle = stringPreferencesKey("upcoming_talk_title")
-        val upcomingTalkEpochMs = longPreferencesKey("upcoming_talk_epoch_ms")
-        val seededDefaults = booleanPreferencesKey("seeded_defaults")
-        val lastSyncedEpochMs = longPreferencesKey("last_synced_epoch_ms")
-    }
+    private val Keys = UserPreferencesRepositoryKeys
 
     val preferencesFlow: Flow<UserPreferences> = dataStore.data.map { prefs ->
         mapPreferences(prefs)
@@ -118,37 +119,33 @@ class UserPreferencesRepository(context: Context) {
         }
     }
 
-    suspend fun markSeededDefaults() = withContext(Dispatchers.IO) {
-        dataStore.edit { prefs ->
-            prefs[Keys.seededDefaults] = true
+    suspend fun setSyncAndSeedFlags(seeded: Boolean? = null, syncedEpochMs: Long? = null) =
+        withContext(Dispatchers.IO) {
+            dataStore.edit { prefs ->
+                if (seeded != null) prefs[Keys.seededDefaults] = seeded
+                if (syncedEpochMs != null) prefs[Keys.lastSyncedEpochMs] = syncedEpochMs
+            }
         }
-    }
+}
 
-    suspend fun markLastSynced(epochMs: Long) = withContext(Dispatchers.IO) {
-        dataStore.edit { prefs ->
-            prefs[Keys.lastSyncedEpochMs] = epochMs
-        }
-    }
-
-    private fun mapPreferences(prefs: Preferences): UserPreferences {
-        val rawWatchlist = prefs[Keys.customFillerWatchlist] ?: "literally|honestly"
-        val watchlist = rawWatchlist.split('|').filter { it.isNotBlank() }
-        val mode = prefs[Keys.themeMode]?.let {
-            runCatching { ThemeMode.valueOf(it) }.getOrNull()
-        } ?: ThemeMode.DARK
-        return UserPreferences(
-            targetMinWpm = prefs[Keys.targetMinWpm] ?: 125,
-            targetMaxWpm = prefs[Keys.targetMaxWpm] ?: 155,
-            teleprompterFontScale = prefs[Keys.teleprompterFontScale] ?: 1.0f,
-            useDynamicColor = prefs[Keys.useDynamicColor] ?: false,
-            themeMode = mode,
-            customFillerWatchlist = watchlist,
-            debugProPreview = prefs[Keys.debugProPreview] ?: false,
-            activeSpeechId = prefs[Keys.activeSpeechId] ?: "speech_keynote_launch",
-            upcomingTalkTitle = prefs[Keys.upcomingTalkTitle] ?: "Product Launch Keynote",
-            upcomingTalkEpochMs = prefs[Keys.upcomingTalkEpochMs] ?: 0L,
-            seededDefaults = prefs[Keys.seededDefaults] ?: false,
-            lastSyncedEpochMs = prefs[Keys.lastSyncedEpochMs] ?: 0L,
-        )
-    }
+private fun mapPreferences(prefs: Preferences): UserPreferences {
+    val rawWatchlist = prefs[UserPreferencesRepositoryKeys.customFillerWatchlist] ?: "literally|honestly"
+    val watchlist = rawWatchlist.split('|').filter { it.isNotBlank() }
+    val mode = prefs[UserPreferencesRepositoryKeys.themeMode]?.let {
+        runCatching { ThemeMode.valueOf(it) }.getOrNull()
+    } ?: ThemeMode.DARK
+    return UserPreferences(
+        targetMinWpm = prefs[UserPreferencesRepositoryKeys.targetMinWpm] ?: 125,
+        targetMaxWpm = prefs[UserPreferencesRepositoryKeys.targetMaxWpm] ?: 155,
+        teleprompterFontScale = prefs[UserPreferencesRepositoryKeys.teleprompterFontScale] ?: 1.0f,
+        useDynamicColor = prefs[UserPreferencesRepositoryKeys.useDynamicColor] ?: false,
+        themeMode = mode,
+        customFillerWatchlist = watchlist,
+        debugProPreview = prefs[UserPreferencesRepositoryKeys.debugProPreview] ?: false,
+        activeSpeechId = prefs[UserPreferencesRepositoryKeys.activeSpeechId] ?: "speech_keynote_launch",
+        upcomingTalkTitle = prefs[UserPreferencesRepositoryKeys.upcomingTalkTitle] ?: "Product Launch Keynote",
+        upcomingTalkEpochMs = prefs[UserPreferencesRepositoryKeys.upcomingTalkEpochMs] ?: 0L,
+        seededDefaults = prefs[UserPreferencesRepositoryKeys.seededDefaults] ?: false,
+        lastSyncedEpochMs = prefs[UserPreferencesRepositoryKeys.lastSyncedEpochMs] ?: 0L,
+    )
 }

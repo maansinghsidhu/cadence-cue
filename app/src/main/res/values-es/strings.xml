@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Entrenador de Ritmo de Voz para Estudio de Broadcast</string>
+    <string name="deck_stage">Escenario de Estudio</string>
+    <string name="deck_scrubber">Panel de Reproducción</string>
+
+    <string name="stage_default_title">Keynote de Lanzamiento de Producto</string>
+    <string name="stage_empty_script">Toca Editar para agregar un guion de ensayo o comienza a hablar directamente.</string>
+    <string name="stage_start_mic">Iniciar Micrófono</string>
+    <string name="stage_stop_take">Detener y Guardar</string>
+    <string name="stage_practice_run">Práctica de Estudio</string>
+    <string name="stage_review_latest">Abrir Panel de Reproducción</string>
+
+    <string name="hud_collapse_toggle">Alternar HUD de Telemetría</string>
+    <string name="hud_target_corridor">Objetivo %1$d–%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f síl/s</string>
+    <string name="hud_pause_ratio">Proporción de Pausas</string>
+    <string name="hud_fillers">Muletillas</string>
+    <string name="hud_rhetorical_pauses">Pausas Retóricas</string>
+    <string name="hud_rushed_bursts">Ráfagas Aceleradas</string>
+
+    <string name="preset_keynote">Conferencia Magistral</string>
+    <string name="preset_star">Entrevista STAR</string>
+    <string name="preset_pitch">Pitch Deck</string>
+    <string name="preset_podcast">Pódcast</string>
+
+    <string name="scrubber_empty_title">Aún No Hay Tomas de Ensayo</string>
+    <string name="scrubber_empty_body">Realiza una sesión de micrófono en vivo o práctica de estudio para inspeccionar tu línea de tiempo de WPM y pines de muletillas.</string>
+    <string name="scrubber_empty_cta">Volver al Escenario de Estudio</string>
+    <string name="scrubber_avg_peak">Prom %1$d · Pico %2$d WPM</string>
+    <string name="scrubber_legend_teal">Zona Ideal y Pausas</string>
+    <string name="scrubber_legend_rushed">Ráfaga Acelerada</string>
+    <string name="scrubber_legend_filler">Pin de Muletilla</string>
+    <string name="scrubber_filler_pins_header">Pines de Muletillas para Saltar (%d)</string>
+    <string name="scrubber_zero_fillers">Discurso limpio: cero palabras de relleno detectadas.</string>
+    <string name="scrubber_pitch_variance">Varianza de Tono</string>
+    <string name="scrubber_progression_header">Progresión de Ritmo Multitoma</string>
+    <string name="scrubber_transcript_header">Transcripción Sincronizada</string>
+    <string name="scrubber_transcript_empty">Cadencia acústica capturada sin transcripción de voz.</string>
+
+    <string name="export_text_btn">Compartir Resumen</string>
+    <string name="export_csv_btn">Exportar CSV</string>
+    <string name="export_pdf_btn">Hoja de Calificación PDF</string>
+    <string name="ai_critique_btn">Crítica de IA</string>
+    <string name="ai_critique_pro_btn">Crítica de IA (Pro)</string>
+    <string name="ai_critique_title">Crítica de Ritmo con IA (%d/100)</string>
+    <string name="ai_breath_script_header">Guion con Indicaciones de Respiración</string>
+    <string name="ai_star_rewrite_header">Reescritura STAR Optimizada</string>
+    <string name="ai_offline_note">Generado mediante análisis de ritmo determinista sin conexión.</string>
+
+    <string name="scripts_library_title">Guiones de Referencia</string>
+    <string name="scripts_new_cta">Nuevo Guion</string>
+    <string name="scripts_edit_title">Editar Guion</string>
+    <string name="scripts_field_title">Título de la Charla</string>
+    <string name="scripts_field_body">Guion del Teleprónter</string>
+    <string name="scripts_export_json">Exportar JSON</string>
+    <string name="scripts_import_json">Importar JSON</string>
+
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_upgrade_pro">Actualizar a Pro</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">Desbloquea reescrituras de respiración con IA, hojas de calificación PDF con marca y sincronización multidispositivo.</string>
+    <string name="pro_active_status">Pro Activo</string>
+    <string name="pro_free_status">Nivel de Estudio Gratuito</string>
+    <string name="pro_feature_ai">Crítica de ritmo Gemini AI, indicaciones de respiración y reescritura STAR</string>
+    <string name="pro_feature_sync">Sincronización cifrada de guiones e historial de tomas entre dispositivos</string>
+    <string name="pro_feature_pdf">Exportación de hoja de calificación PDF de ensayo con marca</string>
+    <string name="pro_feature_trends">Listas de vigilancia de muletillas personalizadas y gráficos de tendencia</string>
+    <string name="pro_plan_yearly_badge">Anual · Mejor Valor</string>
+    <string name="pro_plan_monthly">Plan Mensual</string>
+    <string name="pro_plan_lifetime">Acceso Vitalicio</string>
+    <string name="pro_restore_purchases">Restaurar Compras</string>
+    <string name="pro_billing_pending">Compra pendiente de confirmación por Google Play.</string>
+    <string name="pro_billing_unavailable">La facturación de Google Play no está disponible sin conexión.</string>
+
+    <string name="settings_title">Configuración de Estudio</string>
+    <string name="settings_pacing_header">Ritmo y Teleprónter</string>
+    <string name="settings_target_zone">Zona de WPM Objetivo</string>
+    <string name="settings_font_scale">Escala de Fuente del Prompter</string>
+    <string name="settings_appearance_header">Apariencia y Lista de Vigilancia</string>
+    <string name="settings_dynamic_color">Color Dinámico Material You</string>
+    <string name="settings_dynamic_color_desc">Usar paleta de fondo de pantalla en lugar de Pizarra y Ámbar de Broadcast</string>
+    <string name="settings_test_pro_preview">Probar Vista Previa Pro</string>
+    <string name="settings_test_pro_preview_desc">Simular derecho Pro localmente para verificación</string>
+    <string name="settings_watchlist_label">Lista de vigilancia de muletillas (separadas por comas)</string>
+    <string name="settings_cloud_header">Sincronización en la Nube Opcional</string>
+    <string name="settings_sync_offline_note">100% sin conexión por defecto. Inicia sesión solo si deseas respaldo en múltiples dispositivos.</string>
+    <string name="settings_sign_in_google">Iniciar sesión con Google</string>
+    <string name="settings_sign_out">Cerrar Sesión</string>
+    <string name="settings_sync_now">Sincronizar Ahora</string>
+    <string name="settings_privacy_policy">Política de Privacidad</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">Permiso de micrófono necesario para audio en vivo, o toca Práctica de Estudio para ensayar en silencio.</string>
+    <string name="msg_import_success">Se importó %d guion(es)</string>
+    <string name="msg_import_error">No se pudo importar el archivo JSON de guiones.</string>
+    <string name="msg_sync_complete">Se sincronizó %d registro(s) a la nube</string>
+    <string name="msg_sync_requires_signin">Inicia sesión con Google primero para sincronizar el historial.</string>
+    <string name="msg_export_ready">Exportación lista para compartir</string>
+
+    <string name="tile_instant_rehearsal">Ensayo</string>
+    <string name="shortcut_rehearse_short">Ensayo</string>
+    <string name="shortcut_rehearse_long">Ensayo de Estudio Instantáneo</string>
+    <string name="shortcut_review_short">Última Toma</string>
+    <string name="shortcut_review_long">Revisar Línea de Tiempo de la Última Toma</string>
+    <string name="widget_talk_countdown_name">Cuenta Regresiva y WPM de la Charla</string>
+    <string name="widget_talk_countdown_desc">Muestra la cuenta regresiva de la próxima presentación, último WPM y acceso directo.</string>
+    <string name="widget_days_left">%d días restantes</string>
+    <string name="widget_today_label">Listo hoy</string>
+    <string name="widget_rehearse_cta">Toca para Ensayar</string>
+</resources>

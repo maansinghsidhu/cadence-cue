@@ -1,0 +1,15 @@
+CadenceCue turns your Android phone into an offline broadcast studio speech pace coach and teleprompter—with zero forced sign-in, zero credit-card trial traps, and zero ads.
+
+CORE FREE STUDIO FEATURES (100% OFFLINE)
+• Live WPM Arc Tachometer: Real-time Mermelstein syllable-nucleus acoustic engine tracks speaking speed (words/min & syllables/sec) against your custom sweet-spot target corridor.
+• Pause Ratio & Pitch Variance: Distinguishes natural micro-pauses from intentional rhetorical pauses and extended stalls so your delivery sounds composed instead of rushed.
+• On-Device Filler Counter: Automatically flags "um", "uh", "like", "basically", and custom watchlist habits directly on your rehearsal timeline.
+• Auto-Scrolling Teleprompter Overlay: High-contrast Broadcast Slate & Amber Cue Card layout with adjustable font scale and cue presets (Keynote, STAR Interview, Pitch Deck, Podcast).
+• Post-Take Timeline Scrubber: Scrub across your cadence waveform and tap any filler pin to jump straight to that moment in your take.
+• Instant Exports: Share plain-text summaries, sanitized CSV reports, and portable JSON script libraries.
+• Native Android Superpowers: Quick Settings Instant Rehearsal Tile and Home Screen Talk Countdown Glance Widget.
+
+CADENCECUE PRO (OPTIONAL UPGRADE)
+• Gemini AI Pacing Critique: Flags rushed bursts, inserts exact [BREATH] cues, and tightens STAR interview answers.
+• Branded PDF Scorecards: Export polished single-page PDF rehearsal scorecards.
+• Multi-Device Cloud Sync: Optional Google Sign-In backup across phones and tablets.

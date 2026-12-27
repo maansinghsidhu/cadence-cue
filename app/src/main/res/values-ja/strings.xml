@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">broadcast studio スピーチペースコーチ</string>
+    <string name="deck_stage">スタジオステージ</string>
+    <string name="deck_scrubber">スクラubber デック</string>
+
+    <string name="stage_default_title">製品発表会基調講演</string>
+    <string name="stage_empty_script">「編集」をタップしてリハーサル原稿を追加するか、直接話し始めてください。</string>
+    <string name="stage_start_mic">マイクを開始</string>
+    <string name="stage_stop_take">停止して保存</string>
+    <string name="stage_practice_run">スタジオ練習</string>
+    <string name="stage_review_latest">再生デックを開く</string>
+
+    <string name="hud_collapse_toggle">テレメトリーHUDの切り替え</string>
+    <string name="hud_target_corridor">目標 %1$d～%2$d WPM</string>
+    <string name="hud_wpm_unit">WPM · %.1f 音節/秒</string>
+    <string name="hud_pause_ratio">ポーズ比率</string>
+    <string name="hud_fillers">フィラー</string>
+    <string name="hud_rhetorical_pauses">修辞的ポーズ</string>
+    <string name="hud_rushed_bursts">急ぎ足の区間</string>
+
+    <string name="preset_keynote">基調講演</string>
+    <string name="preset_star">STAR面接</string>
+    <string name="preset_pitch">ピッチデック</string>
+    <string name="preset_podcast">ポッドキャスト</string>
+
+    <string name="scrubber_empty_title">リハーサルテイクがありません</string>
+    <string name="scrubber_empty_body">ライブマイクセッションまたはスタジオ練習を実行して、WPMタイムラインとフィラーピンを確認してください。</string>
+    <string name="scrubber_empty_cta">スタジオステージに戻る</string>
+    <string name="scrubber_avg_peak">平均 %1$d · ピーク %2$d WPM</string>
+    <string name="scrubber_legend_teal">スイートスポットとポーズ</string>
+    <string name="scrubber_legend_rushed">急ぎ足の区間</string>
+    <string name="scrubber_legend_filler">フィラーピン</string>
+    <string name="scrubber_filler_pins_header">スキップ用フィラーピン (%d)</string>
+    <string name="scrubber_zero_fillers">クリーンなスピーチ — フィラーワードは検出されませんでした。</string>
+    <string name="scrubber_pitch_variance">ピッチ変動</string>
+    <string name="scrubber_progression_header">複数テイクのペース推移</string>
+    <string name="scrubber_transcript_header">同期された文字起こし</string>
+    <string name="scrubber_transcript_empty">音声文字起こしなしで音響カデンスがキャプチャされました。</string>
+
+    <string name="export_text_btn">概要を共有</string>
+    <string name="export_csv_btn">CSVエクスポート</string>
+    <string name="export_pdf_btn">PDFスコアカード</string>
+    <string name="ai_critique_btn">AI批評</string>
+    <string name="ai_critique_pro_btn">AI批評 (Pro)</string>
+    <string name="ai_critique_title">AIペース批評 (%d/100)</string>
+    <string name="ai_breath_script_header">ブレス指示付きスクリプト</string>
+    <string name="ai_star_rewrite_header">最適化されたSTAR書き換え</string>
+    <string name="ai_offline_note">オフラインの決定論的ペース分析を使用して生成されました。</string>
+
+    <string name="scripts_library_title">原稿ライブラリ</string>
+    <string name="scripts_new_cta">新しい原稿</string>
+    <string name="scripts_edit_title">原稿を編集</string>
+    <string name="scripts_field_title">トークタイトル</string>
+    <string name="scripts_field_body">プロンプター原稿</string>
+    <string name="scripts_export_json">JSONエクスポート</string>
+    <string name="scripts_import_json">JSONインポート</string>
+
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_delete">削除</string>
+    <string name="action_upgrade_pro">Proにアップグレード</string>
+
+    <string name="pro_title">CadenceCue Pro</string>
+    <string name="pro_subtitle">AIブレスキュー書き換え、ブランド付きPDFスコアカード、マルチデバイス同期をアンロックします。</string>
+    <string name="pro_active_status">Pro有効</string>
+    <string name="pro_free_status">無料スタジオプラン</string>
+    <string name="pro_feature_ai">Gemini AIペース批評、ブレスキュー &amp; STAR書き換え</string>
+    <string name="pro_feature_sync">暗号化された複数デバイス間での原稿とテイク履歴の同期</string>
+    <string name="pro_feature_pdf">ブランド付きPDFリハーサルスコアカードのエクスポート</string>
+    <string name="pro_feature_trends">カスタムフィラー監視リスト &amp; マルチテイク傾向チャート</string>
+    <string name="pro_plan_yearly_badge">年間 · 最得</string>
+    <string name="pro_plan_monthly">月額プラン</string>
+    <string name="pro_plan_lifetime">買い切り</string>
+    <string name="pro_restore_purchases">購入を復元</string>
+    <string name="pro_billing_pending">Google Playの確認を待っています。</string>
+    <string name="pro_billing_unavailable">オフライン時はGoogle Play課金を利用できません。</string>
+
+    <string name="settings_title">スタジオ設定</string>
+    <string name="settings_pacing_header">ペース &amp; プロンプター</string>
+    <string name="settings_target_zone">目標WPMゾーン</string>
+    <string name="settings_font_scale">プロンプターフォント倍率</string>
+    <string name="settings_appearance_header">外観 &amp; ウォッチリスト</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_desc">スレート＆アンバーの代わりに壁紙のパレットを使用</string>
+    <string name="settings_test_pro_preview">Proプレビューをテスト</string>
+    <string name="settings_test_pro_preview_desc">検証用にPro権限をローカルでシミュレート</string>
+    <string name="settings_watchlist_label">カスタムフィラー監視リスト (カンマ区切り)</string>
+    <string name="settings_cloud_header">オプショナルクラウド同期</string>
+    <string name="settings_sync_offline_note">デフォルトで完全オフライン。複数デバイスのバックアップが必要な場合のみサインイン。</string>
+    <string name="settings_sign_in_google">Googleでサインイン</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sync_now">今すぐ同期</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_version_label">CadenceCue v%s</string>
+
+    <string name="msg_mic_permission_hint">ライブオーディオにはマイク権限が必要です。または「スタジオ練習」で静かにリハーサルしてください。</string>
+    <string name="msg_import_success">%d件の原稿をインポートしました</string>
+    <string name="msg_import_error">原稿のJSONファイルをインポートできませんでした。</string>
+    <string name="msg_sync_complete">%d件のレコードをクラウドに同期しました</string>
+    <string name="msg_sync_requires_signin">履歴を同期するには、事前にGoogleでサインインしてください。</string>
+    <string name="msg_export_ready">共有のエクスポート準備が完了しました</string>
+
+    <string name="tile_instant_rehearsal">リハーサル</string>
+    <string name="shortcut_rehearse_short">リハーサル</string>
+    <string name="shortcut_rehearse_long">インスタントースタジオ練習</string>
+    <string name="shortcut_review_short">最後のテイク</string>
+    <string name="shortcut_review_long">最後のテイクのタイムラインを確認</string>
+    <string name="widget_talk_countdown_name">トークカウントダウン &amp; WPM</string>
+    <string name="widget_talk_countdown_desc">次のプレゼンのカウントダウン、直近のWPM、1タップ起動を表示します。</string>
+    <string name="widget_days_left">残り %d 日</string>
+    <string name="widget_today_label">本日準備完了</string>
+    <string name="widget_rehearse_cta">タップしてリハーサル</string>
+</resources>

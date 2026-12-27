@@ -95,7 +95,7 @@ class MermelsteinCadenceEngine(
 
     fun processPcmFrame(samples: ShortArray, length: Int = samples.size): LiveCadenceSnapshot {
         if (length <= 0) return currentSnapshot()
-        val (energyDb, zcr) = analyzePcmFrame(samples, length)
+        val (energyDb, zcr) = AcousticMath.analyzePcmFrame(samples, length)
         return processEnvelopeFrame(energyDb = energyDb, zcr = zcr, durationMs = FRAME_MS)
     }
 
@@ -113,11 +113,21 @@ class MermelsteinCadenceEngine(
                 voicedZcrHistory.addLast(zcr)
             }
         }
-        pruneOldSyllables()
-        val wpm = computeRollingWpm()
-        val sps = computeSyllablesPerSec()
-        val zone = classifyZone(wpm)
-        updateBurstCounters(wpm, zone)
+        val cutoff = elapsedMs - ROLLING_WINDOW_MS
+        while (syllableTimestamps.isNotEmpty() && syllableTimestamps.first() < cutoff) {
+            syllableTimestamps.removeFirst()
+        }
+        val sps = AcousticMath.syllablesPerSec(elapsedMs, syllableTimestamps.size, ROLLING_WINDOW_MS)
+        val wpm = AcousticMath.rollingWpm(inSpeech, silenceRunMs, syllableTimestamps.size, sps, SYLLABLES_PER_WORD)
+        val zone = AcousticMath.classifyZone(wpm, targetMinWpm, targetMaxWpm)
+        if (wpm > 0) {
+            if (wpm > peakWpm) peakWpm = wpm
+            wpmSum += wpm
+            wpmSampleCount++
+        }
+        val isRushedNow = zone == DeliveryZone.RUSHED
+        if (isRushedNow && !wasRushed) rushedBurstCount++
+        wasRushed = isRushedNow
 
         if (elapsedMs - lastBinTimestampMs >= 250L) {
             lastBinTimestampMs = elapsedMs
@@ -133,6 +143,9 @@ class MermelsteinCadenceEngine(
             totalDurationMs = max(timestampMs, 500L),
             customWatchlist = customWatchlist,
         )
+        val sps = AcousticMath.syllablesPerSec(elapsedMs, syllableTimestamps.size, ROLLING_WINDOW_MS)
+        val wpm = AcousticMath.rollingWpm(inSpeech, silenceRunMs, syllableTimestamps.size, sps, SYLLABLES_PER_WORD)
+        val pitchScore = AcousticMath.pitchVarianceScore(voicedZcrHistory)
         detected.forEach { hit ->
             val key = "${hit.phrase.lowercase()}:${hit.wordIndex}"
             if (seenFillerKeys.add(key)) {
@@ -141,10 +154,10 @@ class MermelsteinCadenceEngine(
                 markers.add(
                     TimelineMarker(
                         timestampMs = alignedHit.timestampMs,
-                        wpmAtPoint = computeRollingWpm(),
-                        syllablesPerSec = computeSyllablesPerSec(),
+                        wpmAtPoint = wpm,
+                        syllablesPerSec = sps,
                         energyDb = localPeakDb,
-                        pitchVarianceScore = computePitchVarianceScore(),
+                        pitchVarianceScore = pitchScore,
                         pauseType = PauseType.NONE,
                         fillerWord = alignedHit.phrase,
                         isRushedBurst = false,
@@ -178,8 +191,8 @@ class MermelsteinCadenceEngine(
             extendedStallCount = extendedStallCount,
             rushedBurstCount = rushedBurstCount,
             fillerCount = fillers.size,
-            pitchVarianceScore = computePitchVarianceScore(),
-            pauseRatioPercent = computePauseRatioPercent(),
+            pitchVarianceScore = AcousticMath.pitchVarianceScore(voicedZcrHistory),
+            pauseRatioPercent = AcousticMath.pauseRatioPercent(speechActiveMs, totalSilenceMs),
             transcript = finalTranscript,
             markers = markers.sortedBy { it.timestampMs },
             fillers = fillers.sortedBy { it.timestampMs },
@@ -188,44 +201,26 @@ class MermelsteinCadenceEngine(
     }
 
     fun currentSnapshot(): LiveCadenceSnapshot {
-        val wpm = computeRollingWpm()
+        val sps = AcousticMath.syllablesPerSec(elapsedMs, syllableTimestamps.size, ROLLING_WINDOW_MS)
+        val wpm = AcousticMath.rollingWpm(inSpeech, silenceRunMs, syllableTimestamps.size, sps, SYLLABLES_PER_WORD)
         val wordsSpoken = latestTranscript.split(Regex("\\s+")).count { it.isNotBlank() }
         return LiveCadenceSnapshot(
             elapsedMs = elapsedMs,
             currentWpm = wpm,
-            rollingSyllablesPerSec = computeSyllablesPerSec(),
-            zone = classifyZone(wpm),
+            rollingSyllablesPerSec = sps,
+            zone = AcousticMath.classifyZone(wpm, targetMinWpm, targetMaxWpm),
             microPauseCount = microPauseCount,
             rhetoricalPauseCount = rhetoricalPauseCount,
             extendedStallCount = extendedStallCount,
             rushedBurstCount = rushedBurstCount,
-            pauseRatioPercent = computePauseRatioPercent(),
-            pitchVarianceScore = computePitchVarianceScore(),
+            pauseRatioPercent = AcousticMath.pauseRatioPercent(speechActiveMs, totalSilenceMs),
+            pitchVarianceScore = AcousticMath.pitchVarianceScore(voicedZcrHistory),
             fillerCount = fillers.size,
             recentFillers = fillers.takeLast(8),
             waveformSamples = waveform.takeLast(MAX_WAVEFORM_BINS),
             liveTranscript = latestTranscript,
             scrollWordIndex = wordsSpoken,
         )
-    }
-
-    private fun analyzePcmFrame(samples: ShortArray, length: Int): Pair<Float, Float> {
-        var sumSq = 0.0
-        var zeroCrossings = 0
-        var prevSample = samples[0].toInt()
-        for (i in 0 until length) {
-            val s = samples[i].toInt()
-            val preEmphasized = s - (0.95 * prevSample)
-            sumSq += preEmphasized * preEmphasized
-            if ((s >= 0 && prevSample < 0) || (s < 0 && prevSample >= 0)) {
-                zeroCrossings++
-            }
-            prevSample = s
-        }
-        val rms = sqrt(sumSq / length) / 32768.0
-        val db = if (rms > 1e-6) (20.0 * log10(rms)).toFloat() else -72f
-        val zcr = zeroCrossings.toFloat() / length.toFloat()
-        return db.coerceIn(-72f, 0f) to zcr
     }
 
     private fun updateNoiseFloorAndVad(energyDb: Float, durationMs: Long) {
@@ -267,13 +262,15 @@ class MermelsteinCadenceEngine(
                 PauseType.MICRO_PAUSE
             }
         }
+        val sps = AcousticMath.syllablesPerSec(elapsedMs, syllableTimestamps.size, ROLLING_WINDOW_MS)
+        val wpm = AcousticMath.rollingWpm(inSpeech, silenceRunMs, syllableTimestamps.size, sps, SYLLABLES_PER_WORD)
         markers.add(
             TimelineMarker(
                 timestampMs = elapsedMs,
-                wpmAtPoint = computeRollingWpm(),
-                syllablesPerSec = computeSyllablesPerSec(),
+                wpmAtPoint = wpm,
+                syllablesPerSec = sps,
                 energyDb = noiseFloorDb,
-                pitchVarianceScore = computePitchVarianceScore(),
+                pitchVarianceScore = AcousticMath.pitchVarianceScore(voicedZcrHistory),
                 pauseType = type,
             ),
         )
@@ -299,63 +296,6 @@ class MermelsteinCadenceEngine(
                 seekingDip = false
             }
         }
-    }
-
-    private fun pruneOldSyllables() {
-        val cutoff = elapsedMs - ROLLING_WINDOW_MS
-        while (syllableTimestamps.isNotEmpty() && syllableTimestamps.first() < cutoff) {
-            syllableTimestamps.removeFirst()
-        }
-    }
-
-    private fun computeSyllablesPerSec(): Float {
-        if (elapsedMs <= 0L) return 0f
-        val windowSec = min(elapsedMs, ROLLING_WINDOW_MS).coerceAtLeast(1_000L) / 1_000f
-        return syllableTimestamps.size / windowSec
-    }
-
-    private fun computeRollingWpm(): Int {
-        if (!inSpeech && silenceRunMs > 1_800L && syllableTimestamps.isEmpty()) return 0
-        val sps = computeSyllablesPerSec()
-        return ((sps / SYLLABLES_PER_WORD) * 60f).roundToInt().coerceIn(0, 290)
-    }
-
-    private fun classifyZone(wpm: Int): DeliveryZone = when {
-        wpm == 0 -> DeliveryZone.SILENCE
-        wpm < targetMinWpm -> DeliveryZone.TOO_SLOW
-        wpm > targetMaxWpm -> DeliveryZone.RUSHED
-        else -> DeliveryZone.SWEET_SPOT
-    }
-
-    private fun updateBurstCounters(wpm: Int, zone: DeliveryZone) {
-        if (wpm > 0) {
-            if (wpm > peakWpm) peakWpm = wpm
-            wpmSum += wpm
-            wpmSampleCount++
-        }
-        val isRushedNow = zone == DeliveryZone.RUSHED
-        if (isRushedNow && !wasRushed) {
-            rushedBurstCount++
-        }
-        wasRushed = isRushedNow
-    }
-
-    private fun computePauseRatioPercent(): Int {
-        val total = speechActiveMs + totalSilenceMs
-        if (total <= 0L) return 0
-        return ((totalSilenceMs * 100L) / total).toInt().coerceIn(0, 95)
-    }
-
-    private fun computePitchVarianceScore(): Int {
-        if (voicedZcrHistory.size < 4) return 52
-        val mean = voicedZcrHistory.average()
-        var variance = 0.0
-        for (value in voicedZcrHistory) {
-            val diff = value - mean
-            variance += diff * diff
-        }
-        val stdDev = sqrt(variance / voicedZcrHistory.size)
-        return (stdDev * 950.0).roundToInt().coerceIn(18, 98)
     }
 
     private fun recordBinAndMarker(
@@ -388,12 +328,75 @@ class MermelsteinCadenceEngine(
                     wpmAtPoint = wpm,
                     syllablesPerSec = sps,
                     energyDb = energyDb,
-                    pitchVarianceScore = computePitchVarianceScore(),
+                    pitchVarianceScore = AcousticMath.pitchVarianceScore(voicedZcrHistory),
                     pauseType = activePause,
                     isRushedBurst = zone == DeliveryZone.RUSHED,
                 ),
             )
         }
+    }
+}
+
+private object AcousticMath {
+    fun analyzePcmFrame(samples: ShortArray, length: Int): Pair<Float, Float> {
+        var sumSq = 0.0
+        var zeroCrossings = 0
+        var prevSample = samples[0].toInt()
+        for (i in 0 until length) {
+            val s = samples[i].toInt()
+            val preEmphasized = s - (0.95 * prevSample)
+            sumSq += preEmphasized * preEmphasized
+            if ((s >= 0 && prevSample < 0) || (s < 0 && prevSample >= 0)) {
+                zeroCrossings++
+            }
+            prevSample = s
+        }
+        val rms = sqrt(sumSq / length) / 32768.0
+        val db = if (rms > 1e-6) (20.0 * log10(rms)).toFloat() else -72f
+        val zcr = zeroCrossings.toFloat() / length.toFloat()
+        return db.coerceIn(-72f, 0f) to zcr
+    }
+
+    fun syllablesPerSec(elapsedMs: Long, count: Int, rollingWindowMs: Long): Float {
+        if (elapsedMs <= 0L) return 0f
+        val windowSec = min(elapsedMs, rollingWindowMs).coerceAtLeast(1_000L) / 1_000f
+        return count / windowSec
+    }
+
+    fun rollingWpm(
+        inSpeech: Boolean,
+        silenceRunMs: Long,
+        syllableCount: Int,
+        sps: Float,
+        syllablesPerWord: Float,
+    ): Int {
+        if (!inSpeech && silenceRunMs > 1_800L && syllableCount == 0) return 0
+        return ((sps / syllablesPerWord) * 60f).roundToInt().coerceIn(0, 290)
+    }
+
+    fun classifyZone(wpm: Int, minWpm: Int, maxWpm: Int): DeliveryZone = when {
+        wpm == 0 -> DeliveryZone.SILENCE
+        wpm < minWpm -> DeliveryZone.TOO_SLOW
+        wpm > maxWpm -> DeliveryZone.RUSHED
+        else -> DeliveryZone.SWEET_SPOT
+    }
+
+    fun pauseRatioPercent(speechActiveMs: Long, totalSilenceMs: Long): Int {
+        val total = speechActiveMs + totalSilenceMs
+        if (total <= 0L) return 0
+        return ((totalSilenceMs * 100L) / total).toInt().coerceIn(0, 95)
+    }
+
+    fun pitchVarianceScore(history: ArrayDeque<Float>): Int {
+        if (history.size < 4) return 52
+        val mean = history.average()
+        var variance = 0.0
+        for (value in history) {
+            val diff = value - mean
+            variance += diff * diff
+        }
+        val stdDev = sqrt(variance / history.size)
+        return (stdDev * 950.0).roundToInt().coerceIn(18, 98)
     }
 }
 
@@ -510,7 +513,10 @@ object ScriptPacedRehearsalSimulator {
 
     private fun injectRealisticDeliveryMarkers(words: List<String>): List<String> {
         val result = words.toMutableList()
-        if (result.size >= 8 && result.none { it.equals("um,", ignoreCase = true) || it.equals("um", ignoreCase = true) }) {
+        val hasUm = result.any {
+            it.equals("um,", ignoreCase = true) || it.equals("um", ignoreCase = true)
+        }
+        if (result.size >= 8 && !hasUm) {
             result.add(5, "um,")
         }
         if (result.size >= 14 && result.none { it.equals("like", ignoreCase = true) }) {
