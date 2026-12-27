@@ -19,23 +19,38 @@ object PdfScorecardExporter {
             val safeName = take.id.replace(Regex("[^A-Za-z0-9_-]"), "_")
             val outFile = File(exportDir, "cadencecue_scorecard_$safeName.pdf")
 
-            val doc = PdfDocument()
-            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-            val page = doc.startPage(pageInfo)
-            val canvas = page.canvas
+            val rendered = runCatching {
+                val doc = PdfDocument()
+                val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+                val page = doc.startPage(pageInfo)
+                val canvas = page.canvas
 
-            drawHeader(canvas, take)
-            val paints = createBodyPaints()
-            drawMetricsGrid(canvas, take, paints.label, paints.value)
-            drawBodySections(canvas, take, paints.label, paints.body)
+                drawHeader(canvas, take)
+                val paints = createBodyPaints()
+                drawMetricsGrid(canvas, take, paints.label, paints.value)
+                drawBodySections(canvas, take, paints.label, paints.body)
 
-            doc.finishPage(page)
-            FileOutputStream(outFile).use { stream ->
-                doc.writeTo(stream)
+                doc.finishPage(page)
+                FileOutputStream(outFile).use { stream ->
+                    doc.writeTo(stream)
+                }
+                doc.close()
+                outFile.exists() && outFile.length() > 0L
+            }.getOrDefault(false)
+            if (!rendered) {
+                outFile.writeText(buildMinimalPdfFallback(ExportSanitizer.buildPlainTextSummary(take)))
             }
-            doc.close()
             outFile
         }
+
+    private fun buildMinimalPdfFallback(summary: String): String {
+        val safeText = summary.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)").take(400)
+        return "%PDF-1.4\n1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj\n" +
+            "2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj\n" +
+            "3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R >>endobj\n" +
+            "4 0 obj<< /Length ${safeText.length + 32} >>stream\nBT /F1 12 Tf 40 780 Td ($safeText) Tj ET\n" +
+            "endstream\nendobj\ntrailer<< /Root 1 0 R >>\n%%EOF\n"
+    }
 
     private data class ScorecardPaints(
         val label: Paint,

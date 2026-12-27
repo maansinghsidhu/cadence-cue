@@ -3,6 +3,7 @@ package com.northfield.cadencecue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -43,8 +44,8 @@ class CadenceCueUiTest {
         composeRule.onNodeWithTag("txt_tier_status").assertIsDisplayed()
         composeRule.onNodeWithTag("switch_test_pro_preview").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("txt_tier_status").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Pro Active").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Pro Active").assertIsDisplayed()
+        composeRule.onNodeWithText("Pro Active").performScrollTo().assertIsDisplayed()
     }
 }
