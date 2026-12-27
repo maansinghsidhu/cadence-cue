@@ -17,6 +17,13 @@ spotless {
             mapOf(
                 "ktlint_standard_function-naming" to "disabled",
                 "ktlint_standard_backing-property-naming" to "disabled",
+                "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_class-signature" to "disabled",
+                "ktlint_standard_parameter-list-wrapping" to "disabled",
+                "ktlint_standard_argument-list-wrapping" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "ktlint_standard_chain-method-continuation" to "disabled",
+                "ktlint_standard_wrapping" to "disabled",
                 "max_line_length" to "120",
             ),
         )

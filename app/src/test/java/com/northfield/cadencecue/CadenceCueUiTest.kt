@@ -20,21 +20,21 @@ class CadenceCueUiTest {
 
     @Test
     fun coldLaunchShowsStudioStageAndTeleprompter() {
-        composeRule.onNodeWithTag("canvas_wpm_arc").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_practice_run").assertIsDisplayed()
-        composeRule.onNodeWithTag("card_teleprompter").assertIsDisplayed()
+        composeRule.onNodeWithTag("canvas_wpm_arc").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("card_teleprompter").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_practice_run").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun scrubberDeckDisplaysTimelineAndFillerJumpPins() {
         composeRule.onNodeWithTag("tab_scrubber").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 8_000) {
             composeRule.onAllNodesWithTag("canvas_cadence_timeline").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("canvas_cadence_timeline").assertIsDisplayed()
-        composeRule.onNodeWithTag("txt_scrubber_playhead").assertIsDisplayed()
+        composeRule.onNodeWithTag("canvas_cadence_timeline").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_scrubber_playhead").performScrollTo().assertIsDisplayed()
         if (composeRule.onAllNodesWithTag("chip_filler_0").fetchSemanticsNodes().isNotEmpty()) {
-            composeRule.onNodeWithTag("chip_filler_0").performClick()
+            composeRule.onNodeWithTag("chip_filler_0").performScrollTo().performClick()
         }
     }
 

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import java.util.concurrent.ConcurrentHashMap
 
 @Database(
     entities = [
@@ -20,16 +21,18 @@ abstract class CadenceDatabase : RoomDatabase() {
     abstract fun takeDao(): TakeDao
 
     companion object {
-        @Volatile
-        private var instance: CadenceDatabase? = null
+        private val instances = ConcurrentHashMap<String, CadenceDatabase>()
 
-        fun getInstance(context: Context): CadenceDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
+        fun getInstance(context: Context): CadenceDatabase {
+            val appCtx = context.applicationContext
+            val key = appCtx.getDatabasePath("cadence_cue.db").canonicalPath
+            return instances[key] ?: synchronized(this) {
+                instances[key] ?: Room.databaseBuilder(
+                    appCtx,
                     CadenceDatabase::class.java,
                     "cadence_cue.db",
-                ).build().also { instance = it }
+                ).build().also { instances[key] = it }
             }
+        }
     }
 }

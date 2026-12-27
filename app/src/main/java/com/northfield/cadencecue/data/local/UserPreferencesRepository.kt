@@ -2,6 +2,7 @@ package com.northfield.cadencecue.data.local
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -9,17 +10,27 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.preferences.preferencesDataStoreFile
 import com.northfield.cadencecue.domain.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
-private val Context.cadenceDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "cadence_cue_prefs",
-)
+private object CadencePrefsRegistry {
+    val stores = ConcurrentHashMap<String, DataStore<Preferences>>()
+}
+
+private fun resolveCadenceDataStore(context: Context): DataStore<Preferences> {
+    val appCtx = context.applicationContext
+    val file = appCtx.preferencesDataStoreFile("cadence_cue_prefs")
+    val key = file.canonicalPath
+    return CadencePrefsRegistry.stores.getOrPut(key) {
+        PreferenceDataStoreFactory.create(produceFile = { file })
+    }
+}
 
 data class UserPreferences(
     val targetMinWpm: Int = 125,
@@ -52,7 +63,7 @@ private object UserPreferencesRepositoryKeys {
 }
 
 class UserPreferencesRepository(context: Context) {
-    private val dataStore = context.applicationContext.cadenceDataStore
+    private val dataStore = resolveCadenceDataStore(context)
     private val keys = UserPreferencesRepositoryKeys
 
     val preferencesFlow: Flow<UserPreferences> = dataStore.data.map { prefs ->
