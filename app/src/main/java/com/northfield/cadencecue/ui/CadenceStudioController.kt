@@ -11,6 +11,7 @@ import com.northfield.cadencecue.domain.ScriptPacedRehearsalSimulator
 import com.northfield.cadencecue.domain.SpeechSegment
 import com.northfield.cadencecue.domain.TakeSummary
 import com.northfield.cadencecue.superpower.TalkCountdownWidget
+import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,7 +20,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import java.util.UUID
 
 class CadenceStudioController(
     private val app: CadenceCueApplication,

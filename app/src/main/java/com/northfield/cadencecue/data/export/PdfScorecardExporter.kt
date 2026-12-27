@@ -7,10 +7,10 @@ import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import com.northfield.cadencecue.domain.ExportSanitizer
 import com.northfield.cadencecue.domain.TakeSummary
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 object PdfScorecardExporter {
     suspend fun exportTakeScorecardPdf(context: Context, take: TakeSummary): File =

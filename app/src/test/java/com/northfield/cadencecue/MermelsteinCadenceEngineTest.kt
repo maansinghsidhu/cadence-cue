@@ -6,11 +6,11 @@ import com.northfield.cadencecue.domain.FillerDetector
 import com.northfield.cadencecue.domain.MermelsteinCadenceEngine
 import com.northfield.cadencecue.domain.ScriptPacedRehearsalSimulator
 import com.northfield.cadencecue.domain.SpeechSegment
+import kotlin.math.abs
+import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.abs
-import kotlin.math.sin
 
 class MermelsteinCadenceEngineTest {
     @Test
