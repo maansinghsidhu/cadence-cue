@@ -8,6 +8,7 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -80,9 +82,13 @@ fun LiveWpmArcCanvas(
         else -> MaterialTheme.colorScheme.secondary
     }
 
+    val density = LocalDensity.current
+    val gaugeSize = (188f * (density.fontScale.coerceIn(1f, 1.4f))).dp
+
     Box(
         modifier = modifier
-            .size(188.dp)
+            .defaultMinSize(minWidth = 188.dp, minHeight = 188.dp)
+            .size(gaugeSize)
             .testTag("wpm_arc_gauge")
             .semantics { contentDescription = accessibilitySummary },
         contentAlignment = Alignment.Center,

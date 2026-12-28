@@ -1,0 +1,48 @@
+appId: com.northfield.cadencecue
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "btn_open_scripts"
+    timeout: 15000
+- tapOn:
+    id: "btn_open_scripts"
+- extendedWaitUntil:
+    visible:
+      id: "btn_new_script"
+    timeout: 8000
+- tapOn:
+    id: "btn_new_script"
+- tapOn:
+    id: "input_script_title"
+- inputText: "Q4 Keynote"
+- tapOn:
+    id: "input_script_body"
+- inputText: "Today we cut onboarding friction in half with live studio pacing."
+- hideKeyboard
+- tapOn:
+    id: "btn_save_script"
+- extendedWaitUntil:
+    visible:
+      id: "btn_load_script_0"
+    timeout: 8000
+- tapOn:
+    id: "btn_load_script_0"
+- scrollUntilVisible:
+    element:
+      id: "teleprompter_cue_card"
+    direction: DOWN
+    timeout: 8000
+- takeScreenshot: "02-custom-teleprompter"
+- tapOn:
+    id: "nav_mode_scrubber"
+- extendedWaitUntil:
+    visible:
+      id: "cadence_waveform_timeline"
+    timeout: 8000
+- tapOn:
+    id: "cadence_waveform_timeline"
+- assertVisible:
+    id: "playhead_timestamp_label"
+- takeScreenshot: "02-waveform-scrub"

@@ -43,7 +43,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -78,7 +77,8 @@ fun ScriptsLibrarySheet(
     onImportJson: () -> Unit,
     onExportJson: () -> Unit,
 ) {
-    var pendingDelete by remember { mutableStateOf<SpeechSegment?>(null) }
+    var pendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDelete = pendingDeleteId?.let { id -> uiState.speeches.firstOrNull { it.id == id } }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -176,7 +176,7 @@ fun ScriptsLibrarySheet(
                                 Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.btn_edit_script))
                             }
                             if (uiState.speeches.size > 1) {
-                                IconButton(onClick = { pendingDelete = speech }) {
+                                IconButton(onClick = { pendingDeleteId = speech.id }) {
                                     Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.btn_delete))
                                 }
                             }
@@ -190,7 +190,7 @@ fun ScriptsLibrarySheet(
 
     pendingDelete?.let { victim ->
         AlertDialog(
-            onDismissRequest = { pendingDelete = null },
+            onDismissRequest = { pendingDeleteId = null },
             title = {
                 Text(
                     text = stringResource(R.string.confirm_delete_title),
@@ -207,7 +207,7 @@ fun ScriptsLibrarySheet(
                 Button(
                     onClick = {
                         onDeleteSpeech(victim.id)
-                        pendingDelete = null
+                        pendingDeleteId = null
                     },
                     modifier = Modifier
                         .semantics { testTagsAsResourceId = true }
@@ -218,7 +218,7 @@ fun ScriptsLibrarySheet(
             },
             dismissButton = {
                 TextButton(
-                    onClick = { pendingDelete = null },
+                    onClick = { pendingDeleteId = null },
                     modifier = Modifier
                         .semantics { testTagsAsResourceId = true }
                         .testTag("btn_cancel_delete_script"),

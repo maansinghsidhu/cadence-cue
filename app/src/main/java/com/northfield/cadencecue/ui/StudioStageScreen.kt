@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -232,6 +233,12 @@ private fun StudioHudOverlayCard(
                             value = snap.rhetoricalPauseCount.toString(),
                             modifier = Modifier.weight(1f),
                         )
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         StudioMetricCell(
                             label = stringResource(R.string.metric_fillers),
                             value = snap.fillerCount.toString(),
@@ -441,25 +448,25 @@ private fun StudioTransportDock(
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
                     ),
-                    modifier = Modifier.weight(1.2f).height(52.dp).testTag("btn_start_live_mic"),
+                    modifier = Modifier.weight(1.2f).heightIn(min = 52.dp).testTag("btn_start_live_mic"),
                 ) {
                     Icon(Icons.Rounded.Mic, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.btn_start_live_mic),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
                 FilledTonalButton(
                     onClick = onStartDemoRun,
-                    modifier = Modifier.weight(1f).height(52.dp).testTag("btn_start_demo_run"),
+                    modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("btn_start_demo_run"),
                 ) {
                     Icon(Icons.Rounded.Speed, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.btn_start_demo_take),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -471,7 +478,7 @@ private fun StudioTransportDock(
             ) {
                 OutlinedButton(
                     onClick = onTogglePause,
-                    modifier = Modifier.weight(1f).height(52.dp).testTag("btn_pause_resume_take"),
+                    modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("btn_pause_resume_take"),
                 ) {
                     Icon(
                         imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
@@ -488,7 +495,7 @@ private fun StudioTransportDock(
                         containerColor = MaterialTheme.colorScheme.secondary,
                         contentColor = MaterialTheme.colorScheme.onSecondary,
                     ),
-                    modifier = Modifier.weight(1.2f).height(52.dp).testTag("btn_finish_take"),
+                    modifier = Modifier.weight(1.2f).heightIn(min = 52.dp).testTag("btn_finish_take"),
                 ) {
                     Icon(Icons.Rounded.Stop, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
