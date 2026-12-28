@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.LibraryBooks
+import androidx.compose.material.icons.automirrored.rounded.LibraryBooks
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -252,7 +252,7 @@ private fun StudioTopBar(
                     }
                     IconButton(onClick = onOpenScripts, modifier = Modifier.testTag("btn_open_scripts")) {
                         Icon(
-                            imageVector = Icons.Rounded.LibraryBooks,
+                            imageVector = Icons.AutoMirrored.Rounded.LibraryBooks,
                             contentDescription = stringResource(R.string.cd_open_scripts),
                         )
                     }
