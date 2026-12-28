@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -50,6 +51,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -108,19 +110,37 @@ fun PostTakeScrubberScreen(
             Tab(
                 selected = uiState.reviewTab == ReviewTab.TIMELINE_AND_FILLERS,
                 onClick = { viewModel.selectReviewTab(ReviewTab.TIMELINE_AND_FILLERS) },
-                text = { Text(stringResource(R.string.tab_timeline_transcript), maxLines = 1) },
+                text = {
+                    Text(
+                        stringResource(R.string.tab_timeline_transcript),
+                        maxLines = 2,
+                        textAlign = TextAlign.Center,
+                    )
+                },
                 modifier = Modifier.testTag("tab_timeline_fillers"),
             )
             Tab(
                 selected = uiState.reviewTab == ReviewTab.AI_CRITIQUE,
                 onClick = { viewModel.selectReviewTab(ReviewTab.AI_CRITIQUE) },
-                text = { Text(stringResource(R.string.tab_ai_critique), maxLines = 1) },
+                text = {
+                    Text(
+                        stringResource(R.string.tab_ai_critique),
+                        maxLines = 2,
+                        textAlign = TextAlign.Center,
+                    )
+                },
                 modifier = Modifier.testTag("tab_ai_critique"),
             )
             Tab(
                 selected = uiState.reviewTab == ReviewTab.PROGRESSION,
                 onClick = { viewModel.selectReviewTab(ReviewTab.PROGRESSION) },
-                text = { Text(stringResource(R.string.tab_progression), maxLines = 1) },
+                text = {
+                    Text(
+                        stringResource(R.string.tab_progression),
+                        maxLines = 2,
+                        textAlign = TextAlign.Center,
+                    )
+                },
                 modifier = Modifier.testTag("tab_progression"),
             )
         }
@@ -250,6 +270,9 @@ private fun ScrubberDeckCard(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KpiPill(stringResource(R.string.metric_avg_wpm), "${take.averageWpm}", Modifier.weight(1f))
                 KpiPill(stringResource(R.string.metric_pause_ratio), "${take.pauseRatioPercent}%", Modifier.weight(1f))
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KpiPill(stringResource(R.string.metric_fillers), "${take.fillerCount}", Modifier.weight(1f))
                 KpiPill(stringResource(R.string.metric_rushed_bursts), "${take.rushedBurstCount}", Modifier.weight(1f))
             }
@@ -363,19 +386,19 @@ private fun TimelineAndFillersTab(
         ) {
             OutlinedButton(
                 onClick = onSharePlainText,
-                modifier = Modifier.weight(1f).testTag("btn_share_summary"),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_share_summary"),
             ) {
                 Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.btn_share_summary), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.btn_share_summary), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             OutlinedButton(
                 onClick = onExportCsv,
-                modifier = Modifier.weight(1f).testTag("btn_export_csv"),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_export_csv"),
             ) {
                 Icon(Icons.Rounded.TableChart, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.btn_export_csv), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.btn_export_csv), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         Button(

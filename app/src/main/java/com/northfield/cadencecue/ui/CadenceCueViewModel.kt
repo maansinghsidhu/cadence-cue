@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Intent
 import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.cadencecue.CadenceCueApplication
 import com.northfield.cadencecue.data.audio.LiveAudioCoachController
@@ -75,7 +76,10 @@ data class CadenceUiState(
 
 class CadenceCueViewModel(
     application: Application,
+    private val savedStateHandle: SavedStateHandle,
 ) : AndroidViewModel(application) {
+
+    constructor(application: Application) : this(application, SavedStateHandle())
 
     private val app = application as CadenceCueApplication
     private val prefsRepo = app.preferencesRepository
@@ -85,7 +89,7 @@ class CadenceCueViewModel(
     private val cloudSyncRepo = app.cloudSyncRepository
     private val audioCoach = LiveAudioCoachController(application, viewModelScope)
 
-    private val localNavState = MutableStateFlow(LocalNavState())
+    private val localNavState = MutableStateFlow(restoreNavState(savedStateHandle))
 
     val uiState: StateFlow<CadenceUiState> = combine(
         cadenceRepo.speechesFlow,
@@ -140,11 +144,11 @@ class CadenceCueViewModel(
     fun handleLaunchIntentAction(action: String?) {
         when (action) {
             QuickRehearsalTileService.ACTION_INSTANT_REHEARSAL -> {
-                localNavState.update { it.copy(mode = StudioMode.STAGE, isHudExpanded = true) }
+                updateNav { it.copy(mode = StudioMode.STAGE, isHudExpanded = true) }
                 startGuidedSimulationRehearsal()
             }
             QuickRehearsalTileService.ACTION_REVIEW_LAST_TAKE -> {
-                localNavState.update {
+                updateNav {
                     it.copy(
                         mode = StudioMode.POST_TAKE_REVIEW,
                         reviewTab = ReviewTab.TIMELINE_AND_FILLERS,
@@ -160,15 +164,15 @@ class CadenceCueViewModel(
     }
 
     fun switchMode(mode: StudioMode) {
-        localNavState.update { it.copy(mode = mode) }
+        updateNav { it.copy(mode = mode) }
     }
 
     fun selectReviewTab(tab: ReviewTab) {
-        localNavState.update { it.copy(reviewTab = tab) }
+        updateNav { it.copy(reviewTab = tab) }
     }
 
     fun toggleHudExpanded() {
-        localNavState.update { it.copy(isHudExpanded = !it.isHudExpanded) }
+        updateNav { it.copy(isHudExpanded = !it.isHudExpanded) }
     }
 
     fun startLiveMicRehearsal(hasAudioPermission: Boolean) {
@@ -191,7 +195,7 @@ class CadenceCueViewModel(
         val speech = uiState.value.activeSpeech ?: return
         val watchlist = if (uiState.value.isPro) uiState.value.preferences.customFillerWatchlist else emptyList()
         if (notice != null) {
-            localNavState.update { it.copy(snackbarNotice = notice) }
+            updateNav { it.copy(snackbarNotice = notice) }
         }
         audioCoach.startScriptSimulation(
             speech = speech,
@@ -199,7 +203,7 @@ class CadenceCueViewModel(
             onCompleted = { finishedTake ->
                 viewModelScope.launch {
                     cadenceRepo.saveTake(finishedTake)
-                    localNavState.update {
+                    updateNav {
                         it.copy(
                             mode = StudioMode.POST_TAKE_REVIEW,
                             reviewTab = ReviewTab.TIMELINE_AND_FILLERS,
@@ -221,7 +225,7 @@ class CadenceCueViewModel(
         val finished = audioCoach.finishTake() ?: return
         viewModelScope.launch {
             cadenceRepo.saveTake(finished)
-            localNavState.update {
+            updateNav {
                 it.copy(
                     mode = StudioMode.POST_TAKE_REVIEW,
                     reviewTab = ReviewTab.TIMELINE_AND_FILLERS,
@@ -234,7 +238,7 @@ class CadenceCueViewModel(
     }
 
     fun selectTake(takeId: String) {
-        localNavState.update {
+        updateNav {
             it.copy(
                 selectedTakeId = takeId,
                 scrubTimestampMs = 0L,
@@ -245,7 +249,7 @@ class CadenceCueViewModel(
 
     fun scrubToTimestamp(ms: Long) {
         val duration = uiState.value.selectedTake?.durationMs ?: 1_000L
-        localNavState.update {
+        updateNav {
             it.copy(
                 scrubTimestampMs = ms.coerceIn(0L, duration),
                 selectedFillerHit = null,
@@ -254,7 +258,7 @@ class CadenceCueViewModel(
     }
 
     fun jumpToFillerMarker(hit: FillerHit) {
-        localNavState.update {
+        updateNav {
             it.copy(
                 scrubTimestampMs = hit.timestampMs,
                 selectedFillerHit = hit,
@@ -264,7 +268,7 @@ class CadenceCueViewModel(
 
     fun jumpToTimestamp(timestampMs: Long) {
         val duration = uiState.value.selectedTake?.durationMs ?: 1_000L
-        localNavState.update {
+        updateNav {
             it.copy(
                 scrubTimestampMs = timestampMs.coerceIn(0L, duration),
                 selectedFillerHit = null,
@@ -279,12 +283,12 @@ class CadenceCueViewModel(
             if (speech != null) {
                 prefsRepo.setTargetWpmZone(speech.targetMinWpm, speech.targetMaxWpm)
             }
-            localNavState.update { it.copy(showScriptsSheet = false) }
+            updateNav { it.copy(showScriptsSheet = false) }
         }
     }
 
-    fun openScriptsSheet() = localNavState.update { it.copy(showScriptsSheet = true) }
-    fun closeScriptsSheet() = localNavState.update { it.copy(showScriptsSheet = false, editingSpeech = null) }
+    fun openScriptsSheet() = updateNav { it.copy(showScriptsSheet = true) }
+    fun closeScriptsSheet() = updateNav { it.copy(showScriptsSheet = false, editingSpeech = null) }
     fun openEditorForSpeech(speech: SpeechSegment?) {
         val target = speech ?: SpeechSegment(
             id = "",
@@ -294,7 +298,7 @@ class CadenceCueViewModel(
             targetMaxWpm = uiState.value.preferences.targetMaxWpm,
             cuePreset = CuePreset.KEYNOTE,
         )
-        localNavState.update { it.copy(editingSpeech = target, showScriptsSheet = true) }
+        updateNav { it.copy(editingSpeech = target, showScriptsSheet = true) }
     }
 
     fun saveEditedSpeech(speech: SpeechSegment) {
@@ -303,7 +307,7 @@ class CadenceCueViewModel(
             if (speech.id.isNotBlank()) {
                 prefsRepo.setActiveSpeechId(speech.id)
             }
-            localNavState.update {
+            updateNav {
                 it.copy(editingSpeech = null, snackbarNotice = "saved_cue")
             }
         }
@@ -334,10 +338,10 @@ class CadenceCueViewModel(
         val take = uiState.value.selectedTake ?: return
         val scriptBody = uiState.value.speeches.firstOrNull { it.id == take.speechId }?.scriptBody.orEmpty()
         viewModelScope.launch {
-            localNavState.update { it.copy(isAnalyzingAi = true) }
+            updateNav { it.copy(isAnalyzingAi = true) }
             val critique = aiCoachService.analyzeTake(take, scriptBody)
             cadenceRepo.attachAiCritique(take.id, critique)
-            localNavState.update { it.copy(isAnalyzingAi = false) }
+            updateNav { it.copy(isAnalyzingAi = false) }
         }
     }
 
@@ -348,7 +352,7 @@ class CadenceCueViewModel(
         viewModelScope.launch {
             cadenceRepo.saveSpeech(speech.copy(scriptBody = annotated))
             prefsRepo.setActiveSpeechId(speech.id)
-            localNavState.update { it.copy(snackbarNotice = "cues_applied") }
+            updateNav { it.copy(snackbarNotice = "cues_applied") }
         }
     }
 
@@ -436,21 +440,21 @@ class CadenceCueViewModel(
         viewModelScope.launch {
             cadenceRepo.importScriptsFromJson(bytes)
                 .onSuccess { count ->
-                    localNavState.update { it.copy(snackbarNotice = "imported:$count") }
+                    updateNav { it.copy(snackbarNotice = "imported:$count") }
                 }
                 .onFailure { err ->
-                    localNavState.update {
+                    updateNav {
                         it.copy(snackbarNotice = "import_err:${err.message.orEmpty()}")
                     }
                 }
         }
     }
 
-    fun openPaywallSheet() = localNavState.update { it.copy(showPaywallSheet = true) }
-    fun closePaywallSheet() = localNavState.update { it.copy(showPaywallSheet = false) }
-    fun openSettingsSheet() = localNavState.update { it.copy(showSettingsSheet = true) }
-    fun closeSettingsSheet() = localNavState.update { it.copy(showSettingsSheet = false) }
-    fun dismissSnackbar() = localNavState.update { it.copy(snackbarNotice = null) }
+    fun openPaywallSheet() = updateNav { it.copy(showPaywallSheet = true) }
+    fun closePaywallSheet() = updateNav { it.copy(showPaywallSheet = false) }
+    fun openSettingsSheet() = updateNav { it.copy(showSettingsSheet = true) }
+    fun closeSettingsSheet() = updateNav { it.copy(showSettingsSheet = false) }
+    fun dismissSnackbar() = updateNav { it.copy(snackbarNotice = null) }
 
     fun purchasePlan(activity: Activity, plan: BillingPlanId) {
         entitlementRepo.launchPurchase(activity, plan)
@@ -487,7 +491,7 @@ class CadenceCueViewModel(
                     cloudSyncRepo.syncNow()
                 }
                 .onFailure {
-                    localNavState.update { it.copy(snackbarNotice = "sync_err") }
+                    updateNav { it.copy(snackbarNotice = "sync_err") }
                 }
         }
     }
@@ -504,10 +508,10 @@ class CadenceCueViewModel(
         viewModelScope.launch {
             cloudSyncRepo.syncNow()
                 .onSuccess { count ->
-                    localNavState.update { it.copy(snackbarNotice = "sync_ok:$count") }
+                    updateNav { it.copy(snackbarNotice = "sync_ok:$count") }
                 }
                 .onFailure {
-                    localNavState.update { it.copy(snackbarNotice = "sync_err") }
+                    updateNav { it.copy(snackbarNotice = "sync_err") }
                 }
         }
     }
@@ -522,6 +526,36 @@ class CadenceCueViewModel(
         }
         return wpm to zone
     }
+
+    private fun updateNav(transform: (LocalNavState) -> LocalNavState) {
+        localNavState.update { current ->
+            val updated = transform(current)
+            savedStateHandle["nav_mode"] = updated.mode.name
+            savedStateHandle["nav_tab"] = updated.reviewTab.name
+            savedStateHandle["nav_take_id"] = updated.selectedTakeId
+            savedStateHandle["nav_scrub_ms"] = updated.scrubTimestampMs
+            savedStateHandle["nav_hud"] = updated.isHudExpanded
+            savedStateHandle["nav_scripts"] = updated.showScriptsSheet
+            savedStateHandle["nav_paywall"] = updated.showPaywallSheet
+            savedStateHandle["nav_settings"] = updated.showSettingsSheet
+            updated
+        }
+    }
+
+    private fun restoreNavState(handle: SavedStateHandle): LocalNavState = LocalNavState(
+        mode = handle.get<String>("nav_mode")
+            ?.let { runCatching { StudioMode.valueOf(it) }.getOrNull() }
+            ?: StudioMode.STAGE,
+        reviewTab = handle.get<String>("nav_tab")
+            ?.let { runCatching { ReviewTab.valueOf(it) }.getOrNull() }
+            ?: ReviewTab.TIMELINE_AND_FILLERS,
+        selectedTakeId = handle.get<String>("nav_take_id"),
+        scrubTimestampMs = handle.get<Long>("nav_scrub_ms") ?: 0L,
+        isHudExpanded = handle.get<Boolean>("nav_hud") ?: true,
+        showScriptsSheet = handle.get<Boolean>("nav_scripts") ?: false,
+        showPaywallSheet = handle.get<Boolean>("nav_paywall") ?: false,
+        showSettingsSheet = handle.get<Boolean>("nav_settings") ?: false,
+    )
 
     private data class LocalNavState(
         val mode: StudioMode = StudioMode.STAGE,

@@ -8,7 +8,7 @@
 -keepclasseswithmembers class com.northfield.cadencecue.** { kotlinx.serialization.KSerializer serializer(...); }
 
 # Room
--keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
 -keep @androidx.room.Entity class *
 -dontwarn androidx.room.paging.**
 

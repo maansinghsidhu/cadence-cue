@@ -1,0 +1,36 @@
+appId: com.northfield.cadencecue
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "active_speech_title"
+    timeout: 15000
+- assertVisible:
+    id: "wpm_arc_gauge"
+- scrollUntilVisible:
+    element:
+      id: "teleprompter_cue_card"
+    direction: DOWN
+    timeout: 8000
+- assertVisible:
+    id: "teleprompter_cue_card"
+- takeScreenshot: "01-studio-stage"
+- tapOn:
+    id: "btn_start_demo_run"
+- extendedWaitUntil:
+    visible:
+      id: "active_rehearsal_banner"
+    timeout: 8000
+- takeScreenshot: "01-live-rehearsal-hud"
+- tapOn:
+    id: "btn_pause_resume_take"
+- tapOn:
+    id: "btn_pause_resume_take"
+- tapOn:
+    id: "btn_finish_take"
+- extendedWaitUntil:
+    visible:
+      id: "cadence_waveform_timeline"
+    timeout: 10000
+- takeScreenshot: "01-post-take-scrubber"
