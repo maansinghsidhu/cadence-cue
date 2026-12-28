@@ -6,7 +6,7 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface SpeechDao {
+interface CadenceDao {
     @Query("SELECT * FROM speeches ORDER BY isFavorite DESC, updatedAtEpochMs DESC")
     fun observeSpeeches(): Flow<List<SpeechEntity>>
 
@@ -24,10 +24,7 @@ interface SpeechDao {
 
     @Query("DELETE FROM speeches WHERE id = :speechId")
     suspend fun deleteSpeechById(speechId: String)
-}
 
-@Dao
-interface TakeDao {
     @Query("SELECT * FROM rehearsal_takes ORDER BY recordedAtEpochMs DESC")
     fun observeAllTakes(): Flow<List<RehearsalTakeEntity>>
 

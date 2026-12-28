@@ -137,6 +137,10 @@ class UserPreferencesRepository(context: Context) {
                 if (syncedEpochMs != null) prefs[keys.lastSyncedEpochMs] = syncedEpochMs
             }
         }
+
+    suspend fun markSeededDefaults() = setSyncAndSeedFlags(seeded = true)
+
+    suspend fun markLastSynced(epochMs: Long) = setSyncAndSeedFlags(syncedEpochMs = epochMs)
 }
 
 private fun mapPreferences(prefs: Preferences): UserPreferences {

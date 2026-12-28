@@ -16,9 +16,7 @@ import java.util.concurrent.ConcurrentHashMap
     exportSchema = true,
 )
 abstract class CadenceDatabase : RoomDatabase() {
-    abstract fun speechDao(): SpeechDao
-
-    abstract fun takeDao(): TakeDao
+    abstract fun cadenceDao(): CadenceDao
 
     companion object {
         private val instances = ConcurrentHashMap<String, CadenceDatabase>()
