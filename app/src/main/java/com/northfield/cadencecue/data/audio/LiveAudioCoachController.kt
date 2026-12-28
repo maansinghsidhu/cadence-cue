@@ -110,7 +110,10 @@ class LiveAudioCoachController(
                     }
                     val read = recorder.read(frame, 0, frame.size)
                     if (read > 0) {
-                        _snapshot.value = cadenceEngine.processPcmFrame(frame, read)
+                        val snap = cadenceEngine.processPcmFrame(frame, read)
+                        if (snap.elapsedMs % 200L == 0L) {
+                            _snapshot.value = snap
+                        }
                     }
                 }
             } finally {
@@ -140,11 +143,11 @@ class LiveAudioCoachController(
             scriptBody = speech.scriptBody,
             targetMinWpm = speech.targetMinWpm,
             targetMaxWpm = speech.targetMaxWpm,
-            durationSeconds = 12,
+            durationSeconds = 25,
         )
 
         audioJob = scope.launch(Dispatchers.Default) {
-            for (step in stream) {
+            for ((index, step) in stream.withIndex()) {
                 if (!isActive) return@launch
                 while (_isPaused.value && isActive) {
                     delay(50L)
@@ -156,7 +159,9 @@ class LiveAudioCoachController(
                 step.transcriptSoFar?.let { partial ->
                     snap = cadenceEngine.ingestTranscriptUpdate(partial)
                 }
-                _snapshot.value = snap
+                if (index == 0 || index % 10 == 0 || index == stream.lastIndex) {
+                    _snapshot.value = snap
+                }
                 delay(MermelsteinCadenceEngine.FRAME_MS)
             }
             val finished = cadenceEngine.buildTakeSummary(

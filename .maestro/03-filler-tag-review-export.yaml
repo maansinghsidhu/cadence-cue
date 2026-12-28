@@ -19,15 +19,28 @@ appId: com.northfield.cadencecue
     timeout: 8000
 - tapOn:
     id: "filler_marker_chip_0"
+- scrollUntilVisible:
+    element:
+      id: "post_take_transcript_card"
+    direction: DOWN
+    timeout: 8000
 - assertVisible:
     id: "post_take_transcript_card"
 - takeScreenshot: "03-filler-jump-review"
+- scrollUntilVisible:
+    element:
+      id: "tab_ai_critique"
+    direction: UP
+    timeout: 8000
 - tapOn:
     id: "tab_ai_critique"
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "pro_gate_card"
+    direction: DOWN
     timeout: 8000
+- assertVisible:
+    id: "pro_gate_card"
 - tapOn:
     id: "btn_open_settings"
 - extendedWaitUntil:
@@ -42,14 +55,16 @@ appId: com.northfield.cadencecue
 - tapOn:
     id: "switch_debug_pro_preview"
 - pressKey: back
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "btn_run_ai_critique"
+    direction: DOWN
     timeout: 8000
 - tapOn:
     id: "btn_run_ai_critique"
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "ai_critique_result_card"
+    direction: DOWN
     timeout: 12000
 - takeScreenshot: "03-pro-ai-critique"
