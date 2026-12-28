@@ -1,1 +1,1 @@
-Offline WPM-Sprechtempo-Coach und Teleprompter.
+Offline Sprechtempo-Coach mit WPM-Anzeige und Teleprompter.

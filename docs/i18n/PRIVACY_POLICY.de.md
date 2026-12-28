@@ -1,20 +1,23 @@
-# Datenschutzrichtlinie — CadenceCue
+# Datenschutzerklärung — CadenceCue
 
-**Gültig ab:** 27. Dezember 2026  
-**Entwickler:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**Gültigkeitsdatum:** 27. Dezember 2026  
+**Entwickler:** Northfield Software LTD (Maani Singh)  
+**Anschrift:** 89 Queens Head Road, Birmingham, Vereinigtes Königreich  
+**Support-E-Mail:** maanindersinghsidhu@gmail.com  
+**Web-Link:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#cadence-cue
 
-## 1. Audio- und Probedaten auf dem Gerät
-CadenceCue verarbeitet Mikrofon-Audio ausschließlich im Speicher Ihres Geräts, um Wörter pro Minute (WPM), Pausenverhältnisse und Füllwort-Zeitstempel zu berechnen. Rohes Mikrofon-Audio wird niemals auf externe Server hochgeladen.
+## 1. Offline-First-Architektur & Keine Kontopflicht
+CadenceCue führt den Live-WPM-Kadenzmesser, den akustischen Silbenkern-VAD, die Pausenverhältnis-Berechnung und die Füllwort-Erkennung **100 % lokal auf Ihrem Gerät** aus. Sie sind niemals verpflichtet, ein Konto zu erstellen, sich anzumelden oder Mikrofon-Audio hochzuladen, um die Kernprobenfunktionen zu nutzen.
 
-## 2. Lokale Speicherung
-Ihre Skripte, Probezusammenfassungen, Füllwort-Watchlists und Einstellungen werden lokal in einer privaten Room-Datenbank auf Ihrem Gerät gespeichert.
+## 2. Mikrofon-Audio (`RECORD_AUDIO`)
+Während der Live-Mikrofon-Probe erfasstes Mikrofon-Audio wird in Echtzeit-Speicherpuffern auf dem Gerät verarbeitet, um akustische Energiehüllkurven, Silbenkerne und Kadenzvarianz zu berechnen. Roh-Audioaufnahmen werden **nicht** auf Server von Northfield Software LTD hochgeladen. Wenn die On-Device-Spracherkennung aktiv ist, wird die Transkription vom Android-Dienst `SpeechRecognizer` verwaltet.
 
-## 3. Optionale Cloud-Synchronisierung und KI-Kritik
-- **Google Sign-In & Cloud Firestore Sync:** Optional, nur aktiviert, wenn Sie sich in den Einstellungen anmelden.
-- **KI-Kritik:** Optional, wird nur aufgerufen, wenn Sie bei einer abgeschlossenen Aufnahme auf „KI-Kritik“ tippen.
+## 3. Optionale Pro-Funktionen (KI-Kritik & Cloud-Sync)
+- **Firebase AI Logic (`gemini-2.5-flash`)**: Nur wenn Sie in CadenceCue Pro explizit auf **Vortrag mit KI analysieren** tippen, werden Ihre Proben-Transkription und anonymisierte Kadenz-Telemetrie (WPM, Pausenzahlen, Zeitstempel) an Firebase AI Logic gesendet, um Tempogefühl-Feedback zu generieren.
+- **Optionales Google Sign-In & Cloud-Sync**: Nur wenn Sie sich in den Studioeinstellungen für die Anmeldung mit Google entscheiden, werden Ihre Stichpunktkarten, Probenzusammenfassungen und benutzerdefinierten Füllwort-Watchlists in Ihrem privaten Benutzerpfad innerhalb der benannten Cloud Firestore-Datenbank `cadence-cue` synchronisiert.
 
-## 4. Zahlungen
-Pro-Abonnements und Freischaltungen werden sicher über Google Play Billing abwickelt. Northfield Software LTD erhält oder speichert niemals Ihre Zahlungskartendaten.
+## 4. Google Play Billing
+Abonnements und lebenslange Freischaltungen werden sicher über Google Play Billing abgewickelt. Northfield Software LTD sammelt oder speichert keine Zahlungskartendaten.
 
-## 5. Kontakt
-Bei Datenschutzfragen oder Löschungsanfragen senden Sie eine E-Mail an `maanindersinghsidhu@gmail.com`.
+## 5. Datenlöschung & Kontakt
+Sie können lokale Stichpunktkarten und Proben-Takes direkt in der App löschen oder jederzeit die vollständige Löschung der Cloud-Kontodaten per E-Mail an `maanindersinghsidhu@gmail.com` anfordern.

@@ -1,1 +1,6 @@
-Lanzamiento inicial con motor acústico offline y teleprónter.
+Lanzamiento inicial de CadenceCue:
+- Medidor de ritmo WPM en vivo y apuntador Teleprompter
+- VAD acústico Mermelstein y marcas de muletillas offline
+- Línea de tiempo interactiva con marcadores de salto
+- Widget de cuenta regresiva y mosaico de Configuración Rápida
+- CadenceCue Pro: Crítica de ritmo por IA, informes PDF y sincronización cloud

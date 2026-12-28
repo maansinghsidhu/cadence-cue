@@ -1,0 +1,35 @@
+# French (fr-FR)
+title.txt:
+CadenceCue : Coach de Rythme
+
+short_description.txt:
+Coach de rythme vocal hors ligne avec jauge WPM, prompteur et chronologie des tics.
+
+full_description.txt:
+Maîtrisez vos keynotes, présentations et entretiens STAR avec CadenceCue — un coach de rythme vocal hors ligne, un prompteur et une chronologie des pauses.
+
+Contrairement aux applications qui bloquent le suivi WPM derrière des abonnements ou le cloud, CadenceCue analyse votre rythme localement en temps réel, sans connexion obligatoire et sans publicité.
+
+STUDIO HORS LIGNE GRATUIT
+• Jauge WPM en direct : Moteur acoustique Mermelstein pour suivre la vitesse, les syllabes par seconde et la zone idéale.
+• Analyses de pause : Distingue les pauses rhétoriques des micro-hésitations et mesure la variance de cadence.
+• Prompteur réglable : Échelle de texte ajustable, plages de WPM cibles et repères de respiration en surbrillance.
+• Chronologie interactive : Glissez sur la forme d'onde pour inspecter les accélérations et touchez les épingles de tics (« euh », « genre »).
+• Répétition guidée et exports locaux : Répétez en silence et partagez des résumés texte, CSV ou des sauvegardes JSON.
+• Superpouvoirs Android : Tuile de paramètre rapide, Widget de compte à rebours et Raccourcis d'application.
+
+CADENCECUE PRO
+• Critique de rythme par IA (Gemini Flash) : Détecte les accélérations, insère des repères [RESPIRATION] et peaufine vos réponses STAR.
+• Progression et listes de surveillance : Graphiques de régularité WPM et suivi personnalisé des tics de langage.
+• Rapports PDF professionnels et Synchronisation Cloud optionnelle via Google Sign-In.
+
+CONFIDENTIALITÉ AVANT TOUT
+L'audio est traité localement sur l'appareil. Zéro publicité, aucun compte obligatoire.
+
+changelogs/10000.txt:
+Version initiale de CadenceCue :
+- Jauge WPM en direct et prompteur personnalisable
+- VAD Mermelstein et horodatage des tics hors ligne
+- Chronologie interactive de la forme d'onde avec marqueurs de saut
+- Widget de compte à rebours et tuile de Paramètres Rapides
+- CadenceCue Pro : Critique IA, rapports PDF et synchro Cloud optionnelle

@@ -12,57 +12,55 @@ import androidx.compose.ui.platform.LocalContext
 import com.northfield.cadencecue.domain.ThemeMode
 
 private val DarkStudioScheme = darkColorScheme(
-    primary = StudioAmber,
-    onPrimary = StudioOnAmber,
-    primaryContainer = StudioSlateVariant,
-    onPrimaryContainer = StudioAmber,
-    secondary = StudioTeal,
-    onSecondary = StudioOnTeal,
-    secondaryContainer = StudioSlateVariant,
-    onSecondaryContainer = StudioTeal,
-    tertiary = StudioCueAccent,
-    background = StudioSlateBg,
-    onBackground = StudioInk,
-    surface = StudioSlateBg,
-    onSurface = StudioInk,
-    surfaceContainerLowest = StudioSlateBg,
-    surfaceContainerLow = StudioSlateContainer,
-    surfaceContainer = StudioSlateContainer,
-    surfaceContainerHigh = StudioSlateVariant,
-    surfaceVariant = StudioSlateVariant,
-    onSurfaceVariant = StudioInkMuted,
-    outline = StudioOutlineDark,
-    error = StudioRushedError,
+    primary = StudioDarkPrimary,
+    onPrimary = StudioDarkOnPrimary,
+    primaryContainer = StudioDarkPrimaryContainer,
+    onPrimaryContainer = StudioDarkOnPrimaryContainer,
+    secondary = StudioDarkSecondary,
+    onSecondary = StudioDarkOnSecondary,
+    secondaryContainer = StudioDarkSecondaryContainer,
+    onSecondaryContainer = StudioDarkOnSecondaryContainer,
+    tertiary = BrandCueAmber,
+    onTertiary = StudioDarkOnPrimary,
+    background = StudioDarkBg,
+    onBackground = StudioDarkOnSurface,
+    surface = StudioDarkBg,
+    onSurface = StudioDarkOnSurface,
+    surfaceContainer = StudioDarkSurface,
+    surfaceVariant = StudioDarkSurfaceVariant,
+    onSurfaceVariant = StudioDarkOnSurfaceVariant,
+    error = StudioDarkError,
+    onError = StudioDarkOnError,
+    outline = StudioDarkOutline,
 )
 
 private val LightCueScheme = lightColorScheme(
-    primary = CueBurntAmber,
-    onPrimary = CueOnAmber,
-    primaryContainer = CuePaperVariant,
-    onPrimaryContainer = CueBurntAmber,
-    secondary = CueDeepTeal,
-    onSecondary = CueOnTeal,
-    secondaryContainer = CuePaperVariant,
-    onSecondaryContainer = CueDeepTeal,
-    tertiary = CueTealAccent,
-    background = CuePaperBg,
-    onBackground = CueInk,
-    surface = CuePaperBg,
-    onSurface = CueInk,
-    surfaceContainerLowest = CuePaperContainer,
-    surfaceContainerLow = CuePaperContainer,
-    surfaceContainer = CuePaperContainer,
-    surfaceContainerHigh = CuePaperVariant,
-    surfaceVariant = CuePaperVariant,
-    onSurfaceVariant = CueInkMuted,
-    outline = CueOutlineLight,
-    error = CueRushedError,
+    primary = CueLightPrimary,
+    onPrimary = CueLightOnPrimary,
+    primaryContainer = CueLightPrimaryContainer,
+    onPrimaryContainer = CueLightOnPrimaryContainer,
+    secondary = CueLightSecondary,
+    onSecondary = CueLightOnSecondary,
+    secondaryContainer = CueLightSecondaryContainer,
+    onSecondaryContainer = CueLightOnSecondaryContainer,
+    tertiary = BrandStudioTeal,
+    onTertiary = CueLightOnSecondary,
+    background = CueLightBg,
+    onBackground = CueLightOnSurface,
+    surface = CueLightBg,
+    onSurface = CueLightOnSurface,
+    surfaceContainer = CueLightSurface,
+    surfaceVariant = CueLightSurfaceVariant,
+    onSurfaceVariant = CueLightOnSurfaceVariant,
+    error = CueLightError,
+    onError = CueLightOnError,
+    outline = CueLightOutline,
 )
 
 @Composable
 fun CadenceCueTheme(
     themeMode: ThemeMode = ThemeMode.DARK,
-    dynamicColor: Boolean = false,
+    useDynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val darkTheme = when (themeMode) {
@@ -71,16 +69,14 @@ fun CadenceCueTheme(
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
     val context = LocalContext.current
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkStudioScheme
-        else -> LightCueScheme
+    val scheme = if (useDynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    } else {
+        if (darkTheme) DarkStudioScheme else LightCueScheme
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = scheme,
         typography = CadenceTypography,
         content = content,
     )

@@ -1,6 +1,6 @@
-Initial commercial release:
-- Offline Mermelstein syllable-nucleus WPM & pause-ratio engine
-- Live teleprompter overlay with Studio Run & mic capture
-- Interactive post-take cadence scrubber with tap-to-jump filler pins
-- Quick Settings rehearsal tile & Glance countdown widget
-- Optional AI pacing critique, PDF scorecards & multi-device sync
+Initial release of CadenceCue:
+- Live WPM Arc Gauge + Teleprompter Cue Card Overlay
+- Offline Mermelstein syllable-nucleus VAD & filler timestamping
+- Interactive post-take waveform scrubber with tap-to-jump filler markers
+- Quick Settings Instant Rehearsal Tile & Talk Countdown Glance Widget
+- CadenceCue Pro: AI Pacing Critique, PDF Scorecards & optional Cloud Sync

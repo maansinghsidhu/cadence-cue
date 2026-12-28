@@ -1,1 +1,1 @@
-Entrenador offline de WPM, teleprónter y pausa.
+Entrenador de ritmo offline con medidor WPM y teleprompter.

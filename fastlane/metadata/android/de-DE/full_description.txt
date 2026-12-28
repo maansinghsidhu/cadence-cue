@@ -1,7 +1,19 @@
-CadenceCue verwandelt Ihr Android-Telefon in ein Offline-Broadcast-Studio für Sprechtempo und Teleprompter.
+Meistern Sie Keynotes, Pitches und STAR-Interviews mit CadenceCue — einem Offline-Sprechtempo-Coach, Teleprompter und Pausen-Scrubber.
 
-FUNKTIONEN:
-- Live-WPM-Tachometer mit Mermelstein-Akustikmotor.
-- Pausenverhältnis und Füllwort-Zähler.
-- Automatischer Teleprompter.
-- Interaktive Zeitleiste und exportierbare Berichte.
+Im Gegensatz zu Apps, die WPM-Tracking hinter Abos oder Cloud-Zwangs-Uploads sperren, analysiert CadenceCue Ihr Tempo lokal in Echtzeit, ganz ohne Anmeldezwang und ohne Werbung.
+
+KOSTENLOSES OFFLINE-STUDIO
+• Live-WPM-Bogen: Mermelstein-Akustik-Engine zur Live-Erfassung von Sprechgeschwindigkeit, Silben pro Sekunde und Idealzone.
+• Pausenanalyse: Unterscheidet rhetorische Pausen von Zaudern und misst die Kadenstoleranz.
+• Teleprompter-Karte: Einstellbare Textskala, WPM-Zielbereich und hervorgehobene Atemhinweise.
+• Interaktiver Zeitleisten-Scrubber: Wellenform antippen oder ziehen, um schnelle Phasen zu prüfen und Füllwort-Pins («ähm») anzuspringen.
+• Geführter Durchlauf & lokale Exporte: Auch in stillen Räumen proben und Textzusammenfassungen, CSV-Berichte oder JSONs teilen.
+• Android-Superkräfte: Kachel für Schnelleinstellungen, Vortrags-Countdown-Widget und App-Verknüpfungen.
+
+CADENCECUE PRO
+• KI-Tempokritik (Gemini Flash): Erkennt zu schnelle Passagen, fügt [ATMUNG]-Hinweise ein und strafft STAR-Antworten.
+• Multi-Take-Verlauf & Watchlists: WPM-Konsistenz und Füllwort-Reduktion im Zeitverlauf verfolgen.
+• Branded PDF-Berichte & optionaler Cloud-Sync per Google Sign-In.
+
+DATENSCHUTZ AN ERSTER STELLE
+Mikrofon-Audio wird lokal auf dem Gerät verarbeitet. Keine Werbung, kein Kontozwang.

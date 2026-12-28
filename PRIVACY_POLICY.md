@@ -1,20 +1,23 @@
 # Privacy Policy — CadenceCue
 
 **Effective Date:** December 27, 2026  
-**Developer:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**Developer:** Northfield Software LTD (Maani Singh)  
+**Address:** 89 Queens Head Road, Birmingham, United Kingdom  
+**Support Email:** maanindersinghsidhu@gmail.com  
+**Web Anchor:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#cadence-cue
 
-## 1. On-Device Audio & Rehearsal Data
-CadenceCue processes microphone audio (`RECORD_AUDIO`) strictly in-memory on your device to compute words per minute (WPM), pause ratios, pitch variance, and filler-word timestamps. Raw microphone audio is never uploaded to external servers.
+## 1. Offline-First Architecture & Zero Forced Accounts
+CadenceCue runs its live WPM cadence meter, syllable-nucleus acoustic voice activity detector, pause-ratio calculator, and on-device filler detection **100% locally on your device**. You are never required to create an account, sign in, or upload microphone audio to use core rehearsal features.
 
-## 2. Local Storage
-Your scripts, rehearsal summaries, custom filler watchlists, and preferences are stored locally in an app-private Room database and DataStore preferences on your device.
+## 2. Microphone Audio (`RECORD_AUDIO`)
+Microphone audio captured during Live Mic Rehearsal is processed in real-time memory buffers on-device to compute acoustic energy envelopes, syllable nuclei, and cadence variance. Raw audio recordings are **not** uploaded to Northfield Software LTD servers. When on-device speech recognition is active, transcription is handled by the device's Android `SpeechRecognizer` service.
 
-## 3. Optional Cloud Sync & AI Critique
-- **Google Sign-In & Cloud Firestore Sync (Optional):** Only activated if you explicitly sign in inside Studio Settings. When enabled, your scripts, take summaries, and preferences sync to your private tenant-isolated account (`/users/{uid}/...`).
-- **AI Pacing Critique (Optional Pro Feature):** Only invoked when you tap **AI Critique** on a completed take. Only the take text transcript and numeric pacing metrics are sent to Firebase AI Logic (`gemini-2.5-flash`).
+## 3. Optional Pro Features (AI Critique & Cloud Sync)
+- **Firebase AI Logic (`gemini-2.5-flash`)**: Only when you explicitly tap **Analyze Delivery with AI** in CadenceCue Pro are your rehearsal transcript and anonymized cadence telemetry (WPM, pause counts, timestamps) sent to Firebase AI Logic to generate pacing feedback.
+- **Optional Google Sign-In & Cloud Sync**: Only if you choose to sign in with Google in Studio Settings are your cue-card scripts, rehearsal summaries, and custom filler watchlists synced to your private user path inside the tenant-isolated `cadence-cue` Cloud Firestore database.
 
-## 4. Payments
-Pro subscriptions and lifetime unlocks are processed securely through Google Play Billing. Northfield Software LTD never receives or stores your payment card details.
+## 4. Google Play Billing
+Subscriptions and lifetime unlocks are processed securely by Google Play Billing. Northfield Software LTD does not collect or store payment card details.
 
-## 5. Contact & Deletion Requests
-To request deletion of optional cloud-synced records or ask privacy questions, email `maanindersinghsidhu@gmail.com`.
+## 5. Data Deletion & Contact
+You may delete local cue cards and rehearsal takes directly inside the app, or request full cloud account data deletion at any time by emailing `maanindersinghsidhu@gmail.com`.

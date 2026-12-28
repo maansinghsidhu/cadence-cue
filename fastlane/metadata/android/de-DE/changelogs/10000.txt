@@ -1,1 +1,6 @@
-Erstveröffentlichung mit Offline-Akustikmotor und Teleprompter.
+Erste Veröffentlichung von CadenceCue:
+- Live-WPM-Bogen und Teleprompter-Überlagerung
+- Offline Mermelstein-Sprechtempo-VAD und Füllwort-Erkennung
+- Interaktiver Wellenform-Scrubber mit Sprungmarken
+- Countdown-Glance-Widget und Schnelleinstellungs-Kachel
+- CadenceCue Pro: KI-Tempokritik, PDF-Berichte & optionaler Cloud-Sync

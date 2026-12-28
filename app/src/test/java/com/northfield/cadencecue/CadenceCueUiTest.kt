@@ -1,13 +1,14 @@
 package com.northfield.cadencecue
 
+import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
+import com.northfield.cadencecue.ui.CadenceCueApp
+import com.northfield.cadencecue.ui.CadenceCueViewModel
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,37 +16,42 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class CadenceCueUiTest {
+
     @get:Rule
-    val composeRule = createAndroidComposeRule<MainActivity>()
+    val composeRule = createComposeRule()
 
     @Test
-    fun coldLaunchShowsStudioStageAndTeleprompter() {
-        composeRule.onNodeWithTag("canvas_wpm_arc").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("card_teleprompter").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_practice_run").performScrollTo().assertIsDisplayed()
-    }
+    fun studioStageScrubberAndPaywallFlowsWorkEndToEnd() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val vm = CadenceCueViewModel(app)
+        composeRule.setContent {
+            CadenceCueApp(viewModel = vm)
+        }
 
-    @Test
-    fun scrubberDeckDisplaysTimelineAndFillerJumpPins() {
-        composeRule.onNodeWithTag("tab_scrubber").performClick()
-        composeRule.waitUntil(timeoutMillis = 8_000) {
-            composeRule.onAllNodesWithTag("canvas_cadence_timeline").fetchSemanticsNodes().isNotEmpty()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("active_speech_title").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("canvas_cadence_timeline").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("txt_scrubber_playhead").performScrollTo().assertIsDisplayed()
-        if (composeRule.onAllNodesWithTag("chip_filler_0").fetchSemanticsNodes().isNotEmpty()) {
-            composeRule.onNodeWithTag("chip_filler_0").performScrollTo().performClick()
-        }
-    }
 
-    @Test
-    fun settingsProPreviewToggleUnlocksProTier() {
-        composeRule.onNodeWithTag("btn_open_settings").performClick()
-        composeRule.onNodeWithTag("txt_tier_status").assertIsDisplayed()
-        composeRule.onNodeWithTag("switch_test_pro_preview").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Pro Active").fetchSemanticsNodes().isNotEmpty()
+        composeRule.onNodeWithTag("wpm_arc_gauge").assertIsDisplayed()
+        composeRule.onNodeWithTag("teleprompter_cue_card").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_start_demo_run").assertIsDisplayed()
+
+        // Switch to Post-Take Timeline Scrubber (pre-seeded baseline take exists)
+        composeRule.onNodeWithTag("nav_mode_scrubber").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("cadence_waveform_timeline").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Pro Active").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("cadence_waveform_timeline").assertIsDisplayed()
+        composeRule.onNodeWithTag("playhead_timestamp_label").assertIsDisplayed()
+
+        // Open Pro Paywall & check all 3 plans
+        composeRule.onNodeWithTag("btn_pro_badge").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("plan_card_yearly").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("plan_card_monthly").assertIsDisplayed()
+        composeRule.onNodeWithTag("plan_card_yearly").assertIsDisplayed()
+        composeRule.onNodeWithTag("plan_card_lifetime").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_restore_purchases").assertIsDisplayed()
     }
 }

@@ -1,1 +1,6 @@
-Version initiale avec moteur acoustique et téléprompteur.
+Version initiale de CadenceCue :
+- Jauge WPM en direct et prompteur personnalisable
+- VAD Mermelstein et horodatage des tics hors ligne
+- Chronologie interactive de la forme d'onde avec marqueurs de saut
+- Widget de compte à rebours et tuile de Paramètres Rapides
+- CadenceCue Pro : Critique IA, rapports PDF et synchro Cloud optionnelle

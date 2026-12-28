@@ -1,64 +1,77 @@
 package com.northfield.cadencecue
 
-import android.content.Context
-import androidx.test.core.app.ApplicationProvider
-import com.northfield.cadencecue.data.SeedScripts
-import com.northfield.cadencecue.data.ai.CadenceAiCoach
-import com.northfield.cadencecue.data.export.PdfScorecardExporter
 import com.northfield.cadencecue.domain.ExportSanitizer
+import com.northfield.cadencecue.domain.FillerHit
 import com.northfield.cadencecue.domain.SpeechSegment
-import kotlinx.coroutines.runBlocking
+import com.northfield.cadencecue.domain.TakeSummary
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
 
-@RunWith(RobolectricTestRunner::class)
 class ExportSanitizerTest {
+
     @Test
-    fun csvSanitizerEscapesDangerousFormulaPrefixes() {
-        assertEquals("\"'=SUM(A1)\"", ExportSanitizer.sanitizeCsvCell("=SUM(A1)"))
-        assertEquals("\"'+123\"", ExportSanitizer.sanitizeCsvCell("+123"))
-        assertEquals("\"'-cmd\"", ExportSanitizer.sanitizeCsvCell("-cmd"))
-        assertEquals("\"'@host\"", ExportSanitizer.sanitizeCsvCell("@host"))
-        assertEquals("\"'=1\"\"2\"", ExportSanitizer.sanitizeCsvCell("=1\"2"))
+    fun csvSanitizerNeutralizesFormulaInjectionPrefixes() {
+        assertEquals("\"'=CMD('calc')\"", ExportSanitizer.sanitizeCsvCell("=CMD('calc')"))
+        assertEquals("\"'+1234\"", ExportSanitizer.sanitizeCsvCell("+1234"))
+        assertEquals("\"'-SUM(A1:A2)\"", ExportSanitizer.sanitizeCsvCell("-SUM(A1:A2)"))
+        assertEquals("\"'@HYPERLINK()\"", ExportSanitizer.sanitizeCsvCell("@HYPERLINK()"))
+        assertEquals("\"' =1+1\"", ExportSanitizer.sanitizeCsvCell(" =1+1"))
+        assertEquals("\"Normal Title\"", ExportSanitizer.sanitizeCsvCell("Normal Title"))
     }
 
     @Test
-    fun jsonImportEnforcesSizeAndScriptLimits() {
-        val oversized = ByteArray(ExportSanitizer.MAX_IMPORT_BYTES + 32) { 'a'.code.toByte() }
-        assertTrue(ExportSanitizer.decodeScriptsJson(oversized).isFailure)
-
-        val tooMany = (1..(ExportSanitizer.MAX_IMPORT_SCRIPTS + 10)).map { i ->
-            SpeechSegment(id = "id-$i", title = "Talk $i", scriptBody = "Hello world")
-        }
-        val tooManyBytes = ExportSanitizer.encodeScriptsJson(tooMany, 1_700_000_000_000L).encodeToByteArray()
-        assertTrue(ExportSanitizer.decodeScriptsJson(tooManyBytes).isSuccess)
-
-        val valid = listOf(SpeechSegment(id = "s-1", title = "Keynote", scriptBody = "Pause and deliver."))
-        val encoded = ExportSanitizer.encodeScriptsJson(valid, 1_700_000_000_000L).encodeToByteArray()
-        val decoded = ExportSanitizer.decodeScriptsJson(encoded).getOrThrow()
-        assertEquals(1, decoded.size)
-        assertEquals("Keynote", decoded.first().title)
+    fun plainTextSummaryFormatsStatsAndFillerTimestamps() {
+        val take = TakeSummary(
+            id = "t1",
+            speechId = "s1",
+            speechTitle = "Q4 Keynote",
+            recordedAtEpochMs = 1_000L,
+            durationMs = 65_000L,
+            averageWpm = 142,
+            peakWpm = 178,
+            targetMinWpm = 125,
+            targetMaxWpm = 155,
+            microPauseCount = 4,
+            rhetoricalPauseCount = 3,
+            extendedStallCount = 0,
+            rushedBurstCount = 2,
+            fillerCount = 1,
+            pitchVarianceScore = 71,
+            pauseRatioPercent = 18,
+            transcript = "Hello team, um, welcome to launch day.",
+            markers = emptyList(),
+            fillers = listOf(FillerHit("um_2", "um", 4_200L, 2)),
+            waveform = emptyList(),
+        )
+        val text = ExportSanitizer.buildPlainTextSummary(take)
+        assertTrue(text.contains("Q4 Keynote"))
+        assertTrue(text.contains("142 WPM"))
+        assertTrue(text.contains("0:04"))
+        assertTrue(text.contains("Hello team"))
     }
 
     @Test
-    fun pdfScorecardAndOfflineAiCritiqueWorkWithoutNetwork() = runBlocking {
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        val now = 1_700_000_000_000L
-        val speech = SeedScripts.initialSpeeches(now).first()
-        val take = SeedScripts.initialSampleTake(speech, now)
+    fun jsonImportRoundTripsAndEnforcesSizeBounds() {
+        val scripts = listOf(
+            SpeechSegment(
+                id = "s1",
+                title = "  Pitch  ",
+                scriptBody = "Open with traction.",
+                targetMinWpm = 40,
+                targetMaxWpm = 140,
+            ),
+        )
+        val encoded = ExportSanitizer.encodeScriptsJson(scripts, 999L)
+        val decoded = ExportSanitizer.decodeScriptsJson(encoded.toByteArray())
+        assertTrue(decoded.isSuccess)
+        val item = decoded.getOrThrow().first()
+        assertEquals("Pitch", item.title)
+        assertEquals(70, item.targetMinWpm) // clamped safely
 
-        val coach = CadenceAiCoach(context)
-        val critique = coach.critiqueTake(take, speech.scriptBody)
-        assertFalse(critique.generatedByCloudAi)
-        assertTrue(critique.pacingScore in 35..98)
-        assertTrue(critique.annotatedScriptWithBreathCues.contains("[BREATH 0.8s]"))
-
-        val pdf = PdfScorecardExporter.exportTakeScorecardPdf(context, take.copy(aiCritique = critique))
-        assertTrue(pdf.exists())
-        assertTrue(pdf.length() > 200L)
+        val oversized = ByteArray(ExportSanitizer.MAX_IMPORT_BYTES + 10)
+        val failResult = ExportSanitizer.decodeScriptsJson(oversized)
+        assertFalse(failResult.isSuccess)
     }
 }
