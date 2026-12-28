@@ -1,0 +1,19 @@
+Master keynotes, investor pitches, and STAR interviews with CadenceCue — an offline-first speech pace coach, teleprompter overlay, and post-take cadence timeline scrubber.
+
+Unlike speech apps that lock basic WPM tracking behind mandatory subscriptions or cloud uploads, CadenceCue analyzes your pacing locally in real time with zero forced sign-in and zero ads.
+
+FREE OFFLINE STUDIO
+• Live WPM Arc Gauge: Real-time Mermelstein syllable-nucleus acoustic engine tracks speaking speed, syllables per second, and sweet-spot delivery zones.
+• Pause & Monotony Analytics: Distinguish intentional rhetorical pauses from micro-hesitations and extended stalls, plus live cadence variance scoring.
+• Teleprompter Cue Card Overlay: Adjustable text scale, target WPM range steppers, time budget timer, and highlighted breath cues.
+• Interactive Post-Take Timeline Scrubber: Drag across your cadence waveform to inspect rushed bursts and tap amber filler pins ("um", "uh", "like") to jump straight to the synchronized transcript word.
+• Guided Pace Run & Local Exports: Rehearse even in silent rooms and share plain-text summaries, CSV reports, or JSON cue-card backups.
+• Native Android Superpowers: Quick Settings Instant Rehearsal Tile, Upcoming-Talk Countdown Home Screen Widget, and App Shortcuts.
+
+CADENCECUE PRO
+• AI Pacing Critique (Gemini 2.5 Flash): Flag rushed windows, insert exact [BREATH] cues into your script, and tighten STAR interview answers.
+• Multi-Take Progression & Watchlists: Chart WPM consistency and filler reduction over time with custom filler-phrase watchlists.
+• Branded PDF Scorecards & Optional Cloud Sync: Export presentation-ready rehearsal PDFs and sync scripts across devices with Google Sign-In.
+
+PRIVACY FIRST
+Microphone audio is processed locally on-device. No ads, no mandatory account wall, and optional cloud features only run when you choose them.

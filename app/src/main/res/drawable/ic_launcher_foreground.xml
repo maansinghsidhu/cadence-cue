@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer cadence arc (Broadcast Teal) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31,72A30,30 0 1,1 77,72"
+        android:strokeWidth="6"
+        android:strokeColor="#2A7B88"
+        android:strokeLineCap="round" />
+    <!-- Sweet-spot amber cue arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M37,33A30,30 0 0,1 77,72"
+        android:strokeWidth="6"
+        android:strokeColor="#E07A22"
+        android:strokeLineCap="round" />
+    <!-- Waveform cadence bars -->
+    <path
+        android:fillColor="#F0F3F8"
+        android:pathData="M38,62h4v12h-4zM45,54h4v20h-4zM52,44h4v30h-4zM59,51h4v23h-4zM66,60h4v14h-4z" />
+    <!-- Tachometer needle -->
+    <path
+        android:fillColor="#F08C36"
+        android:pathData="M54,54 L70,38 L72,41 L56,56 Z" />
+    <path
+        android:fillColor="#F0F3F8"
+        android:pathData="M54,49a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+</vector>

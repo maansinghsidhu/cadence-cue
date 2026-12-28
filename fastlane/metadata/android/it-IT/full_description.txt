@@ -1,0 +1,7 @@
+CadenceCue trasforma il tuo Android in uno studio di trasmissione offline e teleprompter per allenare il tuo ritmo di voce.
+
+CARATTERISTICHE:
+- Tachimetro WPM in tempo reale con motore acustico Mermelstein.
+- Rapporto di pausa e conteggio ricismi.
+- Teleprompter a scorrimento automatico.
+- Timeline interattiva ed esportazione report.

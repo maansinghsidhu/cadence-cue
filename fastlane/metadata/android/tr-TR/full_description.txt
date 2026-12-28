@@ -1,0 +1,7 @@
+CadenceCue, Android telefonunuzu çevrimdışı bir yayın stüdyosu konuşma hızı koçuna ve teleprompter\'a dönüştürür.
+
+ÖZELLİKLER:
+- Mermelstein akustik motoru ile canlı WPM takometresi.
+- Duraklama oranı ve dolgu kelime sayacı.
+- Otomatik kaydırmalı teleprompter.
+- Etkileşimli zaman çizelgesi ve rapor dışa aktarımı.

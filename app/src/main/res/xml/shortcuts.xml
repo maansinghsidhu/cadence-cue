@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="instant_rehearsal"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_cadence"
+        android:shortcutShortLabel="@string/shortcut_rehearse_short"
+        android:shortcutLongLabel="@string/shortcut_rehearse_long">
+        <intent
+            android:action="com.northfield.cadencecue.ACTION_INSTANT_REHEARSAL"
+            android:targetPackage="com.northfield.cadencecue"
+            android:targetClass="com.northfield.cadencecue.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="review_last_take"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_cadence"
+        android:shortcutShortLabel="@string/shortcut_review_short"
+        android:shortcutLongLabel="@string/shortcut_review_long">
+        <intent
+            android:action="com.northfield.cadencecue.ACTION_REVIEW_LAST_TAKE"
+            android:targetPackage="com.northfield.cadencecue"
+            android:targetClass="com.northfield.cadencecue.MainActivity" />
+    </shortcut>
+</shortcuts>

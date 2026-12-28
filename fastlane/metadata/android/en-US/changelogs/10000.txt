@@ -1,0 +1,6 @@
+Initial release of CadenceCue:
+- Live WPM Arc Gauge + Teleprompter Cue Card Overlay
+- Offline Mermelstein syllable-nucleus VAD & filler timestamping
+- Interactive post-take waveform scrubber with tap-to-jump filler markers
+- Quick Settings Instant Rehearsal Tile & Talk Countdown Glance Widget
+- CadenceCue Pro: AI Pacing Critique, PDF Scorecards & optional Cloud Sync

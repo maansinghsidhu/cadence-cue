@@ -1,0 +1,1 @@
+Offline speech pace coach with live WPM gauge, teleprompter & filler timeline.
