@@ -46,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -60,7 +61,11 @@ import com.northfield.cadencecue.domain.CuePreset
 import com.northfield.cadencecue.domain.SpeechSegment
 import com.northfield.cadencecue.domain.ThemeMode
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(
+    ExperimentalMaterial3Api::class,
+    ExperimentalLayoutApi::class,
+    ExperimentalComposeUiApi::class,
+)
 @Composable
 fun ScriptsLibrarySheet(
     uiState: CadenceUiState,
@@ -89,7 +94,10 @@ fun ScriptsLibrarySheet(
                 SpeechEditorForm(
                     initial = editing,
                     onSave = onSaveSpeech,
-                    onCancel = { onOpenEditor(null); onDismiss() },
+                    onCancel = {
+                        onOpenEditor(null)
+                        onDismiss()
+                    },
                 )
             } else {
                 Row(
@@ -299,7 +307,7 @@ private fun SpeechEditorForm(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun PaywallBottomSheet(
     uiState: CadenceUiState,
@@ -413,7 +421,7 @@ fun PaywallBottomSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsBottomSheet(
     uiState: CadenceUiState,

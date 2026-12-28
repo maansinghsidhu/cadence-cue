@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -47,6 +48,7 @@ import com.northfield.cadencecue.R
 import com.northfield.cadencecue.domain.ExportSanitizer
 import com.northfield.cadencecue.ui.theme.CadenceCueTheme
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun CadenceCueApp(viewModel: CadenceCueViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()

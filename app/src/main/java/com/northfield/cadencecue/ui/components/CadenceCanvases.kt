@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -247,9 +246,13 @@ fun CadenceWaveformTimelineCanvas(
             cornerRadius = CornerRadius(12.dp.toPx(), 12.dp.toPx()),
         )
 
-        val bins = if (waveform.isNotEmpty()) waveform else listOf(
-            WaveformBin(0L, 0.25f, 130, DeliveryZone.SWEET_SPOT, PauseType.NONE),
-        )
+        val bins = if (waveform.isNotEmpty()) {
+            waveform
+        } else {
+            listOf(
+                WaveformBin(0L, 0.25f, 130, DeliveryZone.SWEET_SPOT, PauseType.NONE),
+            )
+        }
         val stepW = size.width / bins.size.coerceAtLeast(1)
         val barW = (stepW * 0.68f).coerceIn(2.dp.toPx(), 10.dp.toPx())
 
