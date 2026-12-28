@@ -595,7 +595,10 @@ private fun ProgressionTab(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
-                Text(text = stringResource(R.string.progression_chart_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.progression_chart_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 Text(
                     text = stringResource(R.string.progression_legend),
                     style = MaterialTheme.typography.labelSmall,

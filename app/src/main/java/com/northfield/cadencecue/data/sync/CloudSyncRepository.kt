@@ -114,150 +114,10 @@ class CloudSyncRepository(
             try {
                 val uid = user.uid
                 val speeches = dao.getAllSpeeches().map { it.toDomain() }
-                val takes = dao.getAllTakes().map { it.toDomain() }
-                val benchmarks = dao.getAllFillerBenchmarks()
-                val prefs = prefsRepo.getSnapshot()
-
                 val baseUserDoc = db.collection("users").document(uid)
-                for (speech in speeches) {
-                    baseUserDoc.collection("records")
-                        .document("speeches")
-                        .collection("items")
-                        .document(speech.id)
-                        .set(
-                            mapOf(
-                                "id" to speech.id,
-                                "title" to speech.title,
-                                "scriptBody" to speech.scriptBody,
-                                "targetMinWpm" to speech.targetMinWpm,
-                                "targetMaxWpm" to speech.targetMaxWpm,
-                                "timeBudgetSeconds" to speech.timeBudgetSeconds,
-                                "cuePreset" to speech.cuePreset.name,
-                                "upcomingAtEpochMs" to speech.upcomingAtEpochMs,
-                                "updatedAtEpochMs" to speech.updatedAtEpochMs,
-                                "isFavorite" to speech.isFavorite,
-                            ),
-                            SetOptions.merge(),
-                        ).await()
-                }
-
-                for (take in takes.take(50)) {
-                    baseUserDoc.collection("records")
-                        .document("rehearsal_takes")
-                        .collection("items")
-                        .document(take.id)
-                        .set(
-                            mapOf(
-                                "id" to take.id,
-                                "speechId" to take.speechId,
-                                "speechTitle" to take.speechTitle,
-                                "recordedAtEpochMs" to take.recordedAtEpochMs,
-                                "durationMs" to take.durationMs,
-                                "averageWpm" to take.averageWpm,
-                                "peakWpm" to take.peakWpm,
-                                "fillerCount" to take.fillerCount,
-                                "pauseRatioPercent" to take.pauseRatioPercent,
-                                "rhetoricalPauseCount" to take.rhetoricalPauseCount,
-                                "transcript" to take.transcript.take(4000),
-                            ),
-                            SetOptions.merge(),
-                        ).await()
-                    take.aiCritique?.let { critique ->
-                        baseUserDoc.collection("ai_history")
-                            .document(take.id)
-                            .set(
-                                mapOf(
-                                    "takeId" to take.id,
-                                    "speechTitle" to take.speechTitle,
-                                    "pacingScore" to critique.pacingScore,
-                                    "overallVerdict" to critique.overallVerdict,
-                                    "generatedByCloudAi" to critique.generatedByCloudAi,
-                                    "updatedAtEpochMs" to System.currentTimeMillis(),
-                                ),
-                                SetOptions.merge(),
-                            ).await()
-                    }
-                }
-
-                for (bench in benchmarks) {
-                    baseUserDoc.collection("records")
-                        .document("filler_benchmarks")
-                        .collection("items")
-                        .document(bench.phrase)
-                        .set(
-                            mapOf(
-                                "phrase" to bench.phrase,
-                                "totalOccurrences" to bench.totalOccurrences,
-                                "lastSeenEpochMs" to bench.lastSeenEpochMs,
-                                "isCustomWatchlist" to bench.isCustomWatchlist,
-                            ),
-                            SetOptions.merge(),
-                        ).await()
-                }
-
-                baseUserDoc.collection("preferences")
-                    .document("studio_settings")
-                    .set(
-                        mapOf(
-                            "targetMinWpm" to prefs.targetMinWpm,
-                            "targetMaxWpm" to prefs.targetMaxWpm,
-                            "customFillerWatchlist" to prefs.customFillerWatchlist,
-                            "updatedAtEpochMs" to System.currentTimeMillis(),
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-
-                val snapshotJson = ExportSanitizer.encodeScriptsJson(speeches, System.currentTimeMillis())
-                baseUserDoc.collection("backups")
-                    .document("latest_scripts")
-                    .set(
-                        mapOf(
-                            "payloadJson" to snapshotJson,
-                            "count" to speeches.size,
-                            "updatedAtEpochMs" to System.currentTimeMillis(),
-                        ),
-                    ).await()
-
-                // Pull remote speeches not present locally
-                val remoteDocs = baseUserDoc.collection("records")
-                    .document("speeches")
-                    .collection("items")
-                    .get()
-                    .await()
-                val localIds = speeches.map { it.id }.toSet()
-                val mergedCount = remoteDocs.documents.count { doc ->
-                    val id = doc.getString("id") ?: doc.id
-                    if (id !in localIds) {
-                        val title = doc.getString("title") ?: return@count false
-                        val body = doc.getString("scriptBody") ?: ""
-                        val minWpm = (doc.getLong("targetMinWpm") ?: 125L).toInt()
-                        val maxWpm = (doc.getLong("targetMaxWpm") ?: 155L).toInt()
-                        val budget = (doc.getLong("timeBudgetSeconds") ?: 120L).toInt()
-                        val preset = doc.getString("cuePreset") ?: "KEYNOTE"
-                        val upcoming = doc.getLong("upcomingAtEpochMs")
-                        val updated = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis()
-                        val fav = doc.getBoolean("isFavorite") ?: false
-                        dao.upsertSpeech(
-                            com.northfield.cadencecue.domain.SpeechSegment(
-                                id = id,
-                                title = title,
-                                scriptBody = body,
-                                targetMinWpm = minWpm,
-                                targetMaxWpm = maxWpm,
-                                timeBudgetSeconds = budget,
-                                cuePreset = runCatching {
-                                    com.northfield.cadencecue.domain.CuePreset.valueOf(preset)
-                                }.getOrDefault(com.northfield.cadencecue.domain.CuePreset.KEYNOTE),
-                                upcomingAtEpochMs = upcoming,
-                                updatedAtEpochMs = updated,
-                                isFavorite = fav,
-                            ).toEntity(),
-                        )
-                        true
-                    } else {
-                        false
-                    }
-                }
+                pushSpeechesAndTakes(baseUserDoc, speeches)
+                pushBenchmarksAndBackup(baseUserDoc, speeches)
+                val mergedCount = pullMissingSpeeches(baseUserDoc, speeches.map { it.id }.toSet())
 
                 val now = System.currentTimeMillis()
                 prefsRepo.markLastSynced(now)
@@ -275,6 +135,165 @@ class CloudSyncRepository(
                 }
                 throw err
             }
+        }
+    }
+
+    private suspend fun pushSpeechesAndTakes(
+        baseUserDoc: com.google.firebase.firestore.DocumentReference,
+        speeches: List<com.northfield.cadencecue.domain.SpeechSegment>,
+    ) {
+        val takes = dao.getAllTakes().map { it.toDomain() }
+        for (speech in speeches) {
+            baseUserDoc.collection("records")
+                .document("speeches")
+                .collection("items")
+                .document(speech.id)
+                .set(
+                    mapOf(
+                        "id" to speech.id,
+                        "title" to speech.title,
+                        "scriptBody" to speech.scriptBody,
+                        "targetMinWpm" to speech.targetMinWpm,
+                        "targetMaxWpm" to speech.targetMaxWpm,
+                        "timeBudgetSeconds" to speech.timeBudgetSeconds,
+                        "cuePreset" to speech.cuePreset.name,
+                        "upcomingAtEpochMs" to speech.upcomingAtEpochMs,
+                        "updatedAtEpochMs" to speech.updatedAtEpochMs,
+                        "isFavorite" to speech.isFavorite,
+                    ),
+                    SetOptions.merge(),
+                ).await()
+        }
+
+        for (take in takes.take(50)) {
+            baseUserDoc.collection("records")
+                .document("rehearsal_takes")
+                .collection("items")
+                .document(take.id)
+                .set(
+                    mapOf(
+                        "id" to take.id,
+                        "speechId" to take.speechId,
+                        "speechTitle" to take.speechTitle,
+                        "recordedAtEpochMs" to take.recordedAtEpochMs,
+                        "durationMs" to take.durationMs,
+                        "averageWpm" to take.averageWpm,
+                        "peakWpm" to take.peakWpm,
+                        "fillerCount" to take.fillerCount,
+                        "pauseRatioPercent" to take.pauseRatioPercent,
+                        "rhetoricalPauseCount" to take.rhetoricalPauseCount,
+                        "transcript" to take.transcript.take(4000),
+                    ),
+                    SetOptions.merge(),
+                ).await()
+            take.aiCritique?.let { critique ->
+                baseUserDoc.collection("ai_history")
+                    .document(take.id)
+                    .set(
+                        mapOf(
+                            "takeId" to take.id,
+                            "speechTitle" to take.speechTitle,
+                            "pacingScore" to critique.pacingScore,
+                            "overallVerdict" to critique.overallVerdict,
+                            "generatedByCloudAi" to critique.generatedByCloudAi,
+                            "updatedAtEpochMs" to System.currentTimeMillis(),
+                        ),
+                        SetOptions.merge(),
+                    ).await()
+            }
+        }
+    }
+
+    private suspend fun pushBenchmarksAndBackup(
+        baseUserDoc: com.google.firebase.firestore.DocumentReference,
+        speeches: List<com.northfield.cadencecue.domain.SpeechSegment>,
+    ) {
+        val benchmarks = dao.getAllFillerBenchmarks()
+        val prefs = prefsRepo.getSnapshot()
+
+        for (bench in benchmarks) {
+            baseUserDoc.collection("records")
+                .document("filler_benchmarks")
+                .collection("items")
+                .document(bench.phrase)
+                .set(
+                    mapOf(
+                        "phrase" to bench.phrase,
+                        "totalOccurrences" to bench.totalOccurrences,
+                        "lastSeenEpochMs" to bench.lastSeenEpochMs,
+                        "isCustomWatchlist" to bench.isCustomWatchlist,
+                    ),
+                    SetOptions.merge(),
+                ).await()
+        }
+
+        baseUserDoc.collection("preferences")
+            .document("studio_settings")
+            .set(
+                mapOf(
+                    "targetMinWpm" to prefs.targetMinWpm,
+                    "targetMaxWpm" to prefs.targetMaxWpm,
+                    "customFillerWatchlist" to prefs.customFillerWatchlist,
+                    "updatedAtEpochMs" to System.currentTimeMillis(),
+                ),
+                SetOptions.merge(),
+            ).await()
+
+        val snapshotJson = ExportSanitizer.encodeScriptsJson(speeches, System.currentTimeMillis())
+        baseUserDoc.collection("backups")
+            .document("latest_scripts")
+            .set(
+                mapOf(
+                    "payloadJson" to snapshotJson,
+                    "count" to speeches.size,
+                    "updatedAtEpochMs" to System.currentTimeMillis(),
+                ),
+            ).await()
+    }
+
+    private suspend fun pullMissingSpeeches(
+        baseUserDoc: com.google.firebase.firestore.DocumentReference,
+        localIds: Set<String>,
+    ): Int {
+        val remoteDocs = baseUserDoc.collection("records")
+            .document("speeches")
+            .collection("items")
+            .get()
+            .await()
+        return remoteDocs.documents.count { doc ->
+            val id = doc.getString("id") ?: doc.id
+            if (id !in localIds) {
+                val title = doc.getString("title") ?: return@count false
+                val body = doc.getString("scriptBody") ?: ""
+                val minWpm = (doc.getLong("targetMinWpm") ?: 125L).toInt()
+                val maxWpm = (doc.getLong("targetMaxWpm") ?: 155L).toInt()
+                val budget = (doc.getLong("timeBudgetSeconds") ?: 120L).toInt()
+                val preset = doc.getString("cuePreset") ?: "KEYNOTE"
+                val upcoming = doc.getLong("upcomingAtEpochMs")
+                val updated = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis()
+                val fav = doc.getBoolean("isFavorite") ?: false
+                dao.upsertSpeech(
+                    com.northfield.cadencecue.domain.SpeechSegment(
+                        id = id,
+                        title = title,
+                        scriptBody = body,
+                        targetMinWpm = minWpm,
+                        targetMaxWpm = maxWpm,
+                        timeBudgetSeconds = budget,
+                        cuePreset = runCatching {
+                            com.northfield.cadencecue.domain.CuePreset.valueOf(preset)
+                        }.getOrDefault(com.northfield.cadencecue.domain.CuePreset.KEYNOTE),
+                        upcomingAtEpochMs = upcoming,
+                        updatedAtEpochMs = updated,
+                        isFavorite = fav,
+                    ).toEntity(),
+                )
+                true
+            } else {
+                false
+            }
+        }
+    }
         }
     }
 

@@ -131,7 +131,8 @@ class FirebaseAiCoachService(private val context: Context) {
         val starRewrite = if (sentences.size >= 2) {
             "Situation/Action: ${sentences.first().trim()} Result: ${sentences.last().trim()}"
         } else {
-            "Situation: Bottleneck hit onboarding velocity. Action: Shipped automated triage. Result: Cut wait time 42%."
+            "Situation: Bottleneck hit onboarding velocity. Action: Shipped automated triage. " +
+                "Result: Cut wait time 42%."
         }
 
         val fillerPenalty = (take.fillerCount * 5).coerceAtMost(25)
