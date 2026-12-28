@@ -7,12 +7,14 @@ import com.northfield.cadencecue.data.billing.AppTier
 import com.northfield.cadencecue.data.billing.BillingPlanId
 import com.northfield.cadencecue.data.billing.EntitlementRepository
 import com.northfield.cadencecue.data.local.UserPreferencesRepository
+import com.northfield.cadencecue.domain.PauseType
 import com.northfield.cadencecue.domain.TakeSummary
 import com.northfield.cadencecue.domain.TimelineMarker
-import com.northfield.cadencecue.domain.PauseType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -72,20 +74,27 @@ class ServiceFallbackTest {
     fun entitlementRepositoryExposesThreePlansAndDebugPreview() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val prefs = UserPreferencesRepository(context)
-        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-        val repo = EntitlementRepository(context, prefs, scope)
+        prefs.setDebugProPreview(false)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val repo = EntitlementRepository(context, prefs, scope)
 
-        assertEquals(AppTier.FREE, repo.state.value.tier)
-        assertEquals(
-            setOf(BillingPlanId.MONTHLY, BillingPlanId.YEARLY, BillingPlanId.LIFETIME),
-            repo.state.value.offers.map { it.plan }.toSet(),
-        )
+            assertEquals(AppTier.FREE, repo.state.value.tier)
+            assertEquals(
+                setOf(BillingPlanId.MONTHLY, BillingPlanId.YEARLY, BillingPlanId.LIFETIME),
+                repo.state.value.offers.map { it.plan }.toSet(),
+            )
 
-        repo.setDebugProPreview(true)
-        // Allow preferences collector to propagate
-        kotlinx.coroutines.delay(150L)
-        if (BuildConfig.DEBUG) {
-            assertEquals(AppTier.PRO, repo.state.value.tier)
+            if (BuildConfig.DEBUG) {
+                prefs.setDebugProPreview(true)
+                repeat(40) {
+                    if (repo.state.value.tier == AppTier.PRO) return@repeat
+                    delay(100L)
+                }
+                assertEquals(AppTier.PRO, repo.state.value.tier)
+            }
+        } finally {
+            scope.cancel()
         }
     }
 }

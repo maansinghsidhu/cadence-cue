@@ -73,7 +73,7 @@ data class CadenceUiState(
     val isPro: Boolean get() = entitlement.tier == AppTier.PRO
 }
 
-class CadenceCueViewModel @JvmOverloads constructor(
+class CadenceCueViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
 
