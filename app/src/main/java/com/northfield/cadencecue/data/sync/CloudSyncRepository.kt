@@ -294,8 +294,6 @@ class CloudSyncRepository(
             }
         }
     }
-        }
-    }
 
     private fun tenantAuth(): FirebaseAuth? = runCatching {
         FirebaseAuth.getInstance().apply {
