@@ -8,7 +8,7 @@
     <string name="shortcut_review_short">Ultima Prova</string>
     <string name="shortcut_review_long">Rivedi Ultima Prova</string>
     <string name="widget_talk_countdown_name">Conto alla Rovescia</string>
-    <string name="widget_talk_countdown_desc">Conto alla rovescia del prossimo discorso e ritmo dell'ultima prova</string>
+    <string name="widget_talk_countdown_desc">Conto alla rovescia del prossimo discorso e ritmo dell\'ultima prova</string>
     <string name="widget_countdown_unscheduled">Pronto</string>
     <string name="widget_countdown_today">Oggi</string>
     <string name="widget_countdown_days_hours">%1$dd %2$dh rimanenti</string>
@@ -53,22 +53,22 @@
     <string name="countdown_pill_today">Giorno del discorso</string>
     <string name="take_selector_label">Cronologia Prove (%1$d)</string>
     <string name="empty_takes_title">Nessuna Prova Registrata</string>
-    <string name="empty_takes_body">Esegui una Prova Microfono dal Vivo o una Prova Guidata per sbloccare lo scrubber della forma d'onda e i segnaposto.</string>
+    <string name="empty_takes_body">Esegui una Prova Microfono dal Vivo o una Prova Guidata per sbloccare lo scrubber della forma d\'onda e i segnaposto.</string>
     <string name="btn_go_to_studio">Apri Palco dello Studio</string>
     <string name="tab_timeline_transcript">Timeline e Ricismi</string>
     <string name="tab_ai_critique">Critica IA</string>
     <string name="tab_progression">Progressione</string>
-    <string name="scrubber_hint">Tocca o trascina la forma d'onda · Tocca i pin ambra per i ricismi</string>
+    <string name="scrubber_hint">Tocca o trascina la forma d\'onda · Tocca i pin ambra per i ricismi</string>
     <string name="playhead_timestamp">Cursore %1$s / %2$s</string>
     <string name="filler_pins_header">Segnaposto Ricismi da Saltare (%1$d)</string>
     <string name="no_fillers_detected">Prova pulita — zero parole di riempimento segnalate.</string>
     <string name="transcript_header">Trascrizione Sincronizzata</string>
-    <string name="transcript_empty_fallback">Registrata solo traccia acustica. Parla vicino al microfono per l'allineamento.</string>
+    <string name="transcript_empty_fallback">Registrata solo traccia acustica. Parla vicino al microfono per l\'allineamento.</string>
     <string name="btn_share_summary">Condividi Riepilogo</string>
     <string name="btn_export_csv">Esporta CSV</string>
     <string name="btn_export_pdf">Report PDF</string>
     <string name="pro_locked_title">Sblocca CadenceCue Pro</string>
-    <string name="pro_locked_ai_body">Ottieni la critica dei burst di ritmo con Gemini 2.5 Flash, l'inserimento di cue [BREATH] e risposte STAR.</string>
+    <string name="pro_locked_ai_body">Ottieni la critica dei burst di ritmo con Gemini 2.5 Flash, l\'inserimento di cue [BREATH] e risposte STAR.</string>
     <string name="pro_locked_trends_body">Traccia la coerenza WPM multi-prova, i trend di riduzione dei ricismi e watchlist personalizzate.</string>
     <string name="btn_unlock_pro">Visualizza Piani Pro</string>
     <string name="btn_run_ai_critique">Analizza Esposizione con IA</string>
@@ -127,7 +127,7 @@
     <string name="settings_dynamic_color">Colore Dinamico Material You</string>
     <string name="settings_font_scale">Scala Testo Teleprompter: %1$.1fx</string>
     <string name="settings_sync_header">Sincronizzazione Cloud Facoltativa (Isolata)</string>
-    <string name="settings_sync_offline_desc" formatted="false">L'analisi del ritmo viene eseguita al 100% offline. Accedi con Google solo se desideri la sincronizzazione multi-dispositivo.</string>
+    <string name="settings_sync_offline_desc" formatted="false">L\'analisi del ritmo viene eseguita al 100% offline. Accedi con Google solo se desideri la sincronizzazione multi-dispositivo.</string>
     <string name="btn_google_signin">Accedi con Google</string>
     <string name="btn_sync_now">Sincronizza Ora</string>
     <string name="btn_sign_out">Esci</string>
@@ -137,7 +137,7 @@
     <string name="settings_debug_pro_toggle">Debug Anteprima Pro (Verifica QA)</string>
     <string name="settings_privacy_policy">Informativa sulla Privacy</string>
     <string name="a11y_wpm_gauge">Indicatore del ritmo di parlata che mostra %1$d parole al minuto, %2$s</string>
-    <string name="a11y_waveform_timeline">Timeline interattiva della forma d'onda della prova con %1$d segnaposto di ricismi</string>
+    <string name="a11y_waveform_timeline">Timeline interattiva della forma d\'onda della prova con %1$d segnaposto di ricismi</string>
     <string name="a11y_trend_chart">Grafico di progressione multi-prova per %1$d prove</string>
     <string name="status_saved_cue">Copione salvato</string>
     <string name="status_imported_count">Importati %1$d copioni</string>

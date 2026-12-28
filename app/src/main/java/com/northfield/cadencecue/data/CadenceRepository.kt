@@ -48,7 +48,8 @@ class CadenceRepository(
                 scriptBody = "Good morning everyone. Today we are solving the silent bottleneck " +
                     "in every product launch: teams ship faster than customers can understand the value. " +
                     "[BREATH] Over the past six months, we measured onboarding completion across forty-two teams. " +
-                    "By cutting setup from fourteen screens to two guided steps, activation jumped thirty-eight percent. " +
+                    "By cutting setup from fourteen screens to two guided steps, " +
+                    "activation jumped thirty-eight percent. " +
                     "[BREATH] Here is how our live studio engine makes every demo land cleanly.",
                 targetMinWpm = 125,
                 targetMaxWpm = 155,

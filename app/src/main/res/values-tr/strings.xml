@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version=\'1.0\' encoding=\'utf-8\'?>
 <resources>
     <string name="app_name">CadenceCue</string>
     <string name="app_tagline">Yayın Konuşma Hızı ve Duraklama Koçu</string>
@@ -21,9 +21,9 @@
     <string name="cd_open_settings">Stüdyo ayarlarını aç</string>
     <string name="cd_pro_badge">Pro katman durumu</string>
     <string name="badge_pro_active">PRO</string>
-    <string name="badge_upgrade_pro">PRO'YA GEÇ</string>
-    <string name="hud_expand">Canlı HUD'u Göster</string>
-    <string name="hud_collapse">Canlı HUD'u Gizle</string>
+    <string name="badge_upgrade_pro">PRO\'YA GEÇ</string>
+    <string name="hud_expand">Canlı HUD\'u Göster</string>
+    <string name="hud_collapse">Canlı HUD\'u Gizle</string>
     <string name="wpm_unit">WPM</string>
     <string name="target_zone_label">Hedef: %1$d–%2$d WPM</string>
     <string name="zone_sweet_spot">İdeal Bölgede</string>
@@ -53,7 +53,7 @@
     <string name="countdown_pill_today">Konuşma günü</string>
     <string name="take_selector_label">Kayıt Geçmişi (%1$d)</string>
     <string name="empty_takes_title">Henüz Prova Kaydı Yok</string>
-    <string name="empty_takes_body">Dalga formu kaydırıcısını ve dolgu pimlerini açmak için Stüdyo Sahnesi'nde Canlı Mikrofon Provası veya Rehberli Tempo Koşusu başlatın.</string>
+    <string name="empty_takes_body">Dalga formu kaydırıcısını ve dolgu pimlerini açmak için Stüdyo Sahnesi\'nde Canlı Mikrofon Provası veya Rehberli Tempo Koşusu başlatın.</string>
     <string name="btn_go_to_studio">Stüdyo Sahnesini Aç</string>
     <string name="tab_timeline_transcript">Zaman Çizelgesi ve Dolgular</string>
     <string name="tab_ai_critique">AI Eleştirisi</string>
@@ -67,7 +67,7 @@
     <string name="btn_share_summary">Özeti Paylaş</string>
     <string name="btn_export_csv">CSV Dışa Aktar</string>
     <string name="btn_export_pdf">PDF Puan Kartı</string>
-    <string name="pro_locked_title">CadenceCue Pro'nun Kilidini Aç</string>
+    <string name="pro_locked_title">CadenceCue Pro\'nun Kilidini Aç</string>
     <string name="pro_locked_ai_body">Gemini 2.5 Flash tempo patlaması eleştirisi, tam [BREATH] ipucu ekleme ve STAR mülakat yeniden yazımları elde edin.</string>
     <string name="pro_locked_trends_body">Çoklu kayıt WPM tutarlılığını, dolgu azaltma trendlerini ve özel dolgu izleme listelerini takip edin.</string>
     <string name="btn_unlock_pro">Pro Planları Görüntüle</string>

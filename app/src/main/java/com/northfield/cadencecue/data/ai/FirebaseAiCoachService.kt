@@ -69,7 +69,8 @@ class FirebaseAiCoachService(private val context: Context) {
             - Title: ${take.speechTitle}
             - Average WPM: ${take.averageWpm} (target ${take.targetMinWpm}-${take.targetMaxWpm} WPM)
             - Peak WPM: ${take.peakWpm}
-            - Pause Ratio: ${take.pauseRatioPercent}% (rhetorical: ${take.rhetoricalPauseCount}, micro: ${take.microPauseCount})
+            - Pause Ratio: ${take.pauseRatioPercent}%
+              (rhetorical: ${take.rhetoricalPauseCount}, micro: ${take.microPauseCount})
             - Rushed Bursts: $rushedTimestamps
             - Fillers: $fillerSummary
             - Transcript: ${take.transcript.take(1500)}
@@ -100,7 +101,8 @@ class FirebaseAiCoachService(private val context: Context) {
                 CritiqueSectionFlag(
                     label = "Rushed Cadence Window #${idx + 1}",
                     timestampRange = ts,
-                    diagnosis = "Spoke at ${marker.wpmAtPoint} WPM above your ${take.targetMaxWpm} WPM ceiling.",
+                    diagnosis = "Spoke at ${marker.wpmAtPoint} WPM above your " +
+                        "${take.targetMaxWpm} WPM ceiling.",
                     coachingCue = "Insert a 0.8s down-inflection breath pause before the key noun.",
                 )
             }
@@ -109,7 +111,8 @@ class FirebaseAiCoachService(private val context: Context) {
                     CritiqueSectionFlag(
                         label = "Baseline Cadence Check",
                         timestampRange = "0:00-${ExportSanitizer.formatTimestampMs(take.durationMs)}",
-                        diagnosis = "Average pace was ${take.averageWpm} WPM with ${take.rhetoricalPauseCount} rhetorical pauses.",
+                        diagnosis = "Average pace was ${take.averageWpm} WPM with " +
+                            "${take.rhetoricalPauseCount} rhetorical pauses.",
                         coachingCue = "Hold 0.6s after your headline metric so listeners absorb the number.",
                     ),
                 )
